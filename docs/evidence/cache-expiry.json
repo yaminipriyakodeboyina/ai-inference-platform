@@ -1,0 +1,61 @@
+{
+  "started_at_utc": "2027-01-01T09:52:46.012398+00:00",
+  "verified": true,
+  "prior_evidence": "docs/evidence/shared-cache.json",
+  "redis_key_for_ttl_check": "inference-cache:v1:5772b736180adf7e514510e0a12a926d4e2119c59c3f1ea2eaf5ac444eb8a2e3",
+  "ttl_before": -2,
+  "ttl_after": 300,
+  "methodology": "Read the exact prior test key's TTL after natural expiration (-2); resend the original payload and client to A, then to B; verify MISS, HIT, matching choices, different replicas and response IDs, and a new positive TTL. No cache entries are deleted.",
+  "cases": [
+    {
+      "case": "expired_request_on_a",
+      "url": "http://localhost:8092/v1/chat/completions",
+      "client_id": "cache-test-a-cf9c3b39480d",
+      "request": {
+        "model": "qwen-0.5b",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Explain what a Kubernetes Service does."
+          }
+        ],
+        "temperature": 0,
+        "max_tokens": 64
+      },
+      "http_status": 200,
+      "cache_status": "MISS",
+      "cache_replica": "inference-cache-6bdc55b898-mzsdt",
+      "cache_write": null,
+      "completion_id": "chatcmpl-MUY5wH86cMIKZJwmogkUGe8sikmJi96Z",
+      "choices_sha256": "6d0918cfdacee1266ce517ce1d3207711b4fd26056b52e1f34b00fc046580b81",
+      "model_timings_present": true,
+      "error": null,
+      "latency_ms": 2193.45
+    },
+    {
+      "case": "refilled_request_on_b",
+      "url": "http://localhost:8093/v1/chat/completions",
+      "client_id": "cache-test-a-cf9c3b39480d",
+      "request": {
+        "model": "qwen-0.5b",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Explain what a Kubernetes Service does."
+          }
+        ],
+        "temperature": 0,
+        "max_tokens": 64
+      },
+      "http_status": 200,
+      "cache_status": "HIT",
+      "cache_replica": "inference-cache-6bdc55b898-xdxzw",
+      "cache_write": null,
+      "completion_id": "chatcmpl-b7040774aab243638f9af969f6500774",
+      "choices_sha256": "6d0918cfdacee1266ce517ce1d3207711b4fd26056b52e1f34b00fc046580b81",
+      "model_timings_present": false,
+      "error": null,
+      "latency_ms": 12.922
+    }
+  ]
+}

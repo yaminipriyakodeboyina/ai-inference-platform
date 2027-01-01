@@ -1,0 +1,45 @@
+{
+  "methodology": "Manually transcribed from the two curl outputs supplied by the operator; timings are curl time_total, not aggregate benchmark percentiles.",
+  "url": "http://localhost:8080/v1/chat/completions",
+  "headers": {
+    "X-Inference-Backend": "real-cached",
+    "X-Client-ID": "customer-cache-demo"
+  },
+  "request": {
+    "model": "qwen-0.5b",
+    "messages": [
+      {
+        "role": "user",
+        "content": "What is Redis?"
+      }
+    ],
+    "temperature": 0,
+    "max_tokens": 100
+  },
+  "observations": [
+    {
+      "http_status": 200,
+      "date": "Fri, 01 Jan 2027 09:36:22 GMT",
+      "x_inference_cache": "MISS",
+      "x_cache_replica": "inference-cache-6bdc55b898-xdxzw",
+      "time_total_seconds": 4.308183,
+      "completion_tokens": 100,
+      "response_id": "chatcmpl-WrXAxZ2DSbm8kD5HLyWb9Yu9w3406tR1",
+      "model_timings_present": true
+    },
+    {
+      "http_status": 200,
+      "date": "Fri, 01 Jan 2027 09:36:40 GMT",
+      "x_inference_cache": "HIT",
+      "x_cache_replica": "inference-cache-6bdc55b898-xdxzw",
+      "time_total_seconds": 0.02011,
+      "completion_tokens": 100,
+      "response_id": "chatcmpl-09df72e542154788995db6a67d649409",
+      "model_timings_present": false
+    }
+  ],
+  "choices_content_equal": true,
+  "observed_latency_ratio": 214.23,
+  "observed_latency_reduction_percent": 99.53,
+  "limitations": "Two local requests through one Envoy service port-forward and the same cache pod. This demonstrates exact-match application caching, not cross-cache-replica reuse, sustained throughput, or a model quality measurement. The cached output's usage is a logical response token count, not work performed on a cache hit."
+}

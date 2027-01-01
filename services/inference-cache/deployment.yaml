@@ -1,0 +1,50 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: inference-cache
+  namespace: default
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: inference-cache
+  template:
+    metadata:
+      labels:
+        app: inference-cache
+    spec:
+      containers:
+        - name: inference-cache
+          image: inference-cache:v1
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: REDIS_URL
+              value: redis://redis-cache.redis-system.svc.cluster.local:6379/0
+            - name: UPSTREAM_URL
+              value: http://real-inference.default.svc.cluster.local:8080
+            - name: MODEL_REVISION
+              value: qwen-0.5b-v1
+            - name: CACHE_TTL_SECONDS
+              value: "300"
+          ports:
+            - name: http
+              containerPort: 8000
+          readinessProbe:
+            httpGet:
+              path: /readyz
+              port: http
+            periodSeconds: 3
+            timeoutSeconds: 2
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            periodSeconds: 10
+            timeoutSeconds: 2
+          resources:
+            requests:
+              cpu: 100m
+              memory: 64Mi
+            limits:
+              cpu: 500m
+              memory: 256Mi

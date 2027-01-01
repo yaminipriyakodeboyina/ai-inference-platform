@@ -17,11 +17,18 @@ flowchart TD
         Route["Gateway API HTTPRoutes"]
         Route --> Controller
         Controller -. configures .-> Envoy
-        Envoy -. quota check .-> RateLimit["Rate Limit Service"]
+        Envoy -. mock quota check .-> RateLimit["Rate Limit Service"]
         RateLimit --> Redis["Redis counters"]
         Envoy -->|"Default request: 90%"| MockService["Stable mock Service"]
         Envoy -->|"Default request: 10%"| CanaryService["Canary mock Service"]
         Envoy -->|X-Inference-Backend: real| RealService["Real inference Service"]
+        Envoy -->|X-Inference-Backend: real-cached| CacheService["Inference cache Service"]
+        CacheService --> CP1["Cache replica 1"]
+        CacheService --> CP2["Cache replica 2"]
+        CP1 <-->|Lookup and store| CacheRedis["Redis response cache"]
+        CP2 <-->|Lookup and store| CacheRedis
+        CP1 -->|MISS or BYPASS| RealService
+        CP2 -->|MISS or BYPASS| RealService
         MockService --> M1["Mock replica 1"]
         MockService --> M2["Mock replica 2"]
         MockService --> M3["Mock replica 3"]
@@ -37,6 +44,7 @@ Service references let Envoy discover ready endpoints; it forwards requests dire
 - **Model serving:** Qwen2.5-0.5B-Instruct (Q4_K_M) via llama.cpp on CPU, plus an OpenAI-shaped mock API for controlled tests.
 - **Kubernetes reliability:** three mock replicas, one real instance, ClusterIP Services, startup/readiness/liveness probes, resource requests and limits, rolling updates, and ReplicaSet self-healing.
 - **Traffic management:** Envoy Gateway with HTTPRoute matching by path and selection header, weighted 90/10 mock canary routing, zero-weight rollback without restarting the canary, and an optional Redis-backed global rate limit; access logs verify the selected upstream.
+- **Response caching:** optional FastAPI gateway with exact-match, client-scoped keys, a separate Redis cache, a five-minute TTL, and fallback to inference when the cache is unavailable.
 - **Performance engineering:** bounded concurrent load generator, raw measurements, API contract tests, and automated CI.
 
 ## Measured results
@@ -77,6 +85,19 @@ A Redis-backed Envoy rate-limit policy capped the default mock route at 10 reque
 A subsequent [two-proxy controlled experiment](docs/evidence/shared-quota.json) targeted each Envoy pod directly. Both independent control windows admitted 8/8 requests. In a separate shared window, proxy A admitted 8/8; proxy B admitted 2/8 and rejected 6/8 with HTTP 429. Both proxies collectively admitted exactly 10 of 16 requests in the same measured client-clock second. This verifies shared-quota enforcement in the local two-replica cluster.
 
 A further [per-client isolation test](docs/evidence/per-client-quota-retry.json) used a 50 req/s aggregate guardrail plus five req/s per distinct client identity. Within one measured client-clock second, Customer A received 5 allowed and 5 rejected requests across both proxies, while Customer B received its own 5 allowed and 3 rejected requests. An initial failed test exposed rate-limit service errors and fail-open behavior; the retry passed after configuring a 250 ms timeout and fail-closed enforcement. See [troubleshooting evidence](docs/evidence/per-client-initial-diagnostics.md) and [rate-limit setup and multi-proxy testing](docs/rate-limiting.md).
+
+### Real-model response caching
+
+A [two-request end-to-end experiment](docs/evidence/cache-manual-miss-hit.json) sent the same deterministic Qwen request via the cache route, with the same demo client identity.
+
+| Request | Cache header | Response time |
+| --- | --- | ---: |
+| First | MISS | 4.308 s |
+| Second | HIT | 20.11 ms |
+
+Both requests returned HTTP 200 and identical model choices; the hit returned a fresh response ID without the original model execution timings. Observed latency was approximately 99.53% lower (214× ratio) for this pair. These are two local measurements through the same cache pod, not a throughput claim.
+
+A separate [direct two-cache-pod experiment](docs/evidence/shared-cache.json) verified a cold MISS on pod A (4,809.01 ms), then an identical HIT on pod B (32.93 ms), a MISS for a different client, a MISS for changed generation parameters, and a subsequent HIT on pod A (5.94 ms). A [live Redis TTL check](docs/evidence/cache-ttl-check.json) returned 238 seconds remaining for the test key, consistent with its configured 300-second lifetime. After natural expiry, a [refill experiment](docs/evidence/cache-expiry.json) observed TTL −2, a MISS on pod A (2,193.45 ms), a HIT on pod B (12.92 ms), and a new 300-second TTL. See [response caching](docs/response-caching.md) for deployment, constraints, and reproducibility.
 
 ## Quick start
 
@@ -164,7 +185,7 @@ python -m pip install -r services/mock-inference/requirements.txt -r services/mo
 python -m unittest discover -s tests -v
 ```
 
-CI runs the API, load-tool, and shared-quota result interpretation unit tests on Python 3.10 and 3.12 and builds and smoke-tests the mock container. Real model weights and a Kubernetes integration environment are not required by CI.
+CI runs the mock API, cache API, load-tool, shared-quota, and cache experiment interpretation unit tests on Python 3.10 and 3.12 and builds and smoke-tests the mock container. Real model weights and a Kubernetes integration environment are not required by CI.
 
 With Envoy port-forwarding active, generate new benchmark evidence without overwriting the committed baseline files. Remove the optional mock rate-limit policy before running unrestricted mock benchmarks (see [rate-limit cleanup](docs/rate-limiting.md#cleanup)).
 
@@ -187,7 +208,9 @@ The load tool records per-request latency, HTTP status, replica identity for moc
 - [x] Weighted canary routing and rollback
 - [x] Redis-backed global rate limiting, verified across two Envoy proxy replicas
 - [x] Per-client quota isolation across two Envoy replicas, including fail-open troubleshooting
-- [ ] Redis-backed response caching
+- [x] Redis-backed response caching (end-to-end MISS/HIT verified)
+- [x] Cross-cache-replica reuse, client isolation, parameter-sensitive keys, and live TTL check
+- [x] Post-expiry cache refill and refreshed TTL
 - [ ] Go reconciliation controller and autoscaling
 - [ ] Prometheus/Grafana dashboards, sustained load tests and demo
 

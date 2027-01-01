@@ -1,0 +1,133 @@
+{
+  "started_at_utc": "2027-01-01T09:43:15.591002+00:00",
+  "verified": true,
+  "redis_key_for_ttl_check": "inference-cache:v1:5772b736180adf7e514510e0a12a926d4e2119c59c3f1ea2eaf5ac444eb8a2e3",
+  "methodology": "Two direct cache-pod port-forwards; fresh demo client IDs; sequential non-streaming deterministic requests. Separate client and changed-parameter cases must miss. A cross-replica hit must have the same choices digest, a fresh response ID, and no historical inference timings. This is not a sustained load test.",
+  "cases": [
+    {
+      "case": "cold_on_a",
+      "url": "http://localhost:8092/v1/chat/completions",
+      "client_id": "cache-test-a-cf9c3b39480d",
+      "request": {
+        "model": "qwen-0.5b",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Explain what a Kubernetes Service does."
+          }
+        ],
+        "temperature": 0,
+        "max_tokens": 64
+      },
+      "http_status": 200,
+      "cache_status": "MISS",
+      "cache_replica": "inference-cache-6bdc55b898-mzsdt",
+      "cache_write": null,
+      "completion_id": "chatcmpl-zPgI6SLHv65uRpbnxPTHGBRXh6Fyfoz9",
+      "choices_sha256": "6d0918cfdacee1266ce517ce1d3207711b4fd26056b52e1f34b00fc046580b81",
+      "model_timings_present": true,
+      "error": null,
+      "latency_ms": 4809.012
+    },
+    {
+      "case": "same_request_on_b",
+      "url": "http://localhost:8093/v1/chat/completions",
+      "client_id": "cache-test-a-cf9c3b39480d",
+      "request": {
+        "model": "qwen-0.5b",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Explain what a Kubernetes Service does."
+          }
+        ],
+        "temperature": 0,
+        "max_tokens": 64
+      },
+      "http_status": 200,
+      "cache_status": "HIT",
+      "cache_replica": "inference-cache-6bdc55b898-xdxzw",
+      "cache_write": null,
+      "completion_id": "chatcmpl-62384af49cd74ceba75b76b1dd08daf0",
+      "choices_sha256": "6d0918cfdacee1266ce517ce1d3207711b4fd26056b52e1f34b00fc046580b81",
+      "model_timings_present": false,
+      "error": null,
+      "latency_ms": 32.925
+    },
+    {
+      "case": "other_client_on_b",
+      "url": "http://localhost:8093/v1/chat/completions",
+      "client_id": "cache-test-b-cf9c3b39480d",
+      "request": {
+        "model": "qwen-0.5b",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Explain what a Kubernetes Service does."
+          }
+        ],
+        "temperature": 0,
+        "max_tokens": 64
+      },
+      "http_status": 200,
+      "cache_status": "MISS",
+      "cache_replica": "inference-cache-6bdc55b898-xdxzw",
+      "cache_write": null,
+      "completion_id": "chatcmpl-gF9zMkk5JTasNd81An6MlBsQaIoDxh3V",
+      "choices_sha256": "6d0918cfdacee1266ce517ce1d3207711b4fd26056b52e1f34b00fc046580b81",
+      "model_timings_present": true,
+      "error": null,
+      "latency_ms": 1640.994
+    },
+    {
+      "case": "changed_max_tokens_on_a",
+      "url": "http://localhost:8092/v1/chat/completions",
+      "client_id": "cache-test-a-cf9c3b39480d",
+      "request": {
+        "model": "qwen-0.5b",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Explain what a Kubernetes Service does."
+          }
+        ],
+        "temperature": 0,
+        "max_tokens": 32
+      },
+      "http_status": 200,
+      "cache_status": "MISS",
+      "cache_replica": "inference-cache-6bdc55b898-mzsdt",
+      "cache_write": null,
+      "completion_id": "chatcmpl-6M26ZekaGfFwLmfnsd5Ei3ljyD8o9Htj",
+      "choices_sha256": "672a5c0597b5b53949c18b16289e637223716942c80146c7a32eae3bc55c0d41",
+      "model_timings_present": true,
+      "error": null,
+      "latency_ms": 876.385
+    },
+    {
+      "case": "original_on_a",
+      "url": "http://localhost:8092/v1/chat/completions",
+      "client_id": "cache-test-a-cf9c3b39480d",
+      "request": {
+        "model": "qwen-0.5b",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Explain what a Kubernetes Service does."
+          }
+        ],
+        "temperature": 0,
+        "max_tokens": 64
+      },
+      "http_status": 200,
+      "cache_status": "HIT",
+      "cache_replica": "inference-cache-6bdc55b898-mzsdt",
+      "cache_write": null,
+      "completion_id": "chatcmpl-92dbd13fc92c4acf8e10602bcc036636",
+      "choices_sha256": "6d0918cfdacee1266ce517ce1d3207711b4fd26056b52e1f34b00fc046580b81",
+      "model_timings_present": false,
+      "error": null,
+      "latency_ms": 5.939
+    }
+  ]
+}

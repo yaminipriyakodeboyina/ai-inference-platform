@@ -1,0 +1,8 @@
+{
+  "observed_at_utc": "2027-01-01T09:44:22.679179+00:00",
+  "command": "redis-cli TTL <shared-cache test key>",
+  "key": "inference-cache:v1:5772b736180adf7e514510e0a12a926d4e2119c59c3f1ea2eaf5ac444eb8a2e3",
+  "configured_ttl_seconds": 300,
+  "observed_remaining_ttl_seconds": 238,
+  "source": "Redis cache deployment, live lookup"
+}
