@@ -1,0 +1,160 @@
+{
+  "mode": "per-client",
+  "quota": {
+    "aggregate": 50,
+    "per_client": 5,
+    "unit": "Second",
+    "header": "x-client-id"
+  },
+  "verified": false,
+  "methodology": "Within one window, exhaust customer-a on A, retest that identity on B, then send customer-b requests on B. The aggregate cap exceeds all 18 attempts in the sample. Exact counts are checked only if all samples fit within one client-clock second; synchronize clocks and avoid unrelated mock traffic.",
+  "windows": [
+    {
+      "name": "Client isolation across proxies",
+      "start_utc": "2027-01-01T08:53:14.150645+00:00",
+      "end_utc": "2027-01-01T08:53:14.351138+00:00",
+      "within_one_client_second": true,
+      "proxies": {
+        "customer-a@A": {
+          "url": "http://localhost:8082/v1/chat/completions",
+          "client_id": "customer-a",
+          "http_status_counts": {
+            "200": 8
+          },
+          "errors": [],
+          "requests": [
+            {
+              "status": 200,
+              "backend": "mock-inference-canary-6cd68cb7b6-4dxg9",
+              "error": null,
+              "latency_ms": 110.289
+            },
+            {
+              "status": 200,
+              "backend": "mock-inference-868f788b9d-k5pmd",
+              "error": null,
+              "latency_ms": 61.378
+            },
+            {
+              "status": 200,
+              "backend": "mock-inference-868f788b9d-njm7j",
+              "error": null,
+              "latency_ms": 61.513
+            },
+            {
+              "status": 200,
+              "backend": "mock-inference-868f788b9d-dm28b",
+              "error": null,
+              "latency_ms": 61.321
+            },
+            {
+              "status": 200,
+              "backend": "mock-inference-868f788b9d-dm28b",
+              "error": null,
+              "latency_ms": 61.164
+            },
+            {
+              "status": 200,
+              "backend": "mock-inference-868f788b9d-njm7j",
+              "error": null,
+              "latency_ms": 60.284
+            },
+            {
+              "status": 200,
+              "backend": "mock-inference-868f788b9d-dm28b",
+              "error": null,
+              "latency_ms": 60.624
+            },
+            {
+              "status": 200,
+              "backend": "mock-inference-868f788b9d-k5pmd",
+              "error": null,
+              "latency_ms": 60.44
+            }
+          ]
+        },
+        "customer-a@B": {
+          "url": "http://localhost:8083/v1/chat/completions",
+          "client_id": "customer-a",
+          "http_status_counts": {
+            "200": 2
+          },
+          "errors": [],
+          "requests": [
+            {
+              "status": 200,
+              "backend": "mock-inference-868f788b9d-k5pmd",
+              "error": null,
+              "latency_ms": 12.922
+            },
+            {
+              "status": 200,
+              "backend": "mock-inference-868f788b9d-k5pmd",
+              "error": null,
+              "latency_ms": 29.08
+            }
+          ]
+        },
+        "customer-b@B": {
+          "url": "http://localhost:8083/v1/chat/completions",
+          "client_id": "customer-b",
+          "http_status_counts": {
+            "200": 5,
+            "429": 3
+          },
+          "errors": [],
+          "requests": [
+            {
+              "status": 200,
+              "backend": "mock-inference-868f788b9d-dm28b",
+              "error": null,
+              "latency_ms": 10.489
+            },
+            {
+              "status": 200,
+              "backend": "mock-inference-868f788b9d-njm7j",
+              "error": null,
+              "latency_ms": 11.946
+            },
+            {
+              "status": 200,
+              "backend": "mock-inference-canary-6cd68cb7b6-4dxg9",
+              "error": null,
+              "latency_ms": 60.358
+            },
+            {
+              "status": 429,
+              "backend": null,
+              "error": null,
+              "latency_ms": 10.367
+            },
+            {
+              "status": 429,
+              "backend": null,
+              "error": null,
+              "latency_ms": 9.791
+            },
+            {
+              "status": 429,
+              "backend": null,
+              "error": null,
+              "latency_ms": 9.868
+            },
+            {
+              "status": 200,
+              "backend": "mock-inference-868f788b9d-k5pmd",
+              "error": null,
+              "latency_ms": 9.93
+            },
+            {
+              "status": 200,
+              "backend": "mock-inference-868f788b9d-njm7j",
+              "error": null,
+              "latency_ms": 10.021
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

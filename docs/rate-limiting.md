@@ -88,6 +88,44 @@ The script sends separate eight-request control waves to proxy A and proxy B, th
 
 The [recorded evidence](evidence/shared-quota.json) shows the shared window ran from 08:39:14.153530 to 08:39:14.239799 UTC on 2027-01-01. Each proxy individually admitted eight requests, but the combined wave admitted only ten. The independent controls and direct pod connections demonstrate the common Redis-backed quota. This is a local experiment with one Redis and one rate-limit service replica, not proof of production high availability.
 
+## Per-client quota isolation
+
+Apply the alternative policy manifest to the same `mock-rate-limit` resource. This replaces the original 10 requests/second aggregate-only rule.
+
+```sh
+kubectl apply -f deploy/gateway/mock-per-client-rate-limit.yaml
+kubectl describe backendtrafficpolicy mock-rate-limit
+```
+
+The policy defines a 50 requests/second aggregate guardrail plus five requests/second per distinct `x-client-id` header value. Both applicable quotas must allow a request; the per-client maximum is not reserved capacity. A client-controlled header is suitable only for this local test; production identity should be derived from authenticated credentials.
+
+With both direct pod port-forwards running, use:
+
+```sh
+RUN_ID=$(date +%Y%m%d-%H%M%S)
+python3 scripts/test-shared-quota.py --mode per-client \
+  --output "docs/evidence/per-client-quota-${RUN_ID}.json"
+```
+
+The script sends three sequential waves in one measured client-clock second.
+
+| Request wave | HTTP 200 | HTTP 429 |
+| --- | ---: | ---: |
+| Customer A via proxy A (8 requests) | 5 | 3 |
+| Customer A via proxy B (2 requests) | 0 | 2 |
+| Customer B via proxy B (8 requests) | 5 | 3 |
+| Total | 10 | 8 |
+
+[Successful retry evidence](evidence/per-client-quota-retry.json): the combined window ran from 08:57:37.150380 to 08:57:37.264138 UTC on 2027-01-01. Switching proxies did not let Customer A bypass its limit, and Customer B retained an independent quota below the aggregate guardrail.
+
+### Troubleshooting the initial failed run
+
+The [initial failed run](evidence/per-client-quota.json) admitted too many requests for Customer A. [Recorded diagnostics](evidence/per-client-initial-diagnostics.md) identified Redis context cancellation and cumulative proxy counters showing fail-open admissions.
+
+The Helm values now explicitly set a 250 ms rate-limit-service timeout and fail-closed enforcement. This prioritizes quota enforcement over availability: it returns HTTP 500 if the rate-limit decision cannot be obtained instead of silently allowing unmetered traffic. The earlier burst and shared-quota experiments were recorded before this configuration change. The successful retry confirms quota enforcement in the tested healthy-service window; it does not establish behavior during a deliberately induced service outage.
+
+Reapply `deploy/gateway/mock-rate-limit.yaml` to restore the aggregate-only 10 requests/second experiment.
+
 ## Cleanup
 
 Remove only the mock rate-limit policy to run unrestricted mock benchmarks again:

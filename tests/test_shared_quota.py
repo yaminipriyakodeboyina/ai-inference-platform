@@ -47,5 +47,35 @@ class SharedQuotaTests(unittest.TestCase):
         self.assertFalse(MODULE.quota_verified(self.valid[1:]))
 
 
+class PerClientQuotaTests(unittest.TestCase):
+    def setUp(self):
+        self.valid = [{
+            "within_one_client_second": True,
+            "proxies": {
+                "customer-a@A": {"http_status_counts": {"200": 5, "429": 3}, "errors": []},
+                "customer-a@B": {"http_status_counts": {"429": 2}, "errors": []},
+                "customer-b@B": {"http_status_counts": {"200": 5, "429": 3}, "errors": []},
+            },
+        }]
+
+    def test_client_isolation_verified(self):
+        self.assertTrue(MODULE.per_client_verified(self.valid))
+
+    def test_same_client_escapes_quota_on_second_proxy(self):
+        observed = copy.deepcopy(self.valid)
+        observed[0]["proxies"]["customer-a@B"]["http_status_counts"] = {"200": 2}
+        self.assertFalse(MODULE.per_client_verified(observed))
+
+    def test_other_client_is_starved(self):
+        observed = copy.deepcopy(self.valid)
+        observed[0]["proxies"]["customer-b@B"]["http_status_counts"] = {"429": 8}
+        self.assertFalse(MODULE.per_client_verified(observed))
+
+    def test_crossed_window_not_verified(self):
+        observed = copy.deepcopy(self.valid)
+        observed[0]["within_one_client_second"] = False
+        self.assertFalse(MODULE.per_client_verified(observed))
+
+
 if __name__ == "__main__":
     unittest.main()

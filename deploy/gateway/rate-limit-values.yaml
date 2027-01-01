@@ -2,6 +2,9 @@
 config:
   envoyGateway:
     rateLimit:
+      # Avoid silently allowing requests when the quota service is unavailable.
+      timeout: 250ms
+      failClosed: true
       backend:
         type: Redis
         redis:

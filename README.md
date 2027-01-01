@@ -76,7 +76,7 @@ A Redis-backed Envoy rate-limit policy capped the default mock route at 10 reque
 
 A subsequent [two-proxy controlled experiment](docs/evidence/shared-quota.json) targeted each Envoy pod directly. Both independent control windows admitted 8/8 requests. In a separate shared window, proxy A admitted 8/8; proxy B admitted 2/8 and rejected 6/8 with HTTP 429. Both proxies collectively admitted exactly 10 of 16 requests in the same measured client-clock second. This verifies shared-quota enforcement in the local two-replica cluster.
 
-See [rate-limit setup and multi-proxy testing](docs/rate-limiting.md).
+A further [per-client isolation test](docs/evidence/per-client-quota-retry.json) used a 50 req/s aggregate guardrail plus five req/s per distinct client identity. Within one measured client-clock second, Customer A received 5 allowed and 5 rejected requests across both proxies, while Customer B received its own 5 allowed and 3 rejected requests. An initial failed test exposed rate-limit service errors and fail-open behavior; the retry passed after configuring a 250 ms timeout and fail-closed enforcement. See [troubleshooting evidence](docs/evidence/per-client-initial-diagnostics.md) and [rate-limit setup and multi-proxy testing](docs/rate-limiting.md).
 
 ## Quick start
 
@@ -186,7 +186,7 @@ The load tool records per-request latency, HTTP status, replica identity for moc
 - [x] Python unit tests and mock-container CI configuration
 - [x] Weighted canary routing and rollback
 - [x] Redis-backed global rate limiting, verified across two Envoy proxy replicas
-- [ ] Per-client rate-limit experiments
+- [x] Per-client quota isolation across two Envoy replicas, including fail-open troubleshooting
 - [ ] Redis-backed response caching
 - [ ] Go reconciliation controller and autoscaling
 - [ ] Prometheus/Grafana dashboards, sustained load tests and demo

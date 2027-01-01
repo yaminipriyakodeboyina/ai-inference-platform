@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verify a 10-request/s quota shared by two directly forwarded Envoy pods."""
+"""Verify shared or per-client quotas through two directly forwarded Envoy pods."""
 
 import argparse
 from collections import Counter
@@ -20,13 +20,14 @@ BODY = json.dumps({
 WAVE_SIZE = 8
 
 
-def send(url):
+def send(url, client_id=None):
     start = time.perf_counter()
     status, backend, error = None, None, None
     try:
-        req = Request(url, data=BODY, headers={
-            "Content-Type": "application/json", "Connection": "close",
-        })
+        headers = {"Content-Type": "application/json", "Connection": "close"}
+        if client_id is not None:
+            headers["X-Client-ID"] = client_id
+        req = Request(url, data=BODY, headers=headers)
         with urlopen(req, timeout=5) as response:
             status = response.status
             backend = response.headers.get("X-Mock-Backend")
@@ -55,10 +56,11 @@ def run_window(name, waves, pool):
     time.sleep(max(0, target - time.time()))
     start = time.time()
     results = {}
-    for proxy, url in waves:
-        raw = list(pool.map(send, [url] * WAVE_SIZE))
-        results[proxy] = {
+    for label, url, client_id, count in waves:
+        raw = list(pool.map(send, [url] * count, [client_id] * count))
+        results[label] = {
             "url": url,
+            "client_id": client_id,
             "http_status_counts": dict(Counter(
                 str(r["status"]) if r["status"] is not None else "no_response" for r in raw
             )),
@@ -71,12 +73,7 @@ def run_window(name, waves, pool):
             "proxies": results}
 
 
-def quota_verified(windows):
-    expected = [
-        {"A": {"200": 8}},
-        {"B": {"200": 8}},
-        {"A": {"200": 8}, "B": {"200": 2, "429": 6}},
-    ]
+def matches_expected(windows, expected):
     if len(windows) != len(expected):
         return False
     for window, counts in zip(windows, expected):
@@ -89,8 +86,25 @@ def quota_verified(windows):
     return True
 
 
+def quota_verified(windows):
+    return matches_expected(windows, [
+        {"A": {"200": 8}},
+        {"B": {"200": 8}},
+        {"A": {"200": 8}, "B": {"200": 2, "429": 6}},
+    ])
+
+
+def per_client_verified(windows):
+    return matches_expected(windows, [{
+        "customer-a@A": {"200": 5, "429": 3},
+        "customer-a@B": {"429": 2},
+        "customer-b@B": {"200": 5, "429": 3},
+    }])
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--mode", choices=("shared", "per-client"), default="shared")
     parser.add_argument("--url-a", default="http://localhost:8082/v1/chat/completions")
     parser.add_argument("--url-b", default="http://localhost:8083/v1/chat/completions")
     parser.add_argument("--output", required=True, type=Path)
@@ -101,17 +115,31 @@ def main():
         parser.error("output already exists; choose a new filename")
 
     with ThreadPoolExecutor(max_workers=WAVE_SIZE) as pool:
-        windows = [
-            run_window("A only", [("A", args.url_a)], pool),
-            run_window("B only", [("B", args.url_b)], pool),
-            run_window("Shared quota: A then B", [("A", args.url_a), ("B", args.url_b)], pool),
-        ]
-    verified = quota_verified(windows)
+        if args.mode == "shared":
+            wave_a = ("A", args.url_a, None, WAVE_SIZE)
+            wave_b = ("B", args.url_b, None, WAVE_SIZE)
+            windows = [
+                run_window("A only", [wave_a], pool),
+                run_window("B only", [wave_b], pool),
+                run_window("Shared quota: A then B", [wave_a, wave_b], pool),
+            ]
+            verified = quota_verified(windows)
+            quota = {"requests": 10, "unit": "Second"}
+            methodology = "Two direct pod port-forwards. Individual controls run in separate seconds; then eight concurrent requests go to A followed by eight to B."
+        else:
+            windows = [run_window("Client isolation across proxies", [
+                ("customer-a@A", args.url_a, "customer-a", 8),
+                ("customer-a@B", args.url_b, "customer-a", 2),
+                ("customer-b@B", args.url_b, "customer-b", 8),
+            ], pool)]
+            verified = per_client_verified(windows)
+            quota = {"aggregate": 50, "per_client": 5, "unit": "Second", "header": "x-client-id"}
+            methodology = "Within one window, exhaust customer-a on A, retest that identity on B, then send customer-b requests on B. The aggregate cap exceeds all 18 attempts in the sample."
     output = {
-        "quota": {"requests": 10, "unit": "Second"},
-        "requests_per_wave": WAVE_SIZE,
+        "mode": args.mode,
+        "quota": quota,
         "verified": verified,
-        "methodology": "Two direct pod port-forwards. Each individual control uses a separate one-second window. In the combined window, eight concurrent requests go to A, then eight to B. The exact expected counts are checked only when every sample fits inside one client-clock second; the cluster and client clocks must agree and no unrelated mock traffic should run.",
+        "methodology": methodology + " Exact counts are checked only if all samples fit within one client-clock second; synchronize clocks and avoid unrelated mock traffic.",
         "windows": windows,
     }
     args.output.parent.mkdir(parents=True, exist_ok=True)
@@ -121,7 +149,7 @@ def main():
     for window in windows:
         counts = {name: proxy["http_status_counts"] for name, proxy in window["proxies"].items()}
         print(f'{window["name"]}: {counts}; single client second={window["within_one_client_second"]}')
-    print("Shared quota verified:", verified)
+    print("Shared quota verified:" if args.mode == "shared" else "Per-client quota verified:", verified)
     print(f"Evidence: {args.output}")
     return 0 if verified else 1
 
