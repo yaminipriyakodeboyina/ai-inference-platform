@@ -17,11 +17,15 @@ flowchart TD
         Route["Gateway API HTTPRoutes"]
         Route --> Controller
         Controller -. configures .-> Envoy
-        Envoy -->|Default request| MockService["Mock Service"]
+        Envoy -. quota check .-> RateLimit["Rate Limit Service"]
+        RateLimit --> Redis["Redis counters"]
+        Envoy -->|"Default request: 90%"| MockService["Stable mock Service"]
+        Envoy -->|"Default request: 10%"| CanaryService["Canary mock Service"]
         Envoy -->|X-Inference-Backend: real| RealService["Real inference Service"]
         MockService --> M1["Mock replica 1"]
         MockService --> M2["Mock replica 2"]
         MockService --> M3["Mock replica 3"]
+        CanaryService --> C1["Canary replica (50 ms delay)"]
         RealService --> R1["llama.cpp / Qwen 0.5B"]
     end
 ```
@@ -32,7 +36,7 @@ Service references let Envoy discover ready endpoints; it forwards requests dire
 
 - **Model serving:** Qwen2.5-0.5B-Instruct (Q4_K_M) via llama.cpp on CPU, plus an OpenAI-shaped mock API for controlled tests.
 - **Kubernetes reliability:** three mock replicas, one real instance, ClusterIP Services, startup/readiness/liveness probes, resource requests and limits, rolling updates, and ReplicaSet self-healing.
-- **Traffic management:** Envoy Gateway with HTTPRoute matching by path and selection header; access logs verify the selected upstream.
+- **Traffic management:** Envoy Gateway with HTTPRoute matching by path and selection header, weighted 90/10 mock canary routing, zero-weight rollback without restarting the canary, and an optional Redis-backed global rate limit; access logs verify the selected upstream.
 - **Performance engineering:** bounded concurrent load generator, raw measurements, API contract tests, and automated CI.
 
 ## Measured results
@@ -53,9 +57,28 @@ These are short, local experiments, not sustained capacity or production perform
 
 See the [detailed experiment evidence](docs/evidence/milestone-1.md) for raw records, model provenance, reproducibility commands, limitations, and access-log samples.
 
+### Weighted traffic and rollback
+
+Both experiments used 500 measured mock requests, concurrency 10, and the same fixed prompt. The canary ran the same mock image with a simulated 50 ms inference delay.
+
+| Experiment | Stable / canary requests | HTTP 200 | Throughput | P95 latency | P99 latency |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| [90/10 canary](docs/evidence/mock-canary-90-10.json) | 451 / 49 (90.2% / 9.8%) | 500/500 | 676.00 req/s | 59.79 ms | 63.95 ms |
+| [100/0 rollback](docs/evidence/mock-canary-rollback.json) | 500 / 0 | 500/500 | 904.78 req/s | 16.99 ms | 18.88 ms |
+
+P95 latency fell approximately 72% in the rollback sample; the canary pod remained running. This demonstrates request-level traffic shifting and rollback without redeploying the backend. The measurements are brief local samples, not a sustained production benchmark or a measured rollback convergence time.
+
+See [weighted routing and rollback](docs/canary-routing.md) for the commands and reproducibility details.
+
+### Global request rate limiting
+
+A Redis-backed Envoy rate-limit policy capped the default mock route at 10 requests per second. A [100-request burst at concurrency 10](docs/evidence/mock-rate-limit-100-c10.json) resulted in **20 HTTP 200 responses and 80 HTTP 429 responses**, with all allowed requests distributed across the three stable pods. The 165 ms measurement spanned a one-second UTC boundary; the result is consistent with two fixed-window quotas, not a sustained rate of 121 successful requests/s. The real-model route was excluded from the policy.
+
+The experiment demonstrates rate-limit enforcement on one Envoy proxy; shared Redis enforcement across multiple proxy replicas is not yet empirically verified. See [rate-limit setup and testing](docs/rate-limiting.md).
+
 ## Quick start
 
-Prerequisites: Docker Desktop or Docker Engine, kind, kubectl, Helm, Python 3.10+, and sufficient memory for the small CPU model. Run the following from a clean clone of the MVP.
+Prerequisites: Docker Desktop or Docker Engine, kind, kubectl, Helm, Python 3.10+, and sufficient memory for the small CPU model. Run the following from a clean clone of the repository. The default route includes the canary, so deploy both mock Services before applying the Gateway.
 
 ### 1. Create a local cluster and deploy the mock backend
 
@@ -65,8 +88,10 @@ docker build -t mock-inference:v1 services/mock-inference
 kind load docker-image mock-inference:v1 --name inference-fleet
 kubectl --context kind-inference-fleet apply \
   -f services/mock-inference/deployment.yaml \
-  -f services/mock-inference/service.yaml
+  -f services/mock-inference/service.yaml \
+  -f services/mock-inference/canary.yaml
 kubectl --context kind-inference-fleet rollout status deployment/mock-inference
+kubectl --context kind-inference-fleet rollout status deployment/mock-inference-canary
 ```
 
 ### 2. Install and configure Envoy Gateway
@@ -139,7 +164,7 @@ python -m unittest discover -s tests -v
 
 CI runs the tests on Python 3.10 and 3.12 and builds and smoke-tests the mock container. Real model weights and a Kubernetes integration environment are not required by CI.
 
-With Envoy port-forwarding active, generate new benchmark evidence without overwriting the committed baseline files:
+With Envoy port-forwarding active, generate new benchmark evidence without overwriting the committed baseline files. Remove the optional mock rate-limit policy before running unrestricted mock benchmarks (see [rate-limit cleanup](docs/rate-limiting.md#cleanup)).
 
 ```sh
 RUN_ID=$(date +%Y%m%d-%H%M%S)
@@ -157,8 +182,10 @@ The load tool records per-request latency, HTTP status, replica identity for moc
 - [x] Envoy Gateway and header-based routing
 - [x] Initial load test tooling and measured baselines
 - [x] Python unit tests and mock-container CI configuration
-- [ ] Weighted canary routing and rollback
-- [ ] Redis-backed global rate limiting and response caching
+- [x] Weighted canary routing and rollback
+- [x] Redis-backed global rate limiting (single-proxy enforcement verified)
+- [ ] Multi-proxy/shared quota and per-client rate-limit experiments
+- [ ] Redis-backed response caching
 - [ ] Go reconciliation controller and autoscaling
 - [ ] Prometheus/Grafana dashboards, sustained load tests and demo
 

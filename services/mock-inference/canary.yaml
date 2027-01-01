@@ -1,0 +1,70 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mock-inference-canary
+  namespace: default
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: mock-inference-canary
+  template:
+    metadata:
+      labels:
+        app: mock-inference-canary
+    spec:
+      containers:
+        - name: mock-inference
+          image: mock-inference:v1
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: MOCK_DELAY_MS
+              value: "50"
+            - name: MOCK_FAIL_REQUESTS
+              value: "0"
+          ports:
+            - name: http
+              containerPort: 8000
+          startupProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            periodSeconds: 2
+            timeoutSeconds: 2
+            failureThreshold: 30
+          readinessProbe:
+            httpGet:
+              path: /readyz
+              port: http
+            periodSeconds: 3
+            timeoutSeconds: 2
+            failureThreshold: 2
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            periodSeconds: 10
+            timeoutSeconds: 2
+            failureThreshold: 3
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 256Mi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: mock-inference-canary
+  namespace: default
+spec:
+  type: ClusterIP
+  selector:
+    app: mock-inference-canary
+  ports:
+    - name: http
+      port: 8000
+      targetPort: 8000
+      protocol: TCP

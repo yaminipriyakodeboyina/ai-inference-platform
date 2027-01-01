@@ -1,0 +1,939 @@
+{
+  "summary": {
+    "started_at_utc": "2027-01-01T08:26:27.922903+00:00",
+    "url": "http://localhost:8080/v1/chat/completions",
+    "backend": "mock",
+    "model": "mock-model",
+    "requests": 100,
+    "concurrency": 10,
+    "warmup_requests": 0,
+    "max_tokens": 64,
+    "timeout_seconds": 30,
+    "successes": 20,
+    "failures": 80,
+    "http_status_counts": {
+      "200": 20,
+      "429": 80
+    },
+    "error_counts": {
+      "HTTPError": 80
+    },
+    "duration_seconds": 0.165,
+    "successful_requests_per_second": 121.0,
+    "successful_request_latency_ms": {
+      "p50": 38.908,
+      "p95": 60.536,
+      "p99": 76.878
+    },
+    "mock_backend_counts": {
+      "mock-inference-868f788b9d-njm7j": 8,
+      "mock-inference-868f788b9d-k5pmd": 7,
+      "mock-inference-868f788b9d-dm28b": 5
+    },
+    "completion_tokens": null,
+    "completion_tokens_per_wall_second": null,
+    "methodology": "Sequential warmup excluded; bounded concurrent HTTP requests with fresh connections and one fixed prompt. Latency measures request initiation through complete response decoding, excluding executor queue wait. Percentiles include successful requests only. Model-internal prompt caching may affect repeated prompts."
+  },
+  "requests": [
+    {
+      "request": 1,
+      "status": 200,
+      "success": true,
+      "latency_ms": 57.718,
+      "mock_backend": "mock-inference-868f788b9d-njm7j",
+      "completion_tokens": null,
+      "error": null
+    },
+    {
+      "request": 2,
+      "status": 200,
+      "success": true,
+      "latency_ms": 53.618,
+      "mock_backend": "mock-inference-868f788b9d-k5pmd",
+      "completion_tokens": null,
+      "error": null
+    },
+    {
+      "request": 3,
+      "status": 200,
+      "success": true,
+      "latency_ms": 53.772,
+      "mock_backend": "mock-inference-868f788b9d-k5pmd",
+      "completion_tokens": null,
+      "error": null
+    },
+    {
+      "request": 4,
+      "status": 200,
+      "success": true,
+      "latency_ms": 76.878,
+      "mock_backend": "mock-inference-868f788b9d-dm28b",
+      "completion_tokens": null,
+      "error": null
+    },
+    {
+      "request": 5,
+      "status": 200,
+      "success": true,
+      "latency_ms": 60.536,
+      "mock_backend": "mock-inference-868f788b9d-njm7j",
+      "completion_tokens": null,
+      "error": null
+    },
+    {
+      "request": 6,
+      "status": 200,
+      "success": true,
+      "latency_ms": 55.884,
+      "mock_backend": "mock-inference-868f788b9d-njm7j",
+      "completion_tokens": null,
+      "error": null
+    },
+    {
+      "request": 7,
+      "status": 200,
+      "success": true,
+      "latency_ms": 53.839,
+      "mock_backend": "mock-inference-868f788b9d-k5pmd",
+      "completion_tokens": null,
+      "error": null
+    },
+    {
+      "request": 8,
+      "status": 200,
+      "success": true,
+      "latency_ms": 53.804,
+      "mock_backend": "mock-inference-868f788b9d-dm28b",
+      "completion_tokens": null,
+      "error": null
+    },
+    {
+      "request": 9,
+      "status": 200,
+      "success": true,
+      "latency_ms": 55.12,
+      "mock_backend": "mock-inference-868f788b9d-njm7j",
+      "completion_tokens": null,
+      "error": null
+    },
+    {
+      "request": 10,
+      "status": 200,
+      "success": true,
+      "latency_ms": 57.982,
+      "mock_backend": "mock-inference-868f788b9d-njm7j",
+      "completion_tokens": null,
+      "error": null
+    },
+    {
+      "request": 11,
+      "status": 200,
+      "success": true,
+      "latency_ms": 35.099,
+      "mock_backend": "mock-inference-868f788b9d-njm7j",
+      "completion_tokens": null,
+      "error": null
+    },
+    {
+      "request": 12,
+      "status": 200,
+      "success": true,
+      "latency_ms": 38.908,
+      "mock_backend": "mock-inference-868f788b9d-dm28b",
+      "completion_tokens": null,
+      "error": null
+    },
+    {
+      "request": 13,
+      "status": 200,
+      "success": true,
+      "latency_ms": 38.016,
+      "mock_backend": "mock-inference-868f788b9d-k5pmd",
+      "completion_tokens": null,
+      "error": null
+    },
+    {
+      "request": 14,
+      "status": 200,
+      "success": true,
+      "latency_ms": 38.307,
+      "mock_backend": "mock-inference-868f788b9d-k5pmd",
+      "completion_tokens": null,
+      "error": null
+    },
+    {
+      "request": 15,
+      "status": 200,
+      "success": true,
+      "latency_ms": 35.818,
+      "mock_backend": "mock-inference-868f788b9d-k5pmd",
+      "completion_tokens": null,
+      "error": null
+    },
+    {
+      "request": 16,
+      "status": 200,
+      "success": true,
+      "latency_ms": 34.778,
+      "mock_backend": "mock-inference-868f788b9d-njm7j",
+      "completion_tokens": null,
+      "error": null
+    },
+    {
+      "request": 17,
+      "status": 200,
+      "success": true,
+      "latency_ms": 33.368,
+      "mock_backend": "mock-inference-868f788b9d-k5pmd",
+      "completion_tokens": null,
+      "error": null
+    },
+    {
+      "request": 18,
+      "status": 200,
+      "success": true,
+      "latency_ms": 29.848,
+      "mock_backend": "mock-inference-868f788b9d-dm28b",
+      "completion_tokens": null,
+      "error": null
+    },
+    {
+      "request": 19,
+      "status": 200,
+      "success": true,
+      "latency_ms": 31.515,
+      "mock_backend": "mock-inference-868f788b9d-njm7j",
+      "completion_tokens": null,
+      "error": null
+    },
+    {
+      "request": 20,
+      "status": 200,
+      "success": true,
+      "latency_ms": 13.835,
+      "mock_backend": "mock-inference-868f788b9d-dm28b",
+      "completion_tokens": null,
+      "error": null
+    },
+    {
+      "request": 21,
+      "status": 429,
+      "success": false,
+      "latency_ms": 12.707,
+      "mock_backend": null,
+      "completion_tokens": null,
+      "error": "HTTPError"
+    },
+    {
+      "request": 22,
+      "status": 429,
+      "success": false,
+      "latency_ms": 11.625,
+      "mock_backend": null,
+      "completion_tokens": null,
+      "error": "HTTPError"
+    },
+    {
+      "request": 23,
+      "status": 429,
+      "success": false,
+      "latency_ms": 9.51,
+      "mock_backend": null,
+      "completion_tokens": null,
+      "error": "HTTPError"
+    },
+    {
+      "request": 24,
+      "status": 429,
+      "success": false,
+      "latency_ms": 10.144,
+      "mock_backend": null,
+      "completion_tokens": null,
+      "error": "HTTPError"
+    },
+    {
+      "request": 25,
+      "status": 429,
+      "success": false,
+      "latency_ms": 8.612,
+      "mock_backend": null,
+      "completion_tokens": null,
+      "error": "HTTPError"
+    },
+    {
+      "request": 26,
+      "status": 429,
+      "success": false,
+      "latency_ms": 8.038,
+      "mock_backend": null,
+      "completion_tokens": null,
+      "error": "HTTPError"
+    },
+    {
+      "request": 27,
+      "status": 429,
+      "success": false,
+      "latency_ms": 9.32,
+      "mock_backend": null,
+      "completion_tokens": null,
+      "error": "HTTPError"
+    },
+    {
+      "request": 28,
+      "status": 429,
+      "success": false,
+      "latency_ms": 8.781,
+      "mock_backend": null,
+      "completion_tokens": null,
+      "error": "HTTPError"
+    },
+    {
+      "request": 29,
+      "status": 429,
+      "success": false,
+      "latency_ms": 7.705,
+      "mock_backend": null,
+      "completion_tokens": null,
+      "error": "HTTPError"
+    },
+    {
+      "request": 30,
+      "status": 429,
+      "success": false,
+      "latency_ms": 9.119,
+      "mock_backend": null,
+      "completion_tokens": null,
+      "error": "HTTPError"
+    },
+    {
+      "request": 31,
+      "status": 429,
+      "success": false,
+      "latency_ms": 10.299,
+      "mock_backend": null,
+      "completion_tokens": null,
+      "error": "HTTPError"
+    },
+    {
+      "request": 32,
+      "status": 429,
+      "success": false,
+      "latency_ms": 9.684,
+      "mock_backend": null,
+      "completion_tokens": null,
+      "error": "HTTPError"
+    },
+    {
+      "request": 33,
+      "status": 429,
+      "success": false,
+      "latency_ms": 7.982,
+      "mock_backend": null,
+      "completion_tokens": null,
+      "error": "HTTPError"
+    },
+    {
+      "request": 34,
+      "status": 429,
+      "success": false,
+      "latency_ms": 8.093,
+      "mock_backend": null,
+      "completion_tokens": null,
+      "error": "HTTPError"
+    },
+    {
+      "request": 35,
+      "status": 429,
+      "success": false,
+      "latency_ms": 8.482,
+      "mock_backend": null,
+      "completion_tokens": null,
+      "error": "HTTPError"
+    },
+    {
+      "request": 36,
+      "status": 429,
+      "success": false,
+      "latency_ms": 8.827,
+      "mock_backend": null,
+      "completion_tokens": null,
+      "error": "HTTPError"
+    },
+    {
+      "request": 37,
+      "status": 429,
+      "success": false,
+      "latency_ms": 8.104,
+      "mock_backend": null,
+      "completion_tokens": null,
+      "error": "HTTPError"
+    },
+    {
+      "request": 38,
+      "status": 429,
+      "success": false,
+      "latency_ms": 8.208,
+      "mock_backend": null,
+      "completion_tokens": null,
+      "error": "HTTPError"
+    },
+    {
+      "request": 39,
+      "status": 429,
+      "success": false,
+      "latency_ms": 6.944,
+      "mock_backend": null,
+      "completion_tokens": null,
+      "error": "HTTPError"
+    },
+    {
+      "request": 40,
+      "status": 429,
+      "success": false,
+      "latency_ms": 7.113,
+      "mock_backend": null,
+      "completion_tokens": null,
+      "error": "HTTPError"
+    },
+    {
+      "request": 41,
+      "status": 429,
+      "success": false,
+      "latency_ms": 8.515,
+      "mock_backend": null,
+      "completion_tokens": null,
+      "error": "HTTPError"
+    },
+    {
+      "request": 42,
+      "status": 429,
+      "success": false,
+      "latency_ms": 9.619,
+      "mock_backend": null,
+      "completion_tokens": null,
+      "error": "HTTPError"
+    },
+    {
+      "request": 43,
+      "status": 429,
+      "success": false,
+      "latency_ms": 9.133,
+      "mock_backend": null,
+      "completion_tokens": null,
+      "error": "HTTPError"
+    },
+    {
+      "request": 44,
+      "status": 429,
+      "success": false,
+      "latency_ms": 9.422,
+      "mock_backend": null,
+      "completion_tokens": null,
+      "error": "HTTPError"
+    },
+    {
+      "request": 45,
+      "status": 429,
+      "success": false,
+      "latency_ms": 10.11,
+      "mock_backend": null,
+      "completion_tokens": null,
+      "error": "HTTPError"
+    },
+    {
+      "request": 46,
+      "status": 429,
+      "success": false,
+      "latency_ms": 8.915,
+      "mock_backend": null,
+      "completion_tokens": null,
+      "error": "HTTPError"
+    },
+    {
+      "request": 47,
+      "status": 429,
+      "success": false,
+      "latency_ms": 7.253,
+      "mock_backend": null,
+      "completion_tokens": null,
+      "error": "HTTPError"
+    },
+    {
+      "request": 48,
+      "status": 429,
+      "success": false,
+      "latency_ms": 9.415,
+      "mock_backend": null,
+      "completion_tokens": null,
+      "error": "HTTPError"
+    },
+    {
+      "request": 49,
+      "status": 429,
+      "success": false,
+      "latency_ms": 8.735,
+      "mock_backend": null,
+      "completion_tokens": null,
+      "error": "HTTPError"
+    },
+    {
+      "request": 50,
+      "status": 429,
+      "success": false,
+      "latency_ms": 9.34,
+      "mock_backend": null,
+      "completion_tokens": null,
+      "error": "HTTPError"
+    },
+    {
+      "request": 51,
+      "status": 429,
+      "success": false,
+      "latency_ms": 8.118,
+      "mock_backend": null,
+      "completion_tokens": null,
+      "error": "HTTPError"
+    },
+    {
+      "request": 52,
+      "status": 429,
+      "success": false,
+      "latency_ms": 10.264,
+      "mock_backend": null,
+      "completion_tokens": null,
+      "error": "HTTPError"
+    },
+    {
+      "request": 53,
+      "status": 429,
+      "success": false,
+      "latency_ms": 8.03,
+      "mock_backend": null,
+      "completion_tokens": null,
+      "error": "HTTPError"
+    },
+    {
+      "request": 54,
+      "status": 429,
+      "success": false,
+      "latency_ms": 8.069,
+      "mock_backend": null,
+      "completion_tokens": null,
+      "error": "HTTPError"
+    },
+    {
+      "request": 55,
+      "status": 429,
+      "success": false,
+      "latency_ms": 9.093,
+      "mock_backend": null,
+      "completion_tokens": null,
+      "error": "HTTPError"
+    },
+    {
+      "request": 56,
+      "status": 429,
+      "success": false,
+      "latency_ms": 7.571,
+      "mock_backend": null,
+      "completion_tokens": null,
+      "error": "HTTPError"
+    },
+    {
+      "request": 57,
+      "status": 429,
+      "success": false,
+      "latency_ms": 9.082,
+      "mock_backend": null,
+      "completion_tokens": null,
+      "error": "HTTPError"
+    },
+    {
+      "request": 58,
+      "status": 429,
+      "success": false,
+      "latency_ms": 7.824,
+      "mock_backend": null,
+      "completion_tokens": null,
+      "error": "HTTPError"
+    },
+    {
+      "request": 59,
+      "status": 429,
+      "success": false,
+      "latency_ms": 7.989,
+      "mock_backend": null,
+      "completion_tokens": null,
+      "error": "HTTPError"
+    },
+    {
+      "request": 60,
+      "status": 429,
+      "success": false,
+      "latency_ms": 8.257,
+      "mock_backend": null,
+      "completion_tokens": null,
+      "error": "HTTPError"
+    },
+    {
+      "request": 61,
+      "status": 429,
+      "success": false,
+      "latency_ms": 12.406,
+      "mock_backend": null,
+      "completion_tokens": null,
+      "error": "HTTPError"
+    },
+    {
+      "request": 62,
+      "status": 429,
+      "success": false,
+      "latency_ms": 11.288,
+      "mock_backend": null,
+      "completion_tokens": null,
+      "error": "HTTPError"
+    },
+    {
+      "request": 63,
+      "status": 429,
+      "success": false,
+      "latency_ms": 11.562,
+      "mock_backend": null,
+      "completion_tokens": null,
+      "error": "HTTPError"
+    },
+    {
+      "request": 64,
+      "status": 429,
+      "success": false,
+      "latency_ms": 10.76,
+      "mock_backend": null,
+      "completion_tokens": null,
+      "error": "HTTPError"
+    },
+    {
+      "request": 65,
+      "status": 429,
+      "success": false,
+      "latency_ms": 12.073,
+      "mock_backend": null,
+      "completion_tokens": null,
+      "error": "HTTPError"
+    },
+    {
+      "request": 66,
+      "status": 429,
+      "success": false,
+      "latency_ms": 12.498,
+      "mock_backend": null,
+      "completion_tokens": null,
+      "error": "HTTPError"
+    },
+    {
+      "request": 67,
+      "status": 429,
+      "success": false,
+      "latency_ms": 12.497,
+      "mock_backend": null,
+      "completion_tokens": null,
+      "error": "HTTPError"
+    },
+    {
+      "request": 68,
+      "status": 429,
+      "success": false,
+      "latency_ms": 12.132,
+      "mock_backend": null,
+      "completion_tokens": null,
+      "error": "HTTPError"
+    },
+    {
+      "request": 69,
+      "status": 429,
+      "success": false,
+      "latency_ms": 12.407,
+      "mock_backend": null,
+      "completion_tokens": null,
+      "error": "HTTPError"
+    },
+    {
+      "request": 70,
+      "status": 429,
+      "success": false,
+      "latency_ms": 11.372,
+      "mock_backend": null,
+      "completion_tokens": null,
+      "error": "HTTPError"
+    },
+    {
+      "request": 71,
+      "status": 429,
+      "success": false,
+      "latency_ms": 10.059,
+      "mock_backend": null,
+      "completion_tokens": null,
+      "error": "HTTPError"
+    },
+    {
+      "request": 72,
+      "status": 429,
+      "success": false,
+      "latency_ms": 10.2,
+      "mock_backend": null,
+      "completion_tokens": null,
+      "error": "HTTPError"
+    },
+    {
+      "request": 73,
+      "status": 429,
+      "success": false,
+      "latency_ms": 11.014,
+      "mock_backend": null,
+      "completion_tokens": null,
+      "error": "HTTPError"
+    },
+    {
+      "request": 74,
+      "status": 429,
+      "success": false,
+      "latency_ms": 9.836,
+      "mock_backend": null,
+      "completion_tokens": null,
+      "error": "HTTPError"
+    },
+    {
+      "request": 75,
+      "status": 429,
+      "success": false,
+      "latency_ms": 9.031,
+      "mock_backend": null,
+      "completion_tokens": null,
+      "error": "HTTPError"
+    },
+    {
+      "request": 76,
+      "status": 429,
+      "success": false,
+      "latency_ms": 7.826,
+      "mock_backend": null,
+      "completion_tokens": null,
+      "error": "HTTPError"
+    },
+    {
+      "request": 77,
+      "status": 429,
+      "success": false,
+      "latency_ms": 8.414,
+      "mock_backend": null,
+      "completion_tokens": null,
+      "error": "HTTPError"
+    },
+    {
+      "request": 78,
+      "status": 429,
+      "success": false,
+      "latency_ms": 8.77,
+      "mock_backend": null,
+      "completion_tokens": null,
+      "error": "HTTPError"
+    },
+    {
+      "request": 79,
+      "status": 429,
+      "success": false,
+      "latency_ms": 7.773,
+      "mock_backend": null,
+      "completion_tokens": null,
+      "error": "HTTPError"
+    },
+    {
+      "request": 80,
+      "status": 429,
+      "success": false,
+      "latency_ms": 7.683,
+      "mock_backend": null,
+      "completion_tokens": null,
+      "error": "HTTPError"
+    },
+    {
+      "request": 81,
+      "status": 429,
+      "success": false,
+      "latency_ms": 9.087,
+      "mock_backend": null,
+      "completion_tokens": null,
+      "error": "HTTPError"
+    },
+    {
+      "request": 82,
+      "status": 429,
+      "success": false,
+      "latency_ms": 10.26,
+      "mock_backend": null,
+      "completion_tokens": null,
+      "error": "HTTPError"
+    },
+    {
+      "request": 83,
+      "status": 429,
+      "success": false,
+      "latency_ms": 10.542,
+      "mock_backend": null,
+      "completion_tokens": null,
+      "error": "HTTPError"
+    },
+    {
+      "request": 84,
+      "status": 429,
+      "success": false,
+      "latency_ms": 8.085,
+      "mock_backend": null,
+      "completion_tokens": null,
+      "error": "HTTPError"
+    },
+    {
+      "request": 85,
+      "status": 429,
+      "success": false,
+      "latency_ms": 9.579,
+      "mock_backend": null,
+      "completion_tokens": null,
+      "error": "HTTPError"
+    },
+    {
+      "request": 86,
+      "status": 429,
+      "success": false,
+      "latency_ms": 8.51,
+      "mock_backend": null,
+      "completion_tokens": null,
+      "error": "HTTPError"
+    },
+    {
+      "request": 87,
+      "status": 429,
+      "success": false,
+      "latency_ms": 7.806,
+      "mock_backend": null,
+      "completion_tokens": null,
+      "error": "HTTPError"
+    },
+    {
+      "request": 88,
+      "status": 429,
+      "success": false,
+      "latency_ms": 9.422,
+      "mock_backend": null,
+      "completion_tokens": null,
+      "error": "HTTPError"
+    },
+    {
+      "request": 89,
+      "status": 429,
+      "success": false,
+      "latency_ms": 7.689,
+      "mock_backend": null,
+      "completion_tokens": null,
+      "error": "HTTPError"
+    },
+    {
+      "request": 90,
+      "status": 429,
+      "success": false,
+      "latency_ms": 9.478,
+      "mock_backend": null,
+      "completion_tokens": null,
+      "error": "HTTPError"
+    },
+    {
+      "request": 91,
+      "status": 429,
+      "success": false,
+      "latency_ms": 7.362,
+      "mock_backend": null,
+      "completion_tokens": null,
+      "error": "HTTPError"
+    },
+    {
+      "request": 92,
+      "status": 429,
+      "success": false,
+      "latency_ms": 7.984,
+      "mock_backend": null,
+      "completion_tokens": null,
+      "error": "HTTPError"
+    },
+    {
+      "request": 93,
+      "status": 429,
+      "success": false,
+      "latency_ms": 8.22,
+      "mock_backend": null,
+      "completion_tokens": null,
+      "error": "HTTPError"
+    },
+    {
+      "request": 94,
+      "status": 429,
+      "success": false,
+      "latency_ms": 6.942,
+      "mock_backend": null,
+      "completion_tokens": null,
+      "error": "HTTPError"
+    },
+    {
+      "request": 95,
+      "status": 429,
+      "success": false,
+      "latency_ms": 6.794,
+      "mock_backend": null,
+      "completion_tokens": null,
+      "error": "HTTPError"
+    },
+    {
+      "request": 96,
+      "status": 429,
+      "success": false,
+      "latency_ms": 7.086,
+      "mock_backend": null,
+      "completion_tokens": null,
+      "error": "HTTPError"
+    },
+    {
+      "request": 97,
+      "status": 429,
+      "success": false,
+      "latency_ms": 6.95,
+      "mock_backend": null,
+      "completion_tokens": null,
+      "error": "HTTPError"
+    },
+    {
+      "request": 98,
+      "status": 429,
+      "success": false,
+      "latency_ms": 6.968,
+      "mock_backend": null,
+      "completion_tokens": null,
+      "error": "HTTPError"
+    },
+    {
+      "request": 99,
+      "status": 429,
+      "success": false,
+      "latency_ms": 6.266,
+      "mock_backend": null,
+      "completion_tokens": null,
+      "error": "HTTPError"
+    },
+    {
+      "request": 100,
+      "status": 429,
+      "success": false,
+      "latency_ms": 6.488,
+      "mock_backend": null,
+      "completion_tokens": null,
+      "error": "HTTPError"
+    }
+  ]
+}

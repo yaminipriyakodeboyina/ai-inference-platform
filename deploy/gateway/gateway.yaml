@@ -55,3 +55,7 @@ spec:
       backendRefs:
         - name: mock-inference
           port: 8000
+          weight: 90
+        - name: mock-inference-canary
+          port: 8000
+          weight: 10

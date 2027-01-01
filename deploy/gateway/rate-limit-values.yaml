@@ -1,0 +1,8 @@
+# Overlay the existing Envoy Gateway Helm release for the local Redis backend.
+config:
+  envoyGateway:
+    rateLimit:
+      backend:
+        type: Redis
+        redis:
+          url: redis.redis-system.svc.cluster.local:6379
