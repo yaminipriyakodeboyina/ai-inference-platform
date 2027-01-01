@@ -21,7 +21,7 @@ jobs:
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: ${{ matrix.python-version }}
       - name: Install test dependencies
@@ -43,9 +43,20 @@ jobs:
         run: docker build -t mock-inference:ci services/mock-inference
       - name: Smoke-test container
         run: |
-          docker run --rm -d --name mock-inference-ci -p 127.0.0.1:8001:8000 mock-inference:ci
-          trap 'docker stop mock-inference-ci >/dev/null 2>&1 || true' EXIT
-          curl -fsS --retry 10 --retry-connrefused --retry-delay 1 http://localhost:8001/healthz
-          curl -fsS -i http://localhost:8001/v1/chat/completions \
+          docker run -d --name mock-inference-ci -p 127.0.0.1:8001:8000 mock-inference:ci
+          trap 'docker logs mock-inference-ci || true; docker rm -f mock-inference-ci >/dev/null 2>&1 || true' EXIT
+          ready=0
+          for attempt in $(seq 1 30); do
+            if curl -fsS --max-time 2 http://127.0.0.1:8001/healthz; then
+              ready=1
+              break
+            fi
+            sleep 1
+          done
+          if [ "$ready" -ne 1 ]; then
+            echo "Mock inference server did not become ready"
+            exit 1
+          fi
+          curl -fsS -i --max-time 10 http://127.0.0.1:8001/v1/chat/completions \
             -H 'Content-Type: application/json' \
             -d '{"model":"mock-model","messages":[{"role":"user","content":"Hello"}]}'
