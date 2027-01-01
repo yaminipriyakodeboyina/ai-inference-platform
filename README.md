@@ -1,6 +1,6 @@
 # Kubernetes-Native AI Inference Platform
 
-[![CI](https://github.com/yaminipriyakodeboyina/ai-inference-platform/actions/workflows/ci.yml/badge.svg)](https://github.com/yaminipriyakodeboyina/ai-inference-platform/actions/workflows/ci.yml)
+[![CI](https://github.com/yaminipriyakodeboyina/ai-inference-platform/actions/workflows/ci.yml/badge.svg?branch=main&event=push)](https://github.com/yaminipriyakodeboyina/ai-inference-platform/actions/workflows/ci.yml)
 
 A working, local inference platform serving both a quantized **Qwen LLM** and a configurable mock backend on Kubernetes. Envoy Gateway provides a single OpenAI-compatible HTTP endpoint, application-level routing, and access logs. The project explores reliability and performance engineering for AI-serving infrastructure, with reproducible tests and measured results.
 
