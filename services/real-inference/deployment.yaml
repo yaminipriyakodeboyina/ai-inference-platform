@@ -1,0 +1,63 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: real-inference
+  namespace: default
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: real-inference
+  template:
+    metadata:
+      labels:
+        app: real-inference
+    spec:
+      containers:
+        - name: llama-server
+          image: real-inference:qwen-0.5b-v1
+          imagePullPolicy: IfNotPresent
+          args:
+            - -m
+            - /models/qwen.gguf
+            - --alias
+            - qwen-0.5b
+            - --host
+            - 0.0.0.0
+            - --port
+            - "8080"
+            - -c
+            - "2048"
+            - -t
+            - "4"
+          ports:
+            - name: http
+              containerPort: 8080
+          startupProbe:
+            httpGet:
+              path: /health
+              port: http
+            periodSeconds: 5
+            timeoutSeconds: 2
+            failureThreshold: 60
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: http
+            periodSeconds: 3
+            timeoutSeconds: 2
+            failureThreshold: 2
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: http
+            periodSeconds: 10
+            timeoutSeconds: 2
+            failureThreshold: 3
+          resources:
+            requests:
+              cpu: "1"
+              memory: 1Gi
+            limits:
+              cpu: "4"
+              memory: 2Gi
