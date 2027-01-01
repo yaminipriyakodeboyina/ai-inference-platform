@@ -1,0 +1,264 @@
+{
+  "quota": {
+    "requests": 10,
+    "unit": "Second"
+  },
+  "requests_per_wave": 8,
+  "verified": true,
+  "methodology": "Two direct pod port-forwards. Each individual control uses a separate one-second window. In the combined window, eight concurrent requests go to A, then eight to B. The exact expected counts are checked only when every sample fits inside one client-clock second; the cluster and client clocks must agree and no unrelated mock traffic should run.",
+  "windows": [
+    {
+      "name": "A only",
+      "start_utc": "2027-01-01T08:39:12.153133+00:00",
+      "end_utc": "2027-01-01T08:39:12.222660+00:00",
+      "within_one_client_second": true,
+      "proxies": {
+        "A": {
+          "url": "http://localhost:8082/v1/chat/completions",
+          "http_status_counts": {
+            "200": 8
+          },
+          "errors": [],
+          "requests": [
+            {
+              "status": 200,
+              "backend": "mock-inference-868f788b9d-k5pmd",
+              "error": null,
+              "latency_ms": 68.414
+            },
+            {
+              "status": 200,
+              "backend": "mock-inference-868f788b9d-njm7j",
+              "error": null,
+              "latency_ms": 67.603
+            },
+            {
+              "status": 200,
+              "backend": "mock-inference-868f788b9d-dm28b",
+              "error": null,
+              "latency_ms": 67.454
+            },
+            {
+              "status": 200,
+              "backend": "mock-inference-868f788b9d-dm28b",
+              "error": null,
+              "latency_ms": 67.27
+            },
+            {
+              "status": 200,
+              "backend": "mock-inference-868f788b9d-njm7j",
+              "error": null,
+              "latency_ms": 66.837
+            },
+            {
+              "status": 200,
+              "backend": "mock-inference-868f788b9d-njm7j",
+              "error": null,
+              "latency_ms": 65.588
+            },
+            {
+              "status": 200,
+              "backend": "mock-inference-868f788b9d-dm28b",
+              "error": null,
+              "latency_ms": 65.985
+            },
+            {
+              "status": 200,
+              "backend": "mock-inference-868f788b9d-k5pmd",
+              "error": null,
+              "latency_ms": 65.106
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "B only",
+      "start_utc": "2027-01-01T08:39:13.150120+00:00",
+      "end_utc": "2027-01-01T08:39:13.278919+00:00",
+      "within_one_client_second": true,
+      "proxies": {
+        "B": {
+          "url": "http://localhost:8083/v1/chat/completions",
+          "http_status_counts": {
+            "200": 8
+          },
+          "errors": [],
+          "requests": [
+            {
+              "status": 200,
+              "backend": "mock-inference-868f788b9d-njm7j",
+              "error": null,
+              "latency_ms": 65.101
+            },
+            {
+              "status": 200,
+              "backend": "mock-inference-868f788b9d-dm28b",
+              "error": null,
+              "latency_ms": 64.603
+            },
+            {
+              "status": 200,
+              "backend": "mock-inference-868f788b9d-njm7j",
+              "error": null,
+              "latency_ms": 64.567
+            },
+            {
+              "status": 200,
+              "backend": "mock-inference-canary-6cd68cb7b6-4dxg9",
+              "error": null,
+              "latency_ms": 127.691
+            },
+            {
+              "status": 200,
+              "backend": "mock-inference-868f788b9d-dm28b",
+              "error": null,
+              "latency_ms": 63.943
+            },
+            {
+              "status": 200,
+              "backend": "mock-inference-868f788b9d-k5pmd",
+              "error": null,
+              "latency_ms": 63.667
+            },
+            {
+              "status": 200,
+              "backend": "mock-inference-868f788b9d-njm7j",
+              "error": null,
+              "latency_ms": 63.948
+            },
+            {
+              "status": 200,
+              "backend": "mock-inference-868f788b9d-k5pmd",
+              "error": null,
+              "latency_ms": 63.993
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Shared quota: A then B",
+      "start_utc": "2027-01-01T08:39:14.153530+00:00",
+      "end_utc": "2027-01-01T08:39:14.239799+00:00",
+      "within_one_client_second": true,
+      "proxies": {
+        "A": {
+          "url": "http://localhost:8082/v1/chat/completions",
+          "http_status_counts": {
+            "200": 8
+          },
+          "errors": [],
+          "requests": [
+            {
+              "status": 200,
+              "backend": "mock-inference-868f788b9d-dm28b",
+              "error": null,
+              "latency_ms": 16.812
+            },
+            {
+              "status": 200,
+              "backend": "mock-inference-868f788b9d-njm7j",
+              "error": null,
+              "latency_ms": 16.201
+            },
+            {
+              "status": 200,
+              "backend": "mock-inference-868f788b9d-dm28b",
+              "error": null,
+              "latency_ms": 19.632
+            },
+            {
+              "status": 200,
+              "backend": "mock-inference-868f788b9d-njm7j",
+              "error": null,
+              "latency_ms": 17.436
+            },
+            {
+              "status": 200,
+              "backend": "mock-inference-868f788b9d-njm7j",
+              "error": null,
+              "latency_ms": 16.879
+            },
+            {
+              "status": 200,
+              "backend": "mock-inference-canary-6cd68cb7b6-4dxg9",
+              "error": null,
+              "latency_ms": 69.3
+            },
+            {
+              "status": 200,
+              "backend": "mock-inference-canary-6cd68cb7b6-4dxg9",
+              "error": null,
+              "latency_ms": 69.599
+            },
+            {
+              "status": 200,
+              "backend": "mock-inference-canary-6cd68cb7b6-4dxg9",
+              "error": null,
+              "latency_ms": 68.736
+            }
+          ]
+        },
+        "B": {
+          "url": "http://localhost:8083/v1/chat/completions",
+          "http_status_counts": {
+            "200": 2,
+            "429": 6
+          },
+          "errors": [],
+          "requests": [
+            {
+              "status": 200,
+              "backend": "mock-inference-868f788b9d-dm28b",
+              "error": null,
+              "latency_ms": 12.592
+            },
+            {
+              "status": 429,
+              "backend": null,
+              "error": null,
+              "latency_ms": 14.636
+            },
+            {
+              "status": 429,
+              "backend": null,
+              "error": null,
+              "latency_ms": 13.647
+            },
+            {
+              "status": 429,
+              "backend": null,
+              "error": null,
+              "latency_ms": 13.8
+            },
+            {
+              "status": 429,
+              "backend": null,
+              "error": null,
+              "latency_ms": 13.858
+            },
+            {
+              "status": 200,
+              "backend": "mock-inference-868f788b9d-njm7j",
+              "error": null,
+              "latency_ms": 11.54
+            },
+            {
+              "status": 429,
+              "backend": null,
+              "error": null,
+              "latency_ms": 13.716
+            },
+            {
+              "status": 429,
+              "backend": null,
+              "error": null,
+              "latency_ms": 12.894
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

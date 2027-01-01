@@ -10,7 +10,7 @@ A working, local inference platform serving both a quantized **Qwen LLM** and a 
 
 ```mermaid
 flowchart TD
-    Client["Client / load generator"] -->|HTTP POST /v1/chat/completions| Envoy["Envoy Proxy - data plane"]
+    Client["Client / load generator"] -->|HTTP POST /v1/chat/completions| Envoy["Envoy Proxy pool - 2 replicas"]
 
     subgraph Cluster["Local Kubernetes cluster"]
         Controller["Envoy Gateway controller"]
@@ -74,7 +74,9 @@ See [weighted routing and rollback](docs/canary-routing.md) for the commands and
 
 A Redis-backed Envoy rate-limit policy capped the default mock route at 10 requests per second. A [100-request burst at concurrency 10](docs/evidence/mock-rate-limit-100-c10.json) resulted in **20 HTTP 200 responses and 80 HTTP 429 responses**, with all allowed requests distributed across the three stable pods. The 165 ms measurement spanned a one-second UTC boundary; the result is consistent with two fixed-window quotas, not a sustained rate of 121 successful requests/s. The real-model route was excluded from the policy.
 
-The experiment demonstrates rate-limit enforcement on one Envoy proxy; shared Redis enforcement across multiple proxy replicas is not yet empirically verified. See [rate-limit setup and testing](docs/rate-limiting.md).
+A subsequent [two-proxy controlled experiment](docs/evidence/shared-quota.json) targeted each Envoy pod directly. Both independent control windows admitted 8/8 requests. In a separate shared window, proxy A admitted 8/8; proxy B admitted 2/8 and rejected 6/8 with HTTP 429. Both proxies collectively admitted exactly 10 of 16 requests in the same measured client-clock second. This verifies shared-quota enforcement in the local two-replica cluster.
+
+See [rate-limit setup and multi-proxy testing](docs/rate-limiting.md).
 
 ## Quick start
 
@@ -162,7 +164,7 @@ python -m pip install -r services/mock-inference/requirements.txt -r services/mo
 python -m unittest discover -s tests -v
 ```
 
-CI runs the tests on Python 3.10 and 3.12 and builds and smoke-tests the mock container. Real model weights and a Kubernetes integration environment are not required by CI.
+CI runs the API, load-tool, and shared-quota result interpretation unit tests on Python 3.10 and 3.12 and builds and smoke-tests the mock container. Real model weights and a Kubernetes integration environment are not required by CI.
 
 With Envoy port-forwarding active, generate new benchmark evidence without overwriting the committed baseline files. Remove the optional mock rate-limit policy before running unrestricted mock benchmarks (see [rate-limit cleanup](docs/rate-limiting.md#cleanup)).
 
@@ -183,8 +185,8 @@ The load tool records per-request latency, HTTP status, replica identity for moc
 - [x] Initial load test tooling and measured baselines
 - [x] Python unit tests and mock-container CI configuration
 - [x] Weighted canary routing and rollback
-- [x] Redis-backed global rate limiting (single-proxy enforcement verified)
-- [ ] Multi-proxy/shared quota and per-client rate-limit experiments
+- [x] Redis-backed global rate limiting, verified across two Envoy proxy replicas
+- [ ] Per-client rate-limit experiments
 - [ ] Redis-backed response caching
 - [ ] Go reconciliation controller and autoscaling
 - [ ] Prometheus/Grafana dashboards, sustained load tests and demo
