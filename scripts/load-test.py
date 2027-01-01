@@ -43,6 +43,8 @@ def main():
     parser.add_argument("--timeout", type=positive_int, default=30)
     parser.add_argument("--output", type=Path, help="New JSON file (will not overwrite)")
     args = parser.parse_args()
+    if args.output and args.output.exists():
+        parser.error(f"output already exists: {args.output}; choose a new filename")
 
     model = "mock-model" if args.backend == "mock" else "qwen-0.5b"
     body = json.dumps({
