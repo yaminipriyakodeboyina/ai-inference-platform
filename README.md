@@ -327,7 +327,14 @@ The original stable mock HPA remained active throughout. These are controlled lo
 - [x] Custom Go reconciliation controller with live creation, drift repair, restart and ownership cleanup tests
 - [x] Prometheus/Grafana live dashboard, metrics discovery and request-count verification
 - [x] Paced gateway load experiment with client, Prometheus and Envoy access-log evidence
-- [ ] [Test the proposed idle timeout and pre-send retries](docs/managed-demo-503.md#how-to-verify-the-mitigation-later)
-- [ ] Sustained real-model load test and portfolio demo
+
+### Optional follow-ups
+
+Neither experiment is required to [run the platform locally](#quick-start).
+
+- **Envoy resilience.** [Test the proposed four-second idle timeout and pre-send retries](docs/managed-demo-503.md#how-to-verify-the-mitigation-later) separately on the managed mock route. The policy has passed a server-side dry run and remains undeployed.
+- **Sustained Qwen inference.** Extend the [10-request baselines](#measured-results) to 100 requests per run at concurrency levels 1, 2 and 4. Compare tokens per second, p95/p99 latency, errors, CPU and memory. These longer runs are planned.
+
+An optional portfolio demo can use the existing [Grafana dashboard and recorded results](docs/observability.md#recorded-evidence).
 
 This is an ongoing personal infrastructure project. Planned features are not represented as completed or production experience.
