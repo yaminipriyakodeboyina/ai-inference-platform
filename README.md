@@ -4,40 +4,57 @@
 
 A working, local inference platform serving both a quantized **Qwen LLM** and a configurable mock backend on Kubernetes. Envoy Gateway provides a single OpenAI-compatible HTTP endpoint, application-level routing, and access logs. The project explores reliability and performance engineering for AI-serving infrastructure, with reproducible tests and measured results.
 
-**Stack:** Kubernetes · Envoy Gateway · Gateway API · Python/FastAPI · llama.cpp · Docker · Helm
+**Stack:** Kubernetes · Envoy Gateway · Gateway API · Python/FastAPI · Go · llama.cpp · Redis · Docker · Helm
 
 ## Architecture
 
 ```mermaid
-flowchart TD
-    Client["Client / load generator"] -->|HTTP POST /v1/chat/completions| Envoy["Envoy Proxy pool - 2 replicas"]
-
-    subgraph Cluster["Local Kubernetes cluster"]
-        Controller["Envoy Gateway controller"]
-        Route["Gateway API HTTPRoutes"]
-        Route --> Controller
-        Controller -. configures .-> Envoy
-        Envoy -. mock quota check .-> RateLimit["Rate Limit Service"]
-        RateLimit --> Redis["Redis counters"]
-        Envoy -->|"Default request: 90%"| MockService["Stable mock Service"]
-        Envoy -->|"Default request: 10%"| CanaryService["Canary mock Service"]
-        Envoy -->|X-Inference-Backend: real| RealService["Real inference Service"]
-        Envoy -->|X-Inference-Backend: real-cached| CacheService["Inference cache Service"]
-        CacheService --> CP1["Cache replica 1"]
-        CacheService --> CP2["Cache replica 2"]
-        CP1 <-->|Lookup and store| CacheRedis["Redis response cache"]
-        CP2 <-->|Lookup and store| CacheRedis
-        CP1 -->|MISS or BYPASS| RealService
-        CP2 -->|MISS or BYPASS| RealService
-        MockService --> M1["Mock replica 1"]
-        MockService --> M2["Mock replica 2"]
-        MockService --> M3["Mock replica 3"]
-        CanaryService --> C1["Canary replica (50 ms delay)"]
-        RealService --> R1["llama.cpp / Qwen 0.5B"]
+flowchart TB
+    Client["Client / load generator"]
+    subgraph Cluster["Local Kubernetes cluster: inference-fleet"]
+        subgraph Control["Control plane - desired state and discovery"]
+            MD["ModelDeployment: managed-demo"]
+            Go["Custom Go controller"]
+            Children["Owned Deployment, Service, HTTPRoute"]
+            MD -. watch .-> Go
+            Go -. reconcile .-> Children
+            Go -. report status .-> MD
+            Routing["Gateway, HTTPRoutes, Services, EndpointSlices"]
+            Children -. Service and HTTPRoute .-> Routing
+            Routing -. watch .-> EG["Envoy Gateway controller"]
+            Metrics["Metrics Server"] -. CPU metrics .-> HPA["HPA: 3-6 replicas"]
+            HPA -. scales .-> StableDeployment["Stable mock Deployment"]
+        end
+        subgraph Data["Data plane - HTTP requests and Redis lookups"]
+            Envoy["Envoy Proxy pool: 2 replicas"]
+            RateLimit["Global rate-limit service"]
+            QuotaRedis["Redis quota counters"]
+            Stable["Stable mock pods: 3-6"]
+            Canary["Canary mock pod: 50 ms delay"]
+            Real["llama.cpp / Qwen 0.5B pod"]
+            Cache["Inference cache pods: 2"]
+            CacheRedis["Redis response cache"]
+            RealService["Real inference ClusterIP Service"]
+            Managed["Go-managed demo mock pods: 2"]
+            Envoy -->|"Mock quota check"| RateLimit
+            RateLimit --> QuotaRedis
+            Envoy -->|"Default: 90%, allowed"| Stable
+            Envoy -->|"Default: 10%, allowed"| Canary
+            Envoy -->|"X-Inference-Backend: real"| Real
+            Envoy -->|"X-Inference-Backend: real-cached"| Cache
+            Cache <-->|Lookup and store| CacheRedis
+            Cache -->|MISS or BYPASS| RealService
+            RealService --> Real
+            Envoy -->|"/v1/models/managed-demo/*"| Managed
+        end
+        EG -. xDS config .-> Envoy
+        StableDeployment -. Kubernetes replica management .-> Stable
+        Children -. Deployment and ReplicaSet manage .-> Managed
     end
+    Client -->|HTTP requests via port-forward| Envoy
 ```
 
-Service references let Envoy discover ready endpoints; it forwards requests directly to the selected backend pods. The controller manages proxy configuration, while the proxy handles traffic.
+**Solid arrows** represent request traffic or synchronous Redis/rate-limit lookups. **Dashed arrows** represent control-plane watches, reconciliation, endpoint discovery or xDS configuration. Envoy resolves HTTPRoute backend Service references into pod endpoints; its upstream HTTP requests go directly to selected pod IPs, rather than through those Services' ClusterIPs. The cache adapter, by contrast, calls the real inference ClusterIP Service on a cache miss or bypass. The managed demo route is isolated from the original mock quota and cache policies and is local-only. The custom controller does not process customer HTTP requests. See the [dedicated controller architecture](docs/modeldeployment-controller.md#controller-architecture) for the watch/reconciliation and serving flows.
 
 ### Implemented capabilities
 
@@ -46,6 +63,7 @@ Service references let Envoy discover ready endpoints; it forwards requests dire
 - **Traffic management:** Envoy Gateway with HTTPRoute matching by path and selection header, weighted 90/10 mock canary routing, zero-weight rollback without restarting the canary, and an optional Redis-backed global rate limit; access logs verify the selected upstream.
 - **Response caching:** optional FastAPI gateway with exact-match, client-scoped keys, a separate Redis cache, a five-minute TTL, and fallback to inference when the cache is unavailable.
 - **Autoscaling:** CPU-based Horizontal Pod Autoscaler (HPA) with Metrics Server, 3–6 stable mock replicas, bounded scale-up/down policies, and verified recovery after load.
+- **Declarative model lifecycle:** Go `ModelDeployment` controller watches and reconciles owned Deployments, Services and HTTPRoutes, reports readiness, corrects drift, and handles cleanup via owner references.
 - **Performance engineering:** bounded concurrent load generator, raw measurements, API contract tests, and automated CI.
 
 ## Measured results
@@ -201,7 +219,7 @@ python -m pip install -r services/mock-inference/requirements.txt -r services/mo
 python -m unittest discover -s tests -v
 ```
 
-CI runs the mock API, cache API, load-tool, shared-quota, cache experiment interpretation, and HPA evidence verification unit tests on Python 3.10 and 3.12 and builds and smoke-tests the mock container. Real model weights and a Kubernetes integration environment are not required by CI.
+CI runs the mock API, cache API, load-tool, shared-quota, cache experiment interpretation, and HPA evidence verification unit tests on Python 3.10 and 3.12 and builds and smoke-tests the mock container. The workflow also includes Go controller unit tests and a controller build. Real model weights and a Kubernetes integration environment are not required by CI.
 
 With Envoy port-forwarding active, generate new benchmark evidence without overwriting the committed baseline files. Remove the optional mock rate-limit policy before running unrestricted mock benchmarks (see [rate-limit cleanup](docs/rate-limiting.md#cleanup)).
 
@@ -214,6 +232,21 @@ python3 scripts/load-test.py --backend real --requests 10 --concurrency 1 \
 ```
 
 The load tool records per-request latency, HTTP status, replica identity for mock requests, success rate, aggregate throughput and token counts. Warmup requests are excluded. Benchmark files use unique names to preserve previous evidence.
+
+## Custom Go controller
+
+The namespaced `ModelDeployment` custom resource declares a mock serving image, replica count, resources and route prefix. The Go controller reconciles an owned Deployment, Service and HTTPRoute, repairs managed configuration drift, refuses to adopt unowned objects, and reports observed generation and readiness. It targets a separate fixed-replica workload; the existing stable backend remains under its HPA. Seven fake-client unit tests cover reconciliation and status. The [initial live reconciliation](docs/evidence/controller-initial-reconciliation.json) verified all three owned resources, two ready replicas, and `Ready=True`; the [Envoy smoke request](docs/evidence/controller-route-smoke.json) verified HTTP 200 and a direct pod upstream, and the [desired replica update](docs/evidence/controller-replica-update.json) verified 2 → 3 replicas without replacing the owned Deployment, Service or HTTPRoute. The controller was then validated in the live local cluster:
+
+| Experiment | Verified result | Evidence |
+| --- | --- | --- |
+| Delete owned Service | New UID and ClusterIP, same owner, selector and ports | [Service recovery](docs/evidence/controller-service-recovery.json) |
+| Direct Deployment drift | Injected replica count 1; controller restored desired 3 and all three became available | [Replica drift](docs/evidence/controller-replica-drift.json) |
+| Delete owned HTTPRoute | New UID, identical routing rules, accepted and resolved; HTTP 200 after recovery | [Route recovery](docs/evidence/controller-route-recovery.json) |
+| Delete owned Deployment | New UID and 3/3 available replicas; Service and HTTPRoute identities unchanged | [Deployment recovery](docs/evidence/controller-deployment-recovery.json) |
+| Restart controller pod | All serving resource and backend pod UIDs unchanged | [Restart idempotency](docs/evidence/controller-restart.json) |
+| Delete and recreate ModelDeployment | Garbage collection removed all owned resources and pods; reapply restored two ready replicas and HTTP 200 | [Lifecycle cleanup](docs/evidence/controller-owner-cleanup.json) |
+
+The original stable mock HPA remained active throughout. These are controlled local recovery experiments rather than measured user-facing downtime or high-availability guarantees. The custom resource currently supports fixed replicas; HPA ownership integration for controller-created workloads is a future extension. See [controller setup and verification](docs/modeldeployment-controller.md).
 
 ## Roadmap
 
@@ -228,7 +261,7 @@ The load tool records per-request latency, HTTP status, replica identity for moc
 - [x] Cross-cache-replica reuse, client isolation, parameter-sensitive keys, and live TTL check
 - [x] Post-expiry cache refill and refreshed TTL
 - [x] CPU-based HPA scale-up and scale-down, verified under sustained mock load
-- [ ] Custom Go reconciliation controller
+- [x] Custom Go reconciliation controller with live creation, drift repair, restart and ownership cleanup tests
 - [ ] Prometheus/Grafana dashboards, sustained load tests and demo
 
 This is an ongoing personal infrastructure project. Planned features are not represented as completed or production experience.

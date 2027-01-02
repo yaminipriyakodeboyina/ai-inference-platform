@@ -1,0 +1,240 @@
+{
+  "observed_at_utc": "2027-01-02T06:31:11.038375+00:00",
+  "verified_initial_reconciliation": true,
+  "modeldeployment": {
+    "name": "managed-demo",
+    "uid": "8a39d0c3-fb72-4023-aa11-accbb437b54c",
+    "generation": 1,
+    "spec": {
+      "image": "mock-inference:v1",
+      "model": "mock-model",
+      "port": 8000,
+      "replicas": 2,
+      "resources": {
+        "limits": {
+          "cpu": "500m",
+          "memory": "256Mi"
+        },
+        "requests": {
+          "cpu": "100m",
+          "memory": "128Mi"
+        }
+      },
+      "routePath": "/v1/models/managed-demo"
+    },
+    "status": {
+      "conditions": [
+        {
+          "lastTransitionTime": "2027-01-02T06:29:23Z",
+          "message": "Deployment replicas are available and HTTPRoute is accepted and resolved",
+          "observedGeneration": 1,
+          "reason": "ResourcesReady",
+          "status": "True",
+          "type": "Ready"
+        }
+      ],
+      "observedGeneration": 1,
+      "readyReplicas": 2
+    }
+  },
+  "deployment": {
+    "name": "model-managed-demo",
+    "uid": "bbcfb742-1407-41c3-890b-9577928ed496",
+    "creation_timestamp": "2027-01-02T06:29:20Z",
+    "owner": {
+      "apiVersion": "inference.example.io/v1alpha1",
+      "blockOwnerDeletion": true,
+      "controller": true,
+      "kind": "ModelDeployment",
+      "name": "managed-demo",
+      "uid": "8a39d0c3-fb72-4023-aa11-accbb437b54c"
+    },
+    "replicas": 2,
+    "ready_replicas": 2,
+    "available_replicas": 2
+  },
+  "service": {
+    "name": "model-managed-demo",
+    "uid": "5c87bf91-2add-4e61-a24d-c8367e83212a",
+    "creation_timestamp": "2027-01-02T06:29:20Z",
+    "owner": {
+      "apiVersion": "inference.example.io/v1alpha1",
+      "blockOwnerDeletion": true,
+      "controller": true,
+      "kind": "ModelDeployment",
+      "name": "managed-demo",
+      "uid": "8a39d0c3-fb72-4023-aa11-accbb437b54c"
+    },
+    "cluster_ip": "10.96.214.138",
+    "ports": [
+      {
+        "name": "http",
+        "port": 8000,
+        "protocol": "TCP",
+        "targetPort": 8000
+      }
+    ],
+    "selector": {
+      "app.kubernetes.io/managed-by": "modeldeployment-controller",
+      "app.kubernetes.io/name": "model-managed-demo"
+    }
+  },
+  "httproute": {
+    "name": "model-managed-demo",
+    "uid": "49e765bb-f28e-46be-8632-6fd5e2906546",
+    "creation_timestamp": "2027-01-02T06:29:20Z",
+    "owner": {
+      "apiVersion": "inference.example.io/v1alpha1",
+      "blockOwnerDeletion": true,
+      "controller": true,
+      "kind": "ModelDeployment",
+      "name": "managed-demo",
+      "uid": "8a39d0c3-fb72-4023-aa11-accbb437b54c"
+    },
+    "spec": {
+      "parentRefs": [
+        {
+          "group": "gateway.networking.k8s.io",
+          "kind": "Gateway",
+          "name": "inference-gateway",
+          "sectionName": "http"
+        }
+      ],
+      "rules": [
+        {
+          "backendRefs": [
+            {
+              "group": "",
+              "kind": "Service",
+              "name": "model-managed-demo",
+              "port": 8000,
+              "weight": 1
+            }
+          ],
+          "filters": [
+            {
+              "type": "URLRewrite",
+              "urlRewrite": {
+                "path": {
+                  "replacePrefixMatch": "/v1",
+                  "type": "ReplacePrefixMatch"
+                }
+              }
+            }
+          ],
+          "matches": [
+            {
+              "path": {
+                "type": "PathPrefix",
+                "value": "/v1/models/managed-demo"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "status": {
+      "parents": [
+        {
+          "conditions": [
+            {
+              "lastTransitionTime": "2027-01-02T06:29:21Z",
+              "message": "Route is accepted",
+              "observedGeneration": 1,
+              "reason": "Accepted",
+              "status": "True",
+              "type": "Accepted"
+            },
+            {
+              "lastTransitionTime": "2027-01-02T06:29:21Z",
+              "message": "Resolved all the Object references for the Route",
+              "observedGeneration": 1,
+              "reason": "ResolvedRefs",
+              "status": "True",
+              "type": "ResolvedRefs"
+            }
+          ],
+          "controllerName": "gateway.envoyproxy.io/gatewayclass-controller",
+          "parentRef": {
+            "group": "gateway.networking.k8s.io",
+            "kind": "Gateway",
+            "name": "inference-gateway",
+            "sectionName": "http"
+          }
+        }
+      ]
+    }
+  },
+  "pods": [
+    {
+      "name": "model-managed-demo-649fcb47c8-2ls6z",
+      "phase": "Running",
+      "ready": true
+    },
+    {
+      "name": "model-managed-demo-649fcb47c8-rtb8h",
+      "phase": "Running",
+      "ready": true
+    }
+  ],
+  "existing_hpa": {
+    "name": "mock-inference",
+    "target": {
+      "apiVersion": "apps/v1",
+      "kind": "Deployment",
+      "name": "mock-inference"
+    },
+    "min_replicas": 3,
+    "max_replicas": 6
+  },
+  "controller_creation_logs": [
+    {
+      "level": "info",
+      "ts": "2027-01-02T06:29:20Z",
+      "msg": "reconciled Deployment",
+      "controller": "modeldeployment",
+      "controllerGroup": "inference.example.io",
+      "controllerKind": "ModelDeployment",
+      "ModelDeployment": {
+        "name": "managed-demo",
+        "namespace": "default"
+      },
+      "namespace": "default",
+      "name": "model-managed-demo",
+      "reconcileID": "f4b3a216-0f25-4cec-9d7f-19da99decaf9",
+      "operation": "created"
+    },
+    {
+      "level": "info",
+      "ts": "2027-01-02T06:29:20Z",
+      "msg": "reconciled Service",
+      "controller": "modeldeployment",
+      "controllerGroup": "inference.example.io",
+      "controllerKind": "ModelDeployment",
+      "ModelDeployment": {
+        "name": "managed-demo",
+        "namespace": "default"
+      },
+      "namespace": "default",
+      "name": "model-managed-demo",
+      "reconcileID": "f4b3a216-0f25-4cec-9d7f-19da99decaf9",
+      "operation": "created"
+    },
+    {
+      "level": "info",
+      "ts": "2027-01-02T06:29:20Z",
+      "msg": "reconciled HTTPRoute",
+      "controller": "modeldeployment",
+      "controllerGroup": "inference.example.io",
+      "controllerKind": "ModelDeployment",
+      "ModelDeployment": {
+        "name": "managed-demo",
+        "namespace": "default"
+      },
+      "namespace": "default",
+      "name": "model-managed-demo",
+      "reconcileID": "f4b3a216-0f25-4cec-9d7f-19da99decaf9",
+      "operation": "created"
+    }
+  ]
+}

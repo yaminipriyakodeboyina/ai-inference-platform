@@ -1,0 +1,14 @@
+{
+  "observed_at_utc": "2027-01-02T07:00:44.469808+00:00",
+  "model_desired_replicas": 3,
+  "original_deployment_uid": "bbcfb742-1407-41c3-890b-9577928ed496",
+  "injected_deployment_replicas": 1,
+  "reconciled_deployment_replicas": 3,
+  "reconciled_ready_replicas": 3,
+  "reconciled_deployment_uid": "bbcfb742-1407-41c3-890b-9577928ed496",
+  "verified_configuration_drift_recovery": true,
+  "observation_seconds": 0.29,
+  "final_verified_at_utc": "2027-01-02T07:00:57.440302+00:00",
+  "reconciled_available_replicas": 3,
+  "observation_note": "Initial desired-state correction occurred before all pods were ready; final verification followed rollout status. Initial observation_seconds is not availability recovery time."
+}

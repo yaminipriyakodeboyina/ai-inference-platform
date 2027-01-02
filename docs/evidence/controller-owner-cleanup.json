@@ -1,0 +1,37 @@
+{
+  "started_at_utc": "2027-01-02T07:02:15.542066+00:00",
+  "old_model_uid": "8a39d0c3-fb72-4023-aa11-accbb437b54c",
+  "old_replica_count": 3,
+  "old_child_uids": {
+    "deployment": "c2e09b65-f174-4719-a05b-98e56b332196",
+    "service": "f11674c4-432c-422c-ade6-4acb341f2193",
+    "httproute": "8b15d1bf-b2d2-4405-af40-ea8f09e02a5b"
+  },
+  "model_absent": true,
+  "children_absent": {
+    "deployment": true,
+    "service": true,
+    "httproute": true
+  },
+  "remaining_managed_demo_pods": 0,
+  "verified_owner_cleanup": true,
+  "cleanup_observation_seconds": 1.769,
+  "restoration": {
+    "model_uid": "f35abfd8-14ad-47e0-9fe9-76d842f94712",
+    "child_uids": {
+      "deployment": "68d2f78c-49ae-4f8a-a132-7b06509588a9",
+      "service": "490aaa81-3ea7-4007-a52c-a9a20c3394f8",
+      "httproute": "b697d063-19fc-44a6-8fee-80e651516296"
+    },
+    "desired_replicas": 2,
+    "ready_replicas": 2,
+    "verified_recreation": true,
+    "observation_seconds": 5.232
+  },
+  "post_restore_http": {
+    "observed_at_utc": "2027-01-02T07:02:37.130245+00:00",
+    "http_status": 200,
+    "mock_backend": "model-managed-demo-649fcb47c8-t9m65",
+    "response_model": "mock-model"
+  }
+}

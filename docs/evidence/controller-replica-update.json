@@ -1,0 +1,53 @@
+{
+  "observed_at_utc": "2027-01-02T06:52:11.057052+00:00",
+  "baseline": {
+    "model_generation": 1,
+    "desired_replicas": 2,
+    "ready_replicas": 2,
+    "deployment_uid": "bbcfb742-1407-41c3-890b-9577928ed496",
+    "service_uid": "5c87bf91-2add-4e61-a24d-c8367e83212a",
+    "route_uid": "49e765bb-f28e-46be-8632-6fd5e2906546"
+  },
+  "after": {
+    "model_generation": 2,
+    "desired_replicas": 3,
+    "model_status": {
+      "conditions": [
+        {
+          "lastTransitionTime": "2027-01-02T06:37:53Z",
+          "message": "Deployment replicas are available and HTTPRoute is accepted and resolved",
+          "observedGeneration": 2,
+          "reason": "ResourcesReady",
+          "status": "True",
+          "type": "Ready"
+        }
+      ],
+      "observedGeneration": 2,
+      "readyReplicas": 3
+    },
+    "deployment_replicas": 3,
+    "deployment_ready_replicas": 3,
+    "deployment_uid": "bbcfb742-1407-41c3-890b-9577928ed496",
+    "service_uid": "5c87bf91-2add-4e61-a24d-c8367e83212a",
+    "route_uid": "49e765bb-f28e-46be-8632-6fd5e2906546"
+  },
+  "deployment_update_logs": [
+    {
+      "level": "info",
+      "ts": "2027-01-02T06:37:50Z",
+      "msg": "reconciled Deployment",
+      "controller": "modeldeployment",
+      "controllerGroup": "inference.example.io",
+      "controllerKind": "ModelDeployment",
+      "ModelDeployment": {
+        "name": "managed-demo",
+        "namespace": "default"
+      },
+      "namespace": "default",
+      "name": "model-managed-demo",
+      "reconcileID": "066a60db-a75b-4415-81dd-7dd696d1d5d4",
+      "operation": "updated"
+    }
+  ],
+  "verified_desired_state_update": true
+}

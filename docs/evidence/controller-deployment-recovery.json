@@ -1,0 +1,12 @@
+{
+  "started_at_utc": "2027-01-02T07:01:28.704996+00:00",
+  "before_uid": "bbcfb742-1407-41c3-890b-9577928ed496",
+  "after_uid": "c2e09b65-f174-4719-a05b-98e56b332196",
+  "desired_replicas": 3,
+  "after_ready_replicas": 3,
+  "after_available_replicas": 3,
+  "service_uid_unchanged": true,
+  "httproute_uid_unchanged": true,
+  "verified_deployment_recovery": true,
+  "observation_seconds": 3.772
+}

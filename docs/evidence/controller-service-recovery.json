@@ -1,0 +1,62 @@
+{
+  "started_at_utc": "2027-01-02T07:00:08.014332+00:00",
+  "context": "kind-inference-fleet",
+  "namespace": "default",
+  "modeldeployment": "managed-demo",
+  "service": "model-managed-demo",
+  "before": {
+    "uid": "5c87bf91-2add-4e61-a24d-c8367e83212a",
+    "cluster_ip": "10.96.214.138",
+    "selector": {
+      "app.kubernetes.io/managed-by": "modeldeployment-controller",
+      "app.kubernetes.io/name": "model-managed-demo"
+    },
+    "ports": [
+      {
+        "name": "http",
+        "port": 8000,
+        "protocol": "TCP",
+        "targetPort": 8000
+      }
+    ],
+    "owner_references": [
+      {
+        "apiVersion": "inference.example.io/v1alpha1",
+        "blockOwnerDeletion": true,
+        "controller": true,
+        "kind": "ModelDeployment",
+        "name": "managed-demo",
+        "uid": "8a39d0c3-fb72-4023-aa11-accbb437b54c"
+      }
+    ]
+  },
+  "after": {
+    "uid": "f11674c4-432c-422c-ade6-4acb341f2193",
+    "cluster_ip": "10.96.115.160",
+    "selector": {
+      "app.kubernetes.io/managed-by": "modeldeployment-controller",
+      "app.kubernetes.io/name": "model-managed-demo"
+    },
+    "ports": [
+      {
+        "name": "http",
+        "port": 8000,
+        "protocol": "TCP",
+        "targetPort": 8000
+      }
+    ],
+    "owner_references": [
+      {
+        "apiVersion": "inference.example.io/v1alpha1",
+        "blockOwnerDeletion": true,
+        "controller": true,
+        "kind": "ModelDeployment",
+        "name": "managed-demo",
+        "uid": "8a39d0c3-fb72-4023-aa11-accbb437b54c"
+      }
+    ]
+  },
+  "verified_service_recovery": true,
+  "observation_seconds": 0.102,
+  "methodology": "Delete the owned demo Service and poll its replacement; verify new UID, owner and matching selector and ports. Elapsed time includes kubectl and polling overhead, not customer request downtime."
+}

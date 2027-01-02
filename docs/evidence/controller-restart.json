@@ -1,0 +1,48 @@
+{
+  "started_at_utc": "2027-01-02T07:01:51.508174+00:00",
+  "old_controller_pod": "modeldeployment-controller-7b6c4f9478-rzvlk",
+  "old_controller_pod_uid": "8b63eebb-97e6-4e0f-8145-b66822b57e54",
+  "new_controller_pod": "modeldeployment-controller-7b6c4f9478-5djzr",
+  "new_controller_pod_uid": "e6db9f28-24c9-43fa-b864-17e65e118a58",
+  "before_resource_identities": {
+    "deployment": {
+      "uid": "c2e09b65-f174-4719-a05b-98e56b332196",
+      "resource_version": "178405"
+    },
+    "service": {
+      "uid": "f11674c4-432c-422c-ade6-4acb341f2193",
+      "resource_version": "178054"
+    },
+    "httproute": {
+      "uid": "8b15d1bf-b2d2-4405-af40-ea8f09e02a5b",
+      "resource_version": "178364"
+    }
+  },
+  "after_resource_identities": {
+    "deployment": {
+      "uid": "c2e09b65-f174-4719-a05b-98e56b332196",
+      "resource_version": "178405"
+    },
+    "service": {
+      "uid": "f11674c4-432c-422c-ade6-4acb341f2193",
+      "resource_version": "178054"
+    },
+    "httproute": {
+      "uid": "8b15d1bf-b2d2-4405-af40-ea8f09e02a5b",
+      "resource_version": "178364"
+    }
+  },
+  "before_backend_pod_uids": [
+    "026c0ab9-c642-48db-9a54-d6fc050ea34c",
+    "1367a43b-3788-4bec-b1db-d9422a82a511",
+    "87504e47-a782-4692-bc1e-ee99bb07ad80"
+  ],
+  "after_backend_pod_uids": [
+    "026c0ab9-c642-48db-9a54-d6fc050ea34c",
+    "1367a43b-3788-4bec-b1db-d9422a82a511",
+    "87504e47-a782-4692-bc1e-ee99bb07ad80"
+  ],
+  "verified_restart_idempotency": true,
+  "observation_seconds": 4.09,
+  "methodology": "Delete the owned controller pod, wait for replacement Ready and workers started; compare child and backend pod UIDs. This tests local restart without replacement of serving resources."
+}

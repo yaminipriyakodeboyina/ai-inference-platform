@@ -35,6 +35,24 @@ jobs:
       - name: Load-test tool unit tests
         run: python -m unittest discover -s tests -v
 
+  go-controller:
+    name: Go controller tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@v6
+        with:
+          go-version: '1.25.14'
+          cache-dependency-path: controller/go.sum
+      - name: Go unit tests
+        working-directory: controller
+        run: go test -v ./...
+      - name: Build controller
+        working-directory: controller
+        run: go build -o /tmp/modeldeployment-controller ./cmd/manager
+
   mock-image:
     name: Build and smoke-test mock image
     runs-on: ubuntu-latest

@@ -1,0 +1,146 @@
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  name: modeldeployments.inference.example.io
+spec:
+  group: inference.example.io
+  scope: Namespaced
+  names:
+    plural: modeldeployments
+    singular: modeldeployment
+    kind: ModelDeployment
+    shortNames:
+      - md
+  versions:
+    - name: v1alpha1
+      served: true
+      storage: true
+      subresources:
+        status: {}
+      additionalPrinterColumns:
+        - name: Model
+          type: string
+          jsonPath: .spec.model
+        - name: Desired
+          type: integer
+          jsonPath: .spec.replicas
+        - name: Ready
+          type: integer
+          jsonPath: .status.readyReplicas
+        - name: ReadyCondition
+          type: string
+          jsonPath: .status.conditions[?(@.type=="Ready")].status
+        - name: Age
+          type: date
+          jsonPath: .metadata.creationTimestamp
+      schema:
+        openAPIV3Schema:
+          type: object
+          required:
+            - spec
+          x-kubernetes-validations:
+            - rule: "size(self.metadata.name) <= 48 && self.metadata.name.matches('^[a-z]([-a-z0-9]*[a-z0-9])?$')"
+              message: ModelDeployment names must be DNS labels of at most 48 characters starting with a letter.
+            - rule: "self.spec.routePath == '/v1/models/' + self.metadata.name"
+              message: Route path must be /v1/models/<resource-name> to avoid overlapping demo model routes.
+          properties:
+            spec:
+              type: object
+              required:
+                - model
+                - image
+                - replicas
+                - routePath
+                - resources
+              properties:
+                model:
+                  type: string
+                  minLength: 1
+                  maxLength: 128
+                image:
+                  type: string
+                  minLength: 1
+                  maxLength: 512
+                replicas:
+                  type: integer
+                  minimum: 1
+                  maximum: 6
+                port:
+                  type: integer
+                  minimum: 1
+                  maximum: 65535
+                  default: 8000
+                routePath:
+                  type: string
+                  minLength: 1
+                  maxLength: 128
+                resources:
+                  type: object
+                  required:
+                    - requests
+                    - limits
+                  properties:
+                    requests:
+                      type: object
+                      required:
+                        - cpu
+                        - memory
+                      properties:
+                        cpu:
+                          type: string
+                          minLength: 1
+                        memory:
+                          type: string
+                          minLength: 1
+                    limits:
+                      type: object
+                      required:
+                        - cpu
+                        - memory
+                      properties:
+                        cpu:
+                          type: string
+                          minLength: 1
+                        memory:
+                          type: string
+                          minLength: 1
+            status:
+              type: object
+              properties:
+                observedGeneration:
+                  type: integer
+                  format: int64
+                  minimum: 0
+                readyReplicas:
+                  type: integer
+                  minimum: 0
+                conditions:
+                  type: array
+                  x-kubernetes-list-type: map
+                  x-kubernetes-list-map-keys:
+                    - type
+                  items:
+                    type: object
+                    required:
+                      - type
+                      - status
+                      - observedGeneration
+                      - lastTransitionTime
+                      - reason
+                      - message
+                    properties:
+                      type:
+                        type: string
+                      status:
+                        type: string
+                        enum: ['True', 'False', Unknown]
+                      observedGeneration:
+                        type: integer
+                        format: int64
+                      lastTransitionTime:
+                        type: string
+                        format: date-time
+                      reason:
+                        type: string
+                      message:
+                        type: string

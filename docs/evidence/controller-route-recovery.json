@@ -1,0 +1,128 @@
+{
+  "started_at_utc": "2027-01-02T07:01:10.519424+00:00",
+  "before_uid": "49e765bb-f28e-46be-8632-6fd5e2906546",
+  "after_uid": "8b15d1bf-b2d2-4405-af40-ea8f09e02a5b",
+  "before_spec": {
+    "parentRefs": [
+      {
+        "group": "gateway.networking.k8s.io",
+        "kind": "Gateway",
+        "name": "inference-gateway",
+        "sectionName": "http"
+      }
+    ],
+    "rules": [
+      {
+        "backendRefs": [
+          {
+            "group": "",
+            "kind": "Service",
+            "name": "model-managed-demo",
+            "port": 8000,
+            "weight": 1
+          }
+        ],
+        "filters": [
+          {
+            "type": "URLRewrite",
+            "urlRewrite": {
+              "path": {
+                "replacePrefixMatch": "/v1",
+                "type": "ReplacePrefixMatch"
+              }
+            }
+          }
+        ],
+        "matches": [
+          {
+            "path": {
+              "type": "PathPrefix",
+              "value": "/v1/models/managed-demo"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "after_spec": {
+    "parentRefs": [
+      {
+        "group": "gateway.networking.k8s.io",
+        "kind": "Gateway",
+        "name": "inference-gateway",
+        "sectionName": "http"
+      }
+    ],
+    "rules": [
+      {
+        "backendRefs": [
+          {
+            "group": "",
+            "kind": "Service",
+            "name": "model-managed-demo",
+            "port": 8000,
+            "weight": 1
+          }
+        ],
+        "filters": [
+          {
+            "type": "URLRewrite",
+            "urlRewrite": {
+              "path": {
+                "replacePrefixMatch": "/v1",
+                "type": "ReplacePrefixMatch"
+              }
+            }
+          }
+        ],
+        "matches": [
+          {
+            "path": {
+              "type": "PathPrefix",
+              "value": "/v1/models/managed-demo"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "after_status": {
+    "parents": [
+      {
+        "conditions": [
+          {
+            "lastTransitionTime": "2027-01-02T07:01:10Z",
+            "message": "Route is accepted",
+            "observedGeneration": 1,
+            "reason": "Accepted",
+            "status": "True",
+            "type": "Accepted"
+          },
+          {
+            "lastTransitionTime": "2027-01-02T07:01:10Z",
+            "message": "Resolved all the Object references for the Route",
+            "observedGeneration": 1,
+            "reason": "ResolvedRefs",
+            "status": "True",
+            "type": "ResolvedRefs"
+          }
+        ],
+        "controllerName": "gateway.envoyproxy.io/gatewayclass-controller",
+        "parentRef": {
+          "group": "gateway.networking.k8s.io",
+          "kind": "Gateway",
+          "name": "inference-gateway",
+          "sectionName": "http"
+        }
+      }
+    ]
+  },
+  "verified_route_recovery": true,
+  "observation_seconds": 0.124,
+  "methodology": "Elapsed observation includes polling and API calls; not client downtime.",
+  "post_recovery_http": {
+    "status": 200,
+    "mock_backend": "model-managed-demo-649fcb47c8-2ls6z",
+    "observed_at_utc": "2027-01-02T07:01:10Z"
+  }
+}
