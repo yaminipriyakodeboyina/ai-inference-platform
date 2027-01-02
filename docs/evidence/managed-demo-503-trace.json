@@ -1,0 +1,82 @@
+{
+  "client_run": "managed-sustained-10rps-120s-c8.json",
+  "client_record": {
+    "request": 564,
+    "status": 503,
+    "success": false,
+    "latency_ms": 9.129,
+    "mock_backend": null,
+    "completion_tokens": null,
+    "error": "HTTPError",
+    "started_offset_ms": 56302.803
+  },
+  "proxy_pod": "envoy-default-inference-gateway-6454a873-7659f9dfdb-mh848",
+  "upstream_cluster": "httproute/default/model-managed-demo/rule/0",
+  "backend_pod": "model-managed-demo-649fcb47c8-t9m65",
+  "window_utc": {
+    "from_inclusive": "2027-01-02T08:00:20Z",
+    "to_exclusive": "2027-01-02T08:00:28Z"
+  },
+  "envoy_records": [
+    {
+      "start_time": "2027-01-02T08:00:21.437Z",
+      "response_code": 200,
+      "duration": 1,
+      "response_flags": "-",
+      "response_code_details": "via_upstream",
+      "upstream_local_address": "10.244.0.13:52762",
+      "upstream_host": "10.244.0.33:8000",
+      "x-request-id": "8c7b6d0d-f3fe-43cc-85a4-145e0ff66af1"
+    },
+    {
+      "start_time": "2027-01-02T08:00:21.938Z",
+      "response_code": 200,
+      "duration": 1,
+      "response_flags": "-",
+      "response_code_details": "via_upstream",
+      "upstream_local_address": "10.244.0.13:52762",
+      "upstream_host": "10.244.0.33:8000",
+      "x-request-id": "9069b995-a550-4baf-819f-2efc4920aa15"
+    },
+    {
+      "start_time": "2027-01-02T08:00:26.940Z",
+      "response_code": 503,
+      "duration": 3,
+      "response_flags": "UC",
+      "response_code_details": "upstream_reset_before_response_started{connection_termination}",
+      "upstream_local_address": "10.244.0.13:52762",
+      "upstream_host": "10.244.0.33:8000",
+      "x-request-id": "990de7d9-9af0-4e48-900b-f5e6d6cc1973"
+    }
+  ],
+  "backend_access_lines": [
+    "2027-01-02T08:00:21.438326463Z INFO:     10.244.0.13:52762 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK",
+    "2027-01-02T08:00:21.939235589Z INFO:     10.244.0.13:52762 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK"
+  ],
+  "backend_settings_observed_after_run": {
+    "uvicorn_version": "0.58.0",
+    "server_argv": [
+      "python",
+      "-m",
+      "uvicorn",
+      "app.main:app",
+      "--host",
+      "0.0.0.0",
+      "--port",
+      "8000"
+    ],
+    "timeout_keep_alive_default_seconds": 5,
+    "UVICORN_TIMEOUT_KEEP_ALIVE": null
+  },
+  "methodology": "Selected Envoy fields for the upstream address pair of the sole 503 in this run. Envoy duration is in milliseconds. Backend access lines match the source IP and port during the same window. The client slot and Envoy request ID were correlated by timing and status. No packet capture was collected.",
+  "subsequent_success_same_backend": {
+    "start_time": "2027-01-02T08:00:27.143Z",
+    "response_code": 200,
+    "duration": 1,
+    "response_flags": "-",
+    "response_code_details": "via_upstream",
+    "upstream_local_address": "10.244.0.13:33680",
+    "upstream_host": "10.244.0.33:8000",
+    "x-request-id": "b0417723-a1d7-49af-9f28-8041e9a30159"
+  }
+}

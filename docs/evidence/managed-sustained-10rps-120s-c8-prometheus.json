@@ -1,0 +1,193 @@
+{
+  "verified": false,
+  "checks": {
+    "all_slots_sent": false,
+    "all_sent_succeeded": false,
+    "counters_match_sent": true
+  },
+  "client": {
+    "started_at_utc": "2027-01-02T07:59:30.633628+00:00",
+    "url": "http://localhost:8080/v1/models/managed-demo/chat/completions",
+    "backend": "mock",
+    "model": "mock-model",
+    "requests": 1199,
+    "concurrency": 8,
+    "warmup_requests": 0,
+    "max_tokens": 64,
+    "timeout_seconds": 5,
+    "successes": 1198,
+    "failures": 1,
+    "http_status_counts": {
+      "200": 1198,
+      "503": 1
+    },
+    "error_counts": {
+      "HTTPError": 1
+    },
+    "duration_seconds": 120.002,
+    "successful_requests_per_second": 9.983,
+    "successful_request_latency_ms": {
+      "p50": 8.829,
+      "p95": 25.792,
+      "p99": 285.071
+    },
+    "mock_backend_counts": {
+      "model-managed-demo-649fcb47c8-t9m65": 600,
+      "model-managed-demo-649fcb47c8-5ff5t": 598
+    },
+    "completion_tokens": null,
+    "completion_tokens_per_wall_second": null,
+    "methodology": "Sequential warmup excluded; bounded concurrent HTTP requests with fresh connections and one fixed prompt. Latency measures request initiation through complete response decoding, excluding executor queue wait. Percentiles include successful requests only. Model-internal prompt caching may affect repeated prompts. Fixed-rate slots use a monotonic clock. Busy or expired slots are skipped and reported separately from failed requests. Duration includes final drain.",
+    "target_rps": 10,
+    "scheduled_requests": 1200,
+    "scheduled_duration_seconds": 120.0,
+    "missed_slots": 1
+  },
+  "queries": {
+    "listener": "envoy_http_downstream_rq_total{job=\"monitoring/inference-envoy-proxies\",namespace=\"envoy-gateway-system\",envoy_http_conn_manager_prefix=\"http-10080\"}",
+    "managed_route": "envoy_cluster_upstream_rq_total{job=\"monitoring/inference-envoy-proxies\",namespace=\"envoy-gateway-system\",envoy_cluster_name=\"httproute/default/model-managed-demo/rule/0\"}"
+  },
+  "counters": {
+    "listener": {
+      "before": 1401,
+      "after": 2600,
+      "delta": 1199,
+      "samples_by_proxy": {
+        "envoy-default-inference-gateway-6454a873-7659f9dfdb-mh848": [
+          [
+            1798876757.981,
+            1401
+          ],
+          [
+            1798876772.982,
+            1425
+          ],
+          [
+            1798876787.984,
+            1575
+          ],
+          [
+            1798876802.983,
+            1725
+          ],
+          [
+            1798876817.984,
+            1875
+          ],
+          [
+            1798876832.983,
+            2025
+          ],
+          [
+            1798876847.984,
+            2175
+          ],
+          [
+            1798876863.017,
+            2321
+          ],
+          [
+            1798876877.984,
+            2474
+          ],
+          [
+            1798876892.983,
+            2600
+          ]
+        ],
+        "envoy-default-inference-gateway-6454a873-7659f9dfdb-r7m6c": [
+          [
+            1798876764.936,
+            0
+          ],
+          [
+            1798876779.937,
+            0
+          ],
+          [
+            1798876794.936,
+            0
+          ],
+          [
+            1798876809.937,
+            0
+          ],
+          [
+            1798876824.937,
+            0
+          ],
+          [
+            1798876839.938,
+            0
+          ],
+          [
+            1798876854.938,
+            0
+          ],
+          [
+            1798876869.937,
+            0
+          ],
+          [
+            1798876884.937,
+            0
+          ],
+          [
+            1798876899.937,
+            0
+          ]
+        ]
+      }
+    },
+    "managed_route": {
+      "before": 1398,
+      "after": 2597,
+      "delta": 1199,
+      "samples_by_proxy": {
+        "envoy-default-inference-gateway-6454a873-7659f9dfdb-mh848": [
+          [
+            1798876757.981,
+            1398
+          ],
+          [
+            1798876772.982,
+            1422
+          ],
+          [
+            1798876787.984,
+            1572
+          ],
+          [
+            1798876802.983,
+            1722
+          ],
+          [
+            1798876817.984,
+            1872
+          ],
+          [
+            1798876832.983,
+            2022
+          ],
+          [
+            1798876847.984,
+            2172
+          ],
+          [
+            1798876863.017,
+            2318
+          ],
+          [
+            1798876877.984,
+            2471
+          ],
+          [
+            1798876892.983,
+            2597
+          ]
+        ]
+      }
+    }
+  },
+  "methodology": "Each pair is [Unix seconds, raw counter]. Compare per-proxy samples bracketing the client run. Concurrent traffic, retries or restarts can invalidate the comparison. Envoy may omit unused upstream series."
+}

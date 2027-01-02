@@ -1,0 +1,72 @@
+{
+  "observed_at_utc": "2027-01-02T07:28:45.449247+00:00",
+  "targets": [
+    {
+      "metric": {
+        "__name__": "up",
+        "container": "envoy",
+        "endpoint": "metrics",
+        "instance": "10.244.0.13:19001",
+        "job": "monitoring/inference-envoy-proxies",
+        "namespace": "envoy-gateway-system",
+        "pod": "envoy-default-inference-gateway-6454a873-7659f9dfdb-mh848"
+      },
+      "value": [
+        1798874925.443,
+        "1"
+      ]
+    },
+    {
+      "metric": {
+        "__name__": "up",
+        "container": "envoy",
+        "endpoint": "metrics",
+        "instance": "10.244.0.7:19001",
+        "job": "monitoring/inference-envoy-proxies",
+        "namespace": "envoy-gateway-system",
+        "pod": "envoy-default-inference-gateway-6454a873-7659f9dfdb-r7m6c"
+      },
+      "value": [
+        1798874925.443,
+        "1"
+      ]
+    }
+  ],
+  "query": "envoy_http_downstream_rq_total{namespace=\"envoy-gateway-system\",envoy_http_conn_manager_prefix=\"http-10080\"}",
+  "baseline_series": [
+    {
+      "metric": {
+        "__name__": "envoy_http_downstream_rq_total",
+        "container": "envoy",
+        "endpoint": "metrics",
+        "envoy_http_conn_manager_prefix": "http-10080",
+        "instance": "10.244.0.13:19001",
+        "job": "monitoring/inference-envoy-proxies",
+        "namespace": "envoy-gateway-system",
+        "pod": "envoy-default-inference-gateway-6454a873-7659f9dfdb-mh848"
+      },
+      "value": [
+        1798874925.432,
+        "3"
+      ]
+    },
+    {
+      "metric": {
+        "__name__": "envoy_http_downstream_rq_total",
+        "container": "envoy",
+        "endpoint": "metrics",
+        "envoy_http_conn_manager_prefix": "http-10080",
+        "instance": "10.244.0.7:19001",
+        "job": "monitoring/inference-envoy-proxies",
+        "namespace": "envoy-gateway-system",
+        "pod": "envoy-default-inference-gateway-6454a873-7659f9dfdb-r7m6c"
+      },
+      "value": [
+        1798874925.432,
+        "0"
+      ]
+    }
+  ],
+  "baseline_total": 3.0,
+  "verified_two_envoy_targets": true
+}

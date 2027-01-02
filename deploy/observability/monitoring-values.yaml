@@ -1,0 +1,49 @@
+# Lightweight local kind configuration; not a production monitoring deployment.
+alertmanager:
+  enabled: false
+defaultRules:
+  create: false
+kubeControllerManager:
+  enabled: false
+kubeScheduler:
+  enabled: false
+kubeEtcd:
+  enabled: false
+kubeProxy:
+  enabled: false
+nodeExporter:
+  enabled: false
+kubeStateMetrics:
+  enabled: true
+kubelet:
+  enabled: true
+prometheus:
+  service:
+    type: ClusterIP
+  prometheusSpec:
+    retention: 6h
+    scrapeInterval: 15s
+    evaluationInterval: 15s
+    resources:
+      requests:
+        cpu: 150m
+        memory: 256Mi
+      limits:
+        cpu: '1'
+        memory: 1Gi
+    # Keep the Helm release label selector. Our PodMonitor uses release: monitoring.
+    podMonitorSelectorNilUsesHelmValues: true
+    serviceMonitorSelectorNilUsesHelmValues: true
+grafana:
+  enabled: true
+  # Generate a Secret rather than committing a fixed demo password.
+  adminPassword: ''
+  service:
+    type: ClusterIP
+  resources:
+    requests:
+      cpu: 100m
+      memory: 128Mi
+    limits:
+      cpu: 500m
+      memory: 512Mi

@@ -1,0 +1,39 @@
+{
+  "observed_at_utc": "2027-01-02T08:02:12.335227+00:00",
+  "proxy": "envoy-default-inference-gateway-6454a873-7659f9dfdb-mh848",
+  "upstream_cluster": "httproute/default/model-managed-demo/rule/0",
+  "start_utc": "2027-01-02T07:57:07.277590+00:00",
+  "end_utc": "2027-01-02T08:01:30.635628+00:00",
+  "access_log_status_counts": {
+    "200": 2395,
+    "503": 1
+  },
+  "error_log_fields": [
+    {
+      "start_time": "2027-01-02T08:00:26.940Z",
+      "method": "POST",
+      "duration": 3,
+      "response_code": 503,
+      "response_code_details": "upstream_reset_before_response_started{connection_termination}",
+      "response_flags": "UC",
+      "upstream_cluster": "httproute/default/model-managed-demo/rule/0",
+      "upstream_host": "10.244.0.33:8000",
+      "x-request-id": "990de7d9-9af0-4e48-900b-f5e6d6cc1973"
+    }
+  ],
+  "backend_pods_after_test": [
+    {
+      "pod": "model-managed-demo-649fcb47c8-5ff5t",
+      "ip": "10.244.0.34",
+      "restarts": 0,
+      "ready": true
+    },
+    {
+      "pod": "model-managed-demo-649fcb47c8-t9m65",
+      "ip": "10.244.0.33",
+      "restarts": 0,
+      "ready": true
+    }
+  ],
+  "methodology": "Envoy access logs for the managed route on the forwarded proxy, from the first client start to the second client finish. Error fields are selected from the matching log. Pod status is a post-run observation."
+}

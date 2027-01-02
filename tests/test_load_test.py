@@ -1,6 +1,7 @@
 """Deterministic unit tests for the HTTP benchmark tool (no running cluster required)."""
 
 from contextlib import redirect_stderr, redirect_stdout
+from concurrent.futures import Future
 import importlib.util
 import io
 import json
@@ -8,7 +9,7 @@ from pathlib import Path
 import sys
 import tempfile
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 from urllib.error import HTTPError, URLError
 
 
@@ -40,6 +41,67 @@ class LoadTestTests(unittest.TestCase):
         self.assertEqual(load_test.percentile([1, 2, 3, 4], 0.5), 2)
         self.assertEqual(load_test.percentile([1, 2, 3, 4], 0.95), 4)
         self.assertIsNone(load_test.percentile([], 0.99))
+
+    def test_pacing_spaces_starts_and_includes_full_last_slot(self):
+        clock = [10.0]
+        def advance(seconds):
+            clock[0] += seconds
+
+        pool = Mock()
+        def submit(send, index):
+            future = Future()
+            future.set_result(send(index))
+            return future
+
+        pool.submit.side_effect = submit
+        with patch.object(load_test.time, "perf_counter", side_effect=lambda: clock[0]), \
+                patch.object(load_test.time, "sleep", side_effect=advance):
+            starts = load_test.schedule_paced(pool, lambda i: (i, clock[0]), 10, 4, 2, 1)
+        self.assertEqual(starts, [(1, 10), (2, 10.5), (3, 11), (4, 11.5)])
+        self.assertEqual(clock[0], 12)
+
+    def test_pacing_does_not_queue_requests_behind_busy_worker(self):
+        clock = [0.0]
+        busy = Future()
+        pool = Mock()
+        pool.submit.return_value = busy
+
+        def advance(seconds):
+            clock[0] += seconds
+            if clock[0] >= 1:
+                busy.set_result("completed")
+
+        with patch.object(load_test.time, "perf_counter", side_effect=lambda: clock[0]), \
+                patch.object(load_test.time, "sleep", side_effect=advance):
+            results = load_test.schedule_paced(pool, None, 0, 4, 4, 1)
+        self.assertEqual(results, ["completed"])
+        self.assertEqual(pool.submit.call_count, 1)
+
+    def test_missed_slots_fail_run_separately_from_http_failures(self):
+        def skip_expired(pool, send, start, count, rps, concurrency):
+            return [send(1), send(3)]
+
+        with patch.object(load_test, "schedule_paced", side_effect=skip_expired):
+            status, summary = self.invoke(
+                ["--requests", "3", "--rps", "2", "--warmup", "1"],
+                lambda request, timeout: fake_response("mock-model", "pod-a"),
+            )
+        self.assertEqual(status, 1)
+        self.assertEqual(summary["requests"], 2)
+        self.assertEqual(summary["scheduled_duration_seconds"], 1.5)
+        self.assertEqual(summary["missed_slots"], 1)
+        self.assertEqual(summary["failures"], 0)
+
+    def test_pacing_discards_expired_slots_after_pause(self):
+        pool = Mock()
+        done = Future()
+        done.set_result("ok")
+        pool.submit.return_value = done
+        with patch.object(load_test.time, "perf_counter", return_value=2.5), \
+                patch.object(load_test.time, "sleep"):
+            results = load_test.schedule_paced(pool, None, 0, 3, 1, 1)
+        self.assertEqual(results, ["ok"])
+        pool.submit.assert_called_once_with(None, 3)
 
     def test_mock_report_and_warmup_exclusion(self):
         calls = []

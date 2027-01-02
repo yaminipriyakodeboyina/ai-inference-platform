@@ -4,7 +4,9 @@
 
 A working, local inference platform serving both a quantized **Qwen LLM** and a configurable mock backend on Kubernetes. Envoy Gateway provides a single OpenAI-compatible HTTP endpoint, application-level routing, and access logs. The project explores reliability and performance engineering for AI-serving infrastructure, with reproducible tests and measured results.
 
-**Stack:** Kubernetes · Envoy Gateway · Gateway API · Python/FastAPI · Go · llama.cpp · Redis · Docker · Helm
+**Stack:** Kubernetes · Envoy Gateway · Gateway API · Python/FastAPI · Go · llama.cpp · Redis · Docker · Helm · Prometheus · Grafana
+
+[Monitoring guide](docs/observability.md) · [Sustained load results](#sustained-gateway-traffic) · [HTTP 503 investigation](docs/managed-demo-503.md)
 
 ## Architecture
 
@@ -47,6 +49,18 @@ flowchart TB
             RealService --> Real
             Envoy -->|"/v1/models/managed-demo/*"| Managed
         end
+        subgraph Observability["Observability"]
+            PM["PodMonitor: Envoy metrics targets"]
+            Prom["Prometheus: 15s scrapes"]
+            KSM["kube-state-metrics"]
+            Kubelet["kubelet / cAdvisor"]
+            Grafana["Grafana: inference dashboard"]
+            PM -. discovery config .-> Prom
+            Prom -. scrape .-> KSM
+            Prom -. scrape .-> Kubelet
+            Grafana -. PromQL queries .-> Prom
+        end
+        Prom -. scrape /stats/prometheus .-> Envoy
         EG -. xDS config .-> Envoy
         StableDeployment -. Kubernetes replica management .-> Stable
         Children -. Deployment and ReplicaSet manage .-> Managed
@@ -54,7 +68,7 @@ flowchart TB
     Client -->|HTTP requests via port-forward| Envoy
 ```
 
-**Solid arrows** represent request traffic or synchronous Redis/rate-limit lookups. **Dashed arrows** represent control-plane watches, reconciliation, endpoint discovery or xDS configuration. Envoy resolves HTTPRoute backend Service references into pod endpoints; its upstream HTTP requests go directly to selected pod IPs, rather than through those Services' ClusterIPs. The cache adapter, by contrast, calls the real inference ClusterIP Service on a cache miss or bypass. The managed demo route is isolated from the original mock quota and cache policies and is local-only. The custom controller does not process customer HTTP requests. See the [dedicated controller architecture](docs/modeldeployment-controller.md#controller-architecture) for the watch/reconciliation and serving flows.
+**Solid arrows** represent request traffic or synchronous Redis/rate-limit lookups. **Dashed arrows** show control-plane activity, metric collection and dashboard queries. Envoy resolves HTTPRoute backend Service references into pod endpoints; its upstream HTTP requests go directly to selected pod IPs, rather than through those Services' ClusterIPs. The cache adapter, by contrast, calls the real inference ClusterIP Service on a cache miss or bypass. The managed demo route is isolated from the original mock quota and cache policies and is local-only. The custom controller does not process customer HTTP requests. Prometheus independently scrapes both Envoy proxies and Kubernetes exporters. Grafana queries Prometheus outside the inference request path. See the [dedicated controller architecture](docs/modeldeployment-controller.md#controller-architecture) for the watch/reconciliation and serving flows.
 
 ### Implemented capabilities
 
@@ -64,6 +78,7 @@ flowchart TB
 - **Response caching:** optional FastAPI gateway with exact-match, client-scoped keys, a separate Redis cache, a five-minute TTL, and fallback to inference when the cache is unavailable.
 - **Autoscaling:** CPU-based Horizontal Pod Autoscaler (HPA) with Metrics Server, 3–6 stable mock replicas, bounded scale-up/down policies, and verified recovery after load.
 - **Declarative model lifecycle:** Go `ModelDeployment` controller watches and reconciles owned Deployments, Services and HTTPRoutes, reports readiness, corrects drift, and handles cleanup via owner references.
+- **Observability:** Prometheus scrapes both Envoy proxies, Kubernetes workload state and container resource usage; a provisioned 12-panel Grafana dashboard visualizes live gateway and workload metrics.
 - **Performance engineering:** bounded concurrent load generator, raw measurements, API contract tests, and automated CI.
 
 ## Measured results
@@ -132,6 +147,54 @@ A [bounded 180-second mock load Job](docs/evidence/mock-hpa-load.json) with 32 c
 | Baseline restored | 05:57:55 | 3% | 3 |
 
 At 05:58:10 UTC on January 2, 2027, the HPA's current and desired counts and the Deployment's ready count all agreed on three replicas. The [75-sample monitoring record](docs/evidence/mock-hpa.json) verified scale-up and recovery. Utilization above 100% is relative to the 100m CPU request, not node capacity; 386% is approximately 386m average CPU per pod. The high utilization at six replicas shows the configured maximum constrained further scaling. These are local mock-service measurements, not gateway capacity, model throughput, or production autoscaling guarantees. See [autoscaling setup and reproduction](docs/autoscaling.md).
+
+### Live observability: Prometheus and Grafana
+
+During a [200-request managed-demo load test](docs/evidence/prometheus-managed-load-200-retry.json) at concurrency 10, all requests returned HTTP 200. Prometheus scraped both Envoy proxy pods successfully and independently confirmed the exact traffic volume.
+
+| Observation | Result |
+| --- | ---: |
+| [Envoy scrape targets UP](docs/evidence/prometheus-envoy-baseline.json) | 2/2 |
+| Listener counter before load | 3 |
+| Listener counter after load | 203 |
+| [Verified counter increase](docs/evidence/prometheus-envoy-load-verification.json) | **200** |
+| Managed-demo backend distribution | 94 / 106 |
+
+**Prometheus — customer-facing HTTP request count.** The counter rises by 200 after the load generator runs; admin, readiness and metrics requests are excluded by the listener filter.
+
+![Live Prometheus request counter rising from 3 to 203](docs/images/prometheus-request-count.jpg)
+
+**Grafana — gateway overview.** The live dashboard shows both healthy scrape targets, both available managed-demo replicas, the request burst, response status classes, histogram-based latency percentiles, and upstream traffic on the managed HTTPRoute.
+
+![Live Grafana gateway dashboard showing 203 requests and two Envoy targets](docs/images/grafana-gateway-overview.jpg)
+
+<details>
+<summary>More live screenshots: request rate and Kubernetes resources</summary>
+
+![Prometheus one-minute request rate during the controlled burst](docs/images/prometheus-request-rate.jpg)
+
+![Grafana stable HPA replicas, available deployments, CPU and memory usage](docs/images/grafana-kubernetes-overview.jpg)
+
+</details>
+
+The client averaged 577.10 requests/s during the 0.347-second burst. Prometheus smooths that burst over a one-minute window. The port-forward sent traffic to one Envoy proxy while Prometheus scraped both. The dashboard was captured after the burst, so its current request-rate stat reads zero. See [monitoring setup, architecture and PromQL](docs/observability.md) to reproduce the dashboard and experiment.
+
+### Sustained gateway traffic
+
+Two 120-second runs targeted **10 requests/s** on the managed mock route. The client scheduled a request every 100 ms. If every worker was busy or a slot expired, the client skipped that request and recorded a missed slot.
+
+| Worker limit | Scheduled | Sent | HTTP 200 | HTTP 503 | Missed slots | Client p95 | Client p99 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| [4 workers](docs/evidence/managed-sustained-10rps-120s.json) | 1,200 | 1,197 | 1,197 | 0 | 3 | 27.87 ms | 199.71 ms |
+| [8 workers](docs/evidence/managed-sustained-10rps-120s-c8.json) | 1,200 | 1,199 | 1,198 | 1 | 1 | 25.79 ms | 285.07 ms |
+
+Prometheus recorded the exact number sent in [run 1](docs/evidence/managed-sustained-10rps-120s-prometheus.json) and [run 2](docs/evidence/managed-sustained-10rps-120s-c8-prometheus.json) at both the HTTP listener and the upstream route. Neither run met the full schedule. [Envoy access logs](docs/evidence/managed-sustained-envoy-logs.json) confirm 2,395 HTTP 200 responses and one HTTP 503 after an upstream connection closed before the response began.
+
+**What happened to request 564?** The last successful request and the 503 on the same upstream address pair started 5.002 seconds apart. Uvicorn's idle limit was five seconds. The [incident report](docs/managed-demo-503.md) traces the evidence and proposes a four-second Envoy idle timeout followed by a restricted retry experiment. The cause remains unconfirmed and the policy has only passed a server-side dry run.
+
+![Grafana during the two sustained runs showing the request rate, HTTP status classes, gateway latency and upstream route](docs/images/grafana-managed-sustained.jpg)
+
+The dashboard shows a point during the second run. Its total includes earlier traffic. The rate averages recent scrapes, and the brief dip between runs reflects a pause between tests. See [reproduction steps and findings](docs/observability.md#sustained-traffic-on-the-managed-route).
 
 ## Quick start
 
@@ -262,6 +325,9 @@ The original stable mock HPA remained active throughout. These are controlled lo
 - [x] Post-expiry cache refill and refreshed TTL
 - [x] CPU-based HPA scale-up and scale-down, verified under sustained mock load
 - [x] Custom Go reconciliation controller with live creation, drift repair, restart and ownership cleanup tests
-- [ ] Prometheus/Grafana dashboards, sustained load tests and demo
+- [x] Prometheus/Grafana live dashboard, metrics discovery and request-count verification
+- [x] Paced gateway load experiment with client, Prometheus and Envoy access-log evidence
+- [ ] [Test the proposed idle timeout and pre-send retries](docs/managed-demo-503.md#how-to-verify-the-mitigation-later)
+- [ ] Sustained real-model load test and portfolio demo
 
 This is an ongoing personal infrastructure project. Planned features are not represented as completed or production experience.
