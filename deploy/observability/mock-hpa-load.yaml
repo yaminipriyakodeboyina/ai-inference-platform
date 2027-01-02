@@ -1,0 +1,75 @@
+# Bounded, local load experiment. Target the stable ClusterIP directly so the
+# Envoy rate limits and canary route do not mask the HPA's CPU response.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: mock-hpa-load
+  namespace: default
+spec:
+  backoffLimit: 0
+  activeDeadlineSeconds: 240
+  template:
+    metadata:
+      labels:
+        app: mock-hpa-load
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: load-generator
+          image: mock-inference:v1
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: DURATION_SECONDS
+              value: "180"
+            - name: CONCURRENCY
+              value: "32"
+          command: ["python", "-u", "-c"]
+          args:
+            - |
+              import json, os, threading, time
+              from collections import Counter
+              from concurrent.futures import ThreadPoolExecutor
+              from urllib.error import HTTPError
+              from urllib.request import Request, urlopen
+              url = "http://mock-inference.default.svc.cluster.local:8000/v1/chat/completions"
+              duration = int(os.environ["DURATION_SECONDS"])
+              concurrency = int(os.environ["CONCURRENCY"])
+              body = json.dumps({"model":"mock-model","messages":[{"role":"user","content":"HPA load experiment"}]}).encode()
+              counts = Counter()
+              lock = threading.Lock()
+              start = time.monotonic()
+              deadline = start + duration
+              def worker():
+                  while time.monotonic() < deadline:
+                      try:
+                          req = Request(url, data=body, headers={"Content-Type":"application/json","Connection":"close"})
+                          with urlopen(req, timeout=3) as response:
+                              response.read()
+                              result = str(response.status)
+                      except HTTPError as exc:
+                          result = str(exc.code)
+                          exc.close()
+                      except Exception as exc:
+                          result = type(exc).__name__
+                      with lock:
+                          counts[result] += 1
+              def report():
+                  elapsed = max(time.monotonic() - start, 0.001)
+                  with lock:
+                      sample = dict(counts)
+                  print(json.dumps({"elapsed_seconds":round(elapsed,2),"counts":sample,"successful_rps":round(sample.get("200",0)/elapsed,2)}), flush=True)
+              with ThreadPoolExecutor(max_workers=concurrency) as pool:
+                  tasks = [pool.submit(worker) for _ in range(concurrency)]
+                  while time.monotonic() < deadline:
+                      time.sleep(max(0,min(10,deadline-time.monotonic())))
+                      report()
+                  for task in tasks:
+                      task.result()
+              report()
+          resources:
+            requests:
+              cpu: 250m
+              memory: 64Mi
+            limits:
+              cpu: "2"
+              memory: 256Mi

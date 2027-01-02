@@ -1,0 +1,4 @@
+# Local kind experiment only: kubelet serving certificates are self-signed.
+# Production clusters must verify trusted kubelet serving certificates.
+args:
+  - --kubelet-insecure-tls

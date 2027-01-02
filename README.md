@@ -42,9 +42,10 @@ Service references let Envoy discover ready endpoints; it forwards requests dire
 ### Implemented capabilities
 
 - **Model serving:** Qwen2.5-0.5B-Instruct (Q4_K_M) via llama.cpp on CPU, plus an OpenAI-shaped mock API for controlled tests.
-- **Kubernetes reliability:** three mock replicas, one real instance, ClusterIP Services, startup/readiness/liveness probes, resource requests and limits, rolling updates, and ReplicaSet self-healing.
+- **Kubernetes reliability:** three baseline mock replicas, one real instance, ClusterIP Services, startup/readiness/liveness probes, resource requests and limits, rolling updates, and ReplicaSet self-healing.
 - **Traffic management:** Envoy Gateway with HTTPRoute matching by path and selection header, weighted 90/10 mock canary routing, zero-weight rollback without restarting the canary, and an optional Redis-backed global rate limit; access logs verify the selected upstream.
 - **Response caching:** optional FastAPI gateway with exact-match, client-scoped keys, a separate Redis cache, a five-minute TTL, and fallback to inference when the cache is unavailable.
+- **Autoscaling:** CPU-based Horizontal Pod Autoscaler (HPA) with Metrics Server, 3–6 stable mock replicas, bounded scale-up/down policies, and verified recovery after load.
 - **Performance engineering:** bounded concurrent load generator, raw measurements, API contract tests, and automated CI.
 
 ## Measured results
@@ -98,6 +99,21 @@ A [two-request end-to-end experiment](docs/evidence/cache-manual-miss-hit.json) 
 Both requests returned HTTP 200 and identical model choices; the hit returned a fresh response ID without the original model execution timings. Observed latency was approximately 99.53% lower (214× ratio) for this pair. These are two local measurements through the same cache pod, not a throughput claim.
 
 A separate [direct two-cache-pod experiment](docs/evidence/shared-cache.json) verified a cold MISS on pod A (4,809.01 ms), then an identical HIT on pod B (32.93 ms), a MISS for a different client, a MISS for changed generation parameters, and a subsequent HIT on pod A (5.94 ms). A [live Redis TTL check](docs/evidence/cache-ttl-check.json) returned 238 seconds remaining for the test key, consistent with its configured 300-second lifetime. After natural expiry, a [refill experiment](docs/evidence/cache-expiry.json) observed TTL −2, a MISS on pod A (2,193.45 ms), a HIT on pod B (12.92 ms), and a new 300-second TTL. See [response caching](docs/response-caching.md) for deployment, constraints, and reproducibility.
+
+### CPU-based autoscaling
+
+A [bounded 180-second mock load Job](docs/evidence/mock-hpa-load.json) with 32 concurrent workers completed **398,830 HTTP 200 responses**, with no recorded errors (2,215.58 requests/s). The Job targeted the stable ClusterIP Service directly, bypassing Envoy's quota and canary rules to isolate the autoscaler. The HPA target was 50% average CPU utilization relative to CPU requests, with a minimum of three and maximum of six replicas.
+
+| Stage | UTC observation | CPU utilization | Ready replicas |
+| --- | --- | ---: | ---: |
+| Baseline | 05:51:48 | 6% | 3 |
+| Scale up | 05:52:45 | 116% | 5 |
+| Maximum reached | 05:53:16 | 386% | 6 |
+| Scale down | 05:56:58 | 4% | 5 |
+| Scale down | 05:57:29 | 3% | 4 |
+| Baseline restored | 05:57:55 | 3% | 3 |
+
+At 05:58:10 UTC on January 2, 2027, the HPA's current and desired counts and the Deployment's ready count all agreed on three replicas. The [75-sample monitoring record](docs/evidence/mock-hpa.json) verified scale-up and recovery. Utilization above 100% is relative to the 100m CPU request, not node capacity; 386% is approximately 386m average CPU per pod. The high utilization at six replicas shows the configured maximum constrained further scaling. These are local mock-service measurements, not gateway capacity, model throughput, or production autoscaling guarantees. See [autoscaling setup and reproduction](docs/autoscaling.md).
 
 ## Quick start
 
@@ -185,7 +201,7 @@ python -m pip install -r services/mock-inference/requirements.txt -r services/mo
 python -m unittest discover -s tests -v
 ```
 
-CI runs the mock API, cache API, load-tool, shared-quota, and cache experiment interpretation unit tests on Python 3.10 and 3.12 and builds and smoke-tests the mock container. Real model weights and a Kubernetes integration environment are not required by CI.
+CI runs the mock API, cache API, load-tool, shared-quota, cache experiment interpretation, and HPA evidence verification unit tests on Python 3.10 and 3.12 and builds and smoke-tests the mock container. Real model weights and a Kubernetes integration environment are not required by CI.
 
 With Envoy port-forwarding active, generate new benchmark evidence without overwriting the committed baseline files. Remove the optional mock rate-limit policy before running unrestricted mock benchmarks (see [rate-limit cleanup](docs/rate-limiting.md#cleanup)).
 
@@ -211,7 +227,8 @@ The load tool records per-request latency, HTTP status, replica identity for moc
 - [x] Redis-backed response caching (end-to-end MISS/HIT verified)
 - [x] Cross-cache-replica reuse, client isolation, parameter-sensitive keys, and live TTL check
 - [x] Post-expiry cache refill and refreshed TTL
-- [ ] Go reconciliation controller and autoscaling
+- [x] CPU-based HPA scale-up and scale-down, verified under sustained mock load
+- [ ] Custom Go reconciliation controller
 - [ ] Prometheus/Grafana dashboards, sustained load tests and demo
 
 This is an ongoing personal infrastructure project. Planned features are not represented as completed or production experience.

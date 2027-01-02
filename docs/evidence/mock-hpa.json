@@ -1,0 +1,2936 @@
+{
+  "verified_scale_up_and_recovery": true,
+  "samples": [
+    {
+      "observed_at_utc": "2027-01-02T05:51:48.840221+00:00",
+      "cpu_utilization_percent": 6,
+      "hpa_current_replicas": 3,
+      "hpa_desired_replicas": 3,
+      "deployment_ready_replicas": 3,
+      "deployment_spec_replicas": 3,
+      "min_replicas": 3,
+      "max_replicas": 6,
+      "conditions": [
+        {
+          "lastTransitionTime": "2027-01-02T05:48:08Z",
+          "message": "recommended size matches current size",
+          "reason": "ReadyForNewScale",
+          "status": "True",
+          "type": "AbleToScale"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:48:08Z",
+          "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+          "reason": "ValidMetricFound",
+          "status": "True",
+          "type": "ScalingActive"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:49:08Z",
+          "message": "the desired replica count is less than the minimum replica count",
+          "reason": "TooFewReplicas",
+          "status": "True",
+          "type": "ScalingLimited"
+        }
+      ]
+    },
+    {
+      "observed_at_utc": "2027-01-02T05:51:53.975953+00:00",
+      "cpu_utilization_percent": 3,
+      "hpa_current_replicas": 3,
+      "hpa_desired_replicas": 3,
+      "deployment_ready_replicas": 3,
+      "deployment_spec_replicas": 3,
+      "min_replicas": 3,
+      "max_replicas": 6,
+      "conditions": [
+        {
+          "lastTransitionTime": "2027-01-02T05:48:08Z",
+          "message": "recommended size matches current size",
+          "reason": "ReadyForNewScale",
+          "status": "True",
+          "type": "AbleToScale"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:48:08Z",
+          "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+          "reason": "ValidMetricFound",
+          "status": "True",
+          "type": "ScalingActive"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:49:08Z",
+          "message": "the desired replica count is less than the minimum replica count",
+          "reason": "TooFewReplicas",
+          "status": "True",
+          "type": "ScalingLimited"
+        }
+      ]
+    },
+    {
+      "observed_at_utc": "2027-01-02T05:51:59.118287+00:00",
+      "cpu_utilization_percent": 3,
+      "hpa_current_replicas": 3,
+      "hpa_desired_replicas": 3,
+      "deployment_ready_replicas": 3,
+      "deployment_spec_replicas": 3,
+      "min_replicas": 3,
+      "max_replicas": 6,
+      "conditions": [
+        {
+          "lastTransitionTime": "2027-01-02T05:48:08Z",
+          "message": "recommended size matches current size",
+          "reason": "ReadyForNewScale",
+          "status": "True",
+          "type": "AbleToScale"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:48:08Z",
+          "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+          "reason": "ValidMetricFound",
+          "status": "True",
+          "type": "ScalingActive"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:49:08Z",
+          "message": "the desired replica count is less than the minimum replica count",
+          "reason": "TooFewReplicas",
+          "status": "True",
+          "type": "ScalingLimited"
+        }
+      ]
+    },
+    {
+      "observed_at_utc": "2027-01-02T05:52:04.248520+00:00",
+      "cpu_utilization_percent": 3,
+      "hpa_current_replicas": 3,
+      "hpa_desired_replicas": 3,
+      "deployment_ready_replicas": 3,
+      "deployment_spec_replicas": 3,
+      "min_replicas": 3,
+      "max_replicas": 6,
+      "conditions": [
+        {
+          "lastTransitionTime": "2027-01-02T05:48:08Z",
+          "message": "recommended size matches current size",
+          "reason": "ReadyForNewScale",
+          "status": "True",
+          "type": "AbleToScale"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:48:08Z",
+          "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+          "reason": "ValidMetricFound",
+          "status": "True",
+          "type": "ScalingActive"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:49:08Z",
+          "message": "the desired replica count is less than the minimum replica count",
+          "reason": "TooFewReplicas",
+          "status": "True",
+          "type": "ScalingLimited"
+        }
+      ]
+    },
+    {
+      "observed_at_utc": "2027-01-02T05:52:09.379413+00:00",
+      "cpu_utilization_percent": 3,
+      "hpa_current_replicas": 3,
+      "hpa_desired_replicas": 3,
+      "deployment_ready_replicas": 3,
+      "deployment_spec_replicas": 3,
+      "min_replicas": 3,
+      "max_replicas": 6,
+      "conditions": [
+        {
+          "lastTransitionTime": "2027-01-02T05:48:08Z",
+          "message": "recommended size matches current size",
+          "reason": "ReadyForNewScale",
+          "status": "True",
+          "type": "AbleToScale"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:48:08Z",
+          "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+          "reason": "ValidMetricFound",
+          "status": "True",
+          "type": "ScalingActive"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:49:08Z",
+          "message": "the desired replica count is less than the minimum replica count",
+          "reason": "TooFewReplicas",
+          "status": "True",
+          "type": "ScalingLimited"
+        }
+      ]
+    },
+    {
+      "observed_at_utc": "2027-01-02T05:52:14.528313+00:00",
+      "cpu_utilization_percent": 3,
+      "hpa_current_replicas": 3,
+      "hpa_desired_replicas": 3,
+      "deployment_ready_replicas": 3,
+      "deployment_spec_replicas": 3,
+      "min_replicas": 3,
+      "max_replicas": 6,
+      "conditions": [
+        {
+          "lastTransitionTime": "2027-01-02T05:48:08Z",
+          "message": "recommended size matches current size",
+          "reason": "ReadyForNewScale",
+          "status": "True",
+          "type": "AbleToScale"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:48:08Z",
+          "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+          "reason": "ValidMetricFound",
+          "status": "True",
+          "type": "ScalingActive"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:49:08Z",
+          "message": "the desired replica count is less than the minimum replica count",
+          "reason": "TooFewReplicas",
+          "status": "True",
+          "type": "ScalingLimited"
+        }
+      ]
+    },
+    {
+      "observed_at_utc": "2027-01-02T05:52:19.664740+00:00",
+      "cpu_utilization_percent": 3,
+      "hpa_current_replicas": 3,
+      "hpa_desired_replicas": 3,
+      "deployment_ready_replicas": 3,
+      "deployment_spec_replicas": 3,
+      "min_replicas": 3,
+      "max_replicas": 6,
+      "conditions": [
+        {
+          "lastTransitionTime": "2027-01-02T05:48:08Z",
+          "message": "recommended size matches current size",
+          "reason": "ReadyForNewScale",
+          "status": "True",
+          "type": "AbleToScale"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:48:08Z",
+          "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+          "reason": "ValidMetricFound",
+          "status": "True",
+          "type": "ScalingActive"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:49:08Z",
+          "message": "the desired replica count is less than the minimum replica count",
+          "reason": "TooFewReplicas",
+          "status": "True",
+          "type": "ScalingLimited"
+        }
+      ]
+    },
+    {
+      "observed_at_utc": "2027-01-02T05:52:24.814439+00:00",
+      "cpu_utilization_percent": 4,
+      "hpa_current_replicas": 3,
+      "hpa_desired_replicas": 3,
+      "deployment_ready_replicas": 3,
+      "deployment_spec_replicas": 3,
+      "min_replicas": 3,
+      "max_replicas": 6,
+      "conditions": [
+        {
+          "lastTransitionTime": "2027-01-02T05:48:08Z",
+          "message": "recommended size matches current size",
+          "reason": "ReadyForNewScale",
+          "status": "True",
+          "type": "AbleToScale"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:48:08Z",
+          "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+          "reason": "ValidMetricFound",
+          "status": "True",
+          "type": "ScalingActive"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:49:08Z",
+          "message": "the desired replica count is less than the minimum replica count",
+          "reason": "TooFewReplicas",
+          "status": "True",
+          "type": "ScalingLimited"
+        }
+      ]
+    },
+    {
+      "observed_at_utc": "2027-01-02T05:52:29.991378+00:00",
+      "cpu_utilization_percent": 4,
+      "hpa_current_replicas": 3,
+      "hpa_desired_replicas": 3,
+      "deployment_ready_replicas": 3,
+      "deployment_spec_replicas": 3,
+      "min_replicas": 3,
+      "max_replicas": 6,
+      "conditions": [
+        {
+          "lastTransitionTime": "2027-01-02T05:48:08Z",
+          "message": "recommended size matches current size",
+          "reason": "ReadyForNewScale",
+          "status": "True",
+          "type": "AbleToScale"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:48:08Z",
+          "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+          "reason": "ValidMetricFound",
+          "status": "True",
+          "type": "ScalingActive"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:49:08Z",
+          "message": "the desired replica count is less than the minimum replica count",
+          "reason": "TooFewReplicas",
+          "status": "True",
+          "type": "ScalingLimited"
+        }
+      ]
+    },
+    {
+      "observed_at_utc": "2027-01-02T05:52:35.140771+00:00",
+      "cpu_utilization_percent": 4,
+      "hpa_current_replicas": 3,
+      "hpa_desired_replicas": 3,
+      "deployment_ready_replicas": 3,
+      "deployment_spec_replicas": 3,
+      "min_replicas": 3,
+      "max_replicas": 6,
+      "conditions": [
+        {
+          "lastTransitionTime": "2027-01-02T05:48:08Z",
+          "message": "recommended size matches current size",
+          "reason": "ReadyForNewScale",
+          "status": "True",
+          "type": "AbleToScale"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:48:08Z",
+          "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+          "reason": "ValidMetricFound",
+          "status": "True",
+          "type": "ScalingActive"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:49:08Z",
+          "message": "the desired replica count is less than the minimum replica count",
+          "reason": "TooFewReplicas",
+          "status": "True",
+          "type": "ScalingLimited"
+        }
+      ]
+    },
+    {
+      "observed_at_utc": "2027-01-02T05:52:40.286823+00:00",
+      "cpu_utilization_percent": 116,
+      "hpa_current_replicas": 3,
+      "hpa_desired_replicas": 5,
+      "deployment_ready_replicas": 3,
+      "deployment_spec_replicas": 5,
+      "min_replicas": 3,
+      "max_replicas": 6,
+      "conditions": [
+        {
+          "lastTransitionTime": "2027-01-02T05:48:08Z",
+          "message": "the HPA controller was able to update the target scale to 5",
+          "reason": "SucceededRescale",
+          "status": "True",
+          "type": "AbleToScale"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:48:08Z",
+          "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+          "reason": "ValidMetricFound",
+          "status": "True",
+          "type": "ScalingActive"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:49:08Z",
+          "message": "the desired replica count is increasing faster than the maximum scale rate",
+          "reason": "ScaleUpLimit",
+          "status": "True",
+          "type": "ScalingLimited"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:52:38Z",
+          "message": "the HPA controller did not scale the workload to zero",
+          "reason": "NotScaledToZero",
+          "status": "False",
+          "type": "ScaledToZero"
+        }
+      ]
+    },
+    {
+      "observed_at_utc": "2027-01-02T05:52:45.430342+00:00",
+      "cpu_utilization_percent": 116,
+      "hpa_current_replicas": 3,
+      "hpa_desired_replicas": 5,
+      "deployment_ready_replicas": 5,
+      "deployment_spec_replicas": 5,
+      "min_replicas": 3,
+      "max_replicas": 6,
+      "conditions": [
+        {
+          "lastTransitionTime": "2027-01-02T05:48:08Z",
+          "message": "the HPA controller was able to update the target scale to 5",
+          "reason": "SucceededRescale",
+          "status": "True",
+          "type": "AbleToScale"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:48:08Z",
+          "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+          "reason": "ValidMetricFound",
+          "status": "True",
+          "type": "ScalingActive"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:49:08Z",
+          "message": "the desired replica count is increasing faster than the maximum scale rate",
+          "reason": "ScaleUpLimit",
+          "status": "True",
+          "type": "ScalingLimited"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:52:38Z",
+          "message": "the HPA controller did not scale the workload to zero",
+          "reason": "NotScaledToZero",
+          "status": "False",
+          "type": "ScaledToZero"
+        }
+      ]
+    },
+    {
+      "observed_at_utc": "2027-01-02T05:52:50.590259+00:00",
+      "cpu_utilization_percent": 116,
+      "hpa_current_replicas": 3,
+      "hpa_desired_replicas": 5,
+      "deployment_ready_replicas": 5,
+      "deployment_spec_replicas": 5,
+      "min_replicas": 3,
+      "max_replicas": 6,
+      "conditions": [
+        {
+          "lastTransitionTime": "2027-01-02T05:48:08Z",
+          "message": "the HPA controller was able to update the target scale to 5",
+          "reason": "SucceededRescale",
+          "status": "True",
+          "type": "AbleToScale"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:48:08Z",
+          "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+          "reason": "ValidMetricFound",
+          "status": "True",
+          "type": "ScalingActive"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:49:08Z",
+          "message": "the desired replica count is increasing faster than the maximum scale rate",
+          "reason": "ScaleUpLimit",
+          "status": "True",
+          "type": "ScalingLimited"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:52:38Z",
+          "message": "the HPA controller did not scale the workload to zero",
+          "reason": "NotScaledToZero",
+          "status": "False",
+          "type": "ScaledToZero"
+        }
+      ]
+    },
+    {
+      "observed_at_utc": "2027-01-02T05:52:55.736488+00:00",
+      "cpu_utilization_percent": 338,
+      "hpa_current_replicas": 5,
+      "hpa_desired_replicas": 5,
+      "deployment_ready_replicas": 5,
+      "deployment_spec_replicas": 5,
+      "min_replicas": 3,
+      "max_replicas": 6,
+      "conditions": [
+        {
+          "lastTransitionTime": "2027-01-02T05:48:08Z",
+          "message": "recommended size matches current size",
+          "reason": "ReadyForNewScale",
+          "status": "True",
+          "type": "AbleToScale"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:48:08Z",
+          "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+          "reason": "ValidMetricFound",
+          "status": "True",
+          "type": "ScalingActive"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:49:08Z",
+          "message": "the desired replica count is increasing faster than the maximum scale rate",
+          "reason": "ScaleUpLimit",
+          "status": "True",
+          "type": "ScalingLimited"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:52:38Z",
+          "message": "the HPA controller did not scale the workload to zero",
+          "reason": "NotScaledToZero",
+          "status": "False",
+          "type": "ScaledToZero"
+        }
+      ]
+    },
+    {
+      "observed_at_utc": "2027-01-02T05:53:00.995839+00:00",
+      "cpu_utilization_percent": 338,
+      "hpa_current_replicas": 5,
+      "hpa_desired_replicas": 5,
+      "deployment_ready_replicas": 5,
+      "deployment_spec_replicas": 5,
+      "min_replicas": 3,
+      "max_replicas": 6,
+      "conditions": [
+        {
+          "lastTransitionTime": "2027-01-02T05:48:08Z",
+          "message": "recommended size matches current size",
+          "reason": "ReadyForNewScale",
+          "status": "True",
+          "type": "AbleToScale"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:48:08Z",
+          "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+          "reason": "ValidMetricFound",
+          "status": "True",
+          "type": "ScalingActive"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:49:08Z",
+          "message": "the desired replica count is increasing faster than the maximum scale rate",
+          "reason": "ScaleUpLimit",
+          "status": "True",
+          "type": "ScalingLimited"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:52:38Z",
+          "message": "the HPA controller did not scale the workload to zero",
+          "reason": "NotScaledToZero",
+          "status": "False",
+          "type": "ScaledToZero"
+        }
+      ]
+    },
+    {
+      "observed_at_utc": "2027-01-02T05:53:06.193545+00:00",
+      "cpu_utilization_percent": 338,
+      "hpa_current_replicas": 5,
+      "hpa_desired_replicas": 5,
+      "deployment_ready_replicas": 5,
+      "deployment_spec_replicas": 5,
+      "min_replicas": 3,
+      "max_replicas": 6,
+      "conditions": [
+        {
+          "lastTransitionTime": "2027-01-02T05:48:08Z",
+          "message": "recommended size matches current size",
+          "reason": "ReadyForNewScale",
+          "status": "True",
+          "type": "AbleToScale"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:48:08Z",
+          "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+          "reason": "ValidMetricFound",
+          "status": "True",
+          "type": "ScalingActive"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:49:08Z",
+          "message": "the desired replica count is increasing faster than the maximum scale rate",
+          "reason": "ScaleUpLimit",
+          "status": "True",
+          "type": "ScalingLimited"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:52:38Z",
+          "message": "the HPA controller did not scale the workload to zero",
+          "reason": "NotScaledToZero",
+          "status": "False",
+          "type": "ScaledToZero"
+        }
+      ]
+    },
+    {
+      "observed_at_utc": "2027-01-02T05:53:11.391285+00:00",
+      "cpu_utilization_percent": 386,
+      "hpa_current_replicas": 5,
+      "hpa_desired_replicas": 6,
+      "deployment_ready_replicas": 5,
+      "deployment_spec_replicas": 6,
+      "min_replicas": 3,
+      "max_replicas": 6,
+      "conditions": [
+        {
+          "lastTransitionTime": "2027-01-02T05:48:08Z",
+          "message": "the HPA controller was able to update the target scale to 6",
+          "reason": "SucceededRescale",
+          "status": "True",
+          "type": "AbleToScale"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:48:08Z",
+          "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+          "reason": "ValidMetricFound",
+          "status": "True",
+          "type": "ScalingActive"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:49:08Z",
+          "message": "the desired replica count is more than the maximum replica count",
+          "reason": "TooManyReplicas",
+          "status": "True",
+          "type": "ScalingLimited"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:52:38Z",
+          "message": "the HPA controller did not scale the workload to zero",
+          "reason": "NotScaledToZero",
+          "status": "False",
+          "type": "ScaledToZero"
+        }
+      ]
+    },
+    {
+      "observed_at_utc": "2027-01-02T05:53:16.535760+00:00",
+      "cpu_utilization_percent": 386,
+      "hpa_current_replicas": 5,
+      "hpa_desired_replicas": 6,
+      "deployment_ready_replicas": 6,
+      "deployment_spec_replicas": 6,
+      "min_replicas": 3,
+      "max_replicas": 6,
+      "conditions": [
+        {
+          "lastTransitionTime": "2027-01-02T05:48:08Z",
+          "message": "the HPA controller was able to update the target scale to 6",
+          "reason": "SucceededRescale",
+          "status": "True",
+          "type": "AbleToScale"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:48:08Z",
+          "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+          "reason": "ValidMetricFound",
+          "status": "True",
+          "type": "ScalingActive"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:49:08Z",
+          "message": "the desired replica count is more than the maximum replica count",
+          "reason": "TooManyReplicas",
+          "status": "True",
+          "type": "ScalingLimited"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:52:38Z",
+          "message": "the HPA controller did not scale the workload to zero",
+          "reason": "NotScaledToZero",
+          "status": "False",
+          "type": "ScaledToZero"
+        }
+      ]
+    },
+    {
+      "observed_at_utc": "2027-01-02T05:53:21.714292+00:00",
+      "cpu_utilization_percent": 386,
+      "hpa_current_replicas": 5,
+      "hpa_desired_replicas": 6,
+      "deployment_ready_replicas": 6,
+      "deployment_spec_replicas": 6,
+      "min_replicas": 3,
+      "max_replicas": 6,
+      "conditions": [
+        {
+          "lastTransitionTime": "2027-01-02T05:48:08Z",
+          "message": "the HPA controller was able to update the target scale to 6",
+          "reason": "SucceededRescale",
+          "status": "True",
+          "type": "AbleToScale"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:48:08Z",
+          "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+          "reason": "ValidMetricFound",
+          "status": "True",
+          "type": "ScalingActive"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:49:08Z",
+          "message": "the desired replica count is more than the maximum replica count",
+          "reason": "TooManyReplicas",
+          "status": "True",
+          "type": "ScalingLimited"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:52:38Z",
+          "message": "the HPA controller did not scale the workload to zero",
+          "reason": "NotScaledToZero",
+          "status": "False",
+          "type": "ScaledToZero"
+        }
+      ]
+    },
+    {
+      "observed_at_utc": "2027-01-02T05:53:26.918567+00:00",
+      "cpu_utilization_percent": 363,
+      "hpa_current_replicas": 6,
+      "hpa_desired_replicas": 6,
+      "deployment_ready_replicas": 6,
+      "deployment_spec_replicas": 6,
+      "min_replicas": 3,
+      "max_replicas": 6,
+      "conditions": [
+        {
+          "lastTransitionTime": "2027-01-02T05:48:08Z",
+          "message": "recommended size matches current size",
+          "reason": "ReadyForNewScale",
+          "status": "True",
+          "type": "AbleToScale"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:48:08Z",
+          "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+          "reason": "ValidMetricFound",
+          "status": "True",
+          "type": "ScalingActive"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:49:08Z",
+          "message": "the desired replica count is more than the maximum replica count",
+          "reason": "TooManyReplicas",
+          "status": "True",
+          "type": "ScalingLimited"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:52:38Z",
+          "message": "the HPA controller did not scale the workload to zero",
+          "reason": "NotScaledToZero",
+          "status": "False",
+          "type": "ScaledToZero"
+        }
+      ]
+    },
+    {
+      "observed_at_utc": "2027-01-02T05:53:32.183279+00:00",
+      "cpu_utilization_percent": 363,
+      "hpa_current_replicas": 6,
+      "hpa_desired_replicas": 6,
+      "deployment_ready_replicas": 6,
+      "deployment_spec_replicas": 6,
+      "min_replicas": 3,
+      "max_replicas": 6,
+      "conditions": [
+        {
+          "lastTransitionTime": "2027-01-02T05:48:08Z",
+          "message": "recommended size matches current size",
+          "reason": "ReadyForNewScale",
+          "status": "True",
+          "type": "AbleToScale"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:48:08Z",
+          "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+          "reason": "ValidMetricFound",
+          "status": "True",
+          "type": "ScalingActive"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:49:08Z",
+          "message": "the desired replica count is more than the maximum replica count",
+          "reason": "TooManyReplicas",
+          "status": "True",
+          "type": "ScalingLimited"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:52:38Z",
+          "message": "the HPA controller did not scale the workload to zero",
+          "reason": "NotScaledToZero",
+          "status": "False",
+          "type": "ScaledToZero"
+        }
+      ]
+    },
+    {
+      "observed_at_utc": "2027-01-02T05:53:37.358492+00:00",
+      "cpu_utilization_percent": 363,
+      "hpa_current_replicas": 6,
+      "hpa_desired_replicas": 6,
+      "deployment_ready_replicas": 6,
+      "deployment_spec_replicas": 6,
+      "min_replicas": 3,
+      "max_replicas": 6,
+      "conditions": [
+        {
+          "lastTransitionTime": "2027-01-02T05:48:08Z",
+          "message": "recommended size matches current size",
+          "reason": "ReadyForNewScale",
+          "status": "True",
+          "type": "AbleToScale"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:48:08Z",
+          "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+          "reason": "ValidMetricFound",
+          "status": "True",
+          "type": "ScalingActive"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:49:08Z",
+          "message": "the desired replica count is more than the maximum replica count",
+          "reason": "TooManyReplicas",
+          "status": "True",
+          "type": "ScalingLimited"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:52:38Z",
+          "message": "the HPA controller did not scale the workload to zero",
+          "reason": "NotScaledToZero",
+          "status": "False",
+          "type": "ScaledToZero"
+        }
+      ]
+    },
+    {
+      "observed_at_utc": "2027-01-02T05:53:42.517640+00:00",
+      "cpu_utilization_percent": 321,
+      "hpa_current_replicas": 6,
+      "hpa_desired_replicas": 6,
+      "deployment_ready_replicas": 6,
+      "deployment_spec_replicas": 6,
+      "min_replicas": 3,
+      "max_replicas": 6,
+      "conditions": [
+        {
+          "lastTransitionTime": "2027-01-02T05:48:08Z",
+          "message": "recommended size matches current size",
+          "reason": "ReadyForNewScale",
+          "status": "True",
+          "type": "AbleToScale"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:48:08Z",
+          "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+          "reason": "ValidMetricFound",
+          "status": "True",
+          "type": "ScalingActive"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:49:08Z",
+          "message": "the desired replica count is more than the maximum replica count",
+          "reason": "TooManyReplicas",
+          "status": "True",
+          "type": "ScalingLimited"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:52:38Z",
+          "message": "the HPA controller did not scale the workload to zero",
+          "reason": "NotScaledToZero",
+          "status": "False",
+          "type": "ScaledToZero"
+        }
+      ]
+    },
+    {
+      "observed_at_utc": "2027-01-02T05:53:47.695421+00:00",
+      "cpu_utilization_percent": 321,
+      "hpa_current_replicas": 6,
+      "hpa_desired_replicas": 6,
+      "deployment_ready_replicas": 6,
+      "deployment_spec_replicas": 6,
+      "min_replicas": 3,
+      "max_replicas": 6,
+      "conditions": [
+        {
+          "lastTransitionTime": "2027-01-02T05:48:08Z",
+          "message": "recommended size matches current size",
+          "reason": "ReadyForNewScale",
+          "status": "True",
+          "type": "AbleToScale"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:48:08Z",
+          "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+          "reason": "ValidMetricFound",
+          "status": "True",
+          "type": "ScalingActive"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:49:08Z",
+          "message": "the desired replica count is more than the maximum replica count",
+          "reason": "TooManyReplicas",
+          "status": "True",
+          "type": "ScalingLimited"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:52:38Z",
+          "message": "the HPA controller did not scale the workload to zero",
+          "reason": "NotScaledToZero",
+          "status": "False",
+          "type": "ScaledToZero"
+        }
+      ]
+    },
+    {
+      "observed_at_utc": "2027-01-02T05:53:52.843875+00:00",
+      "cpu_utilization_percent": 321,
+      "hpa_current_replicas": 6,
+      "hpa_desired_replicas": 6,
+      "deployment_ready_replicas": 6,
+      "deployment_spec_replicas": 6,
+      "min_replicas": 3,
+      "max_replicas": 6,
+      "conditions": [
+        {
+          "lastTransitionTime": "2027-01-02T05:48:08Z",
+          "message": "recommended size matches current size",
+          "reason": "ReadyForNewScale",
+          "status": "True",
+          "type": "AbleToScale"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:48:08Z",
+          "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+          "reason": "ValidMetricFound",
+          "status": "True",
+          "type": "ScalingActive"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:49:08Z",
+          "message": "the desired replica count is more than the maximum replica count",
+          "reason": "TooManyReplicas",
+          "status": "True",
+          "type": "ScalingLimited"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:52:38Z",
+          "message": "the HPA controller did not scale the workload to zero",
+          "reason": "NotScaledToZero",
+          "status": "False",
+          "type": "ScaledToZero"
+        }
+      ]
+    },
+    {
+      "observed_at_utc": "2027-01-02T05:53:58.005926+00:00",
+      "cpu_utilization_percent": 305,
+      "hpa_current_replicas": 6,
+      "hpa_desired_replicas": 6,
+      "deployment_ready_replicas": 6,
+      "deployment_spec_replicas": 6,
+      "min_replicas": 3,
+      "max_replicas": 6,
+      "conditions": [
+        {
+          "lastTransitionTime": "2027-01-02T05:48:08Z",
+          "message": "recommended size matches current size",
+          "reason": "ReadyForNewScale",
+          "status": "True",
+          "type": "AbleToScale"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:48:08Z",
+          "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+          "reason": "ValidMetricFound",
+          "status": "True",
+          "type": "ScalingActive"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:49:08Z",
+          "message": "the desired replica count is more than the maximum replica count",
+          "reason": "TooManyReplicas",
+          "status": "True",
+          "type": "ScalingLimited"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:52:38Z",
+          "message": "the HPA controller did not scale the workload to zero",
+          "reason": "NotScaledToZero",
+          "status": "False",
+          "type": "ScaledToZero"
+        }
+      ]
+    },
+    {
+      "observed_at_utc": "2027-01-02T05:54:03.163812+00:00",
+      "cpu_utilization_percent": 305,
+      "hpa_current_replicas": 6,
+      "hpa_desired_replicas": 6,
+      "deployment_ready_replicas": 6,
+      "deployment_spec_replicas": 6,
+      "min_replicas": 3,
+      "max_replicas": 6,
+      "conditions": [
+        {
+          "lastTransitionTime": "2027-01-02T05:48:08Z",
+          "message": "recommended size matches current size",
+          "reason": "ReadyForNewScale",
+          "status": "True",
+          "type": "AbleToScale"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:48:08Z",
+          "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+          "reason": "ValidMetricFound",
+          "status": "True",
+          "type": "ScalingActive"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:49:08Z",
+          "message": "the desired replica count is more than the maximum replica count",
+          "reason": "TooManyReplicas",
+          "status": "True",
+          "type": "ScalingLimited"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:52:38Z",
+          "message": "the HPA controller did not scale the workload to zero",
+          "reason": "NotScaledToZero",
+          "status": "False",
+          "type": "ScaledToZero"
+        }
+      ]
+    },
+    {
+      "observed_at_utc": "2027-01-02T05:54:08.338003+00:00",
+      "cpu_utilization_percent": 305,
+      "hpa_current_replicas": 6,
+      "hpa_desired_replicas": 6,
+      "deployment_ready_replicas": 6,
+      "deployment_spec_replicas": 6,
+      "min_replicas": 3,
+      "max_replicas": 6,
+      "conditions": [
+        {
+          "lastTransitionTime": "2027-01-02T05:48:08Z",
+          "message": "recommended size matches current size",
+          "reason": "ReadyForNewScale",
+          "status": "True",
+          "type": "AbleToScale"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:48:08Z",
+          "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+          "reason": "ValidMetricFound",
+          "status": "True",
+          "type": "ScalingActive"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:49:08Z",
+          "message": "the desired replica count is more than the maximum replica count",
+          "reason": "TooManyReplicas",
+          "status": "True",
+          "type": "ScalingLimited"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:52:38Z",
+          "message": "the HPA controller did not scale the workload to zero",
+          "reason": "NotScaledToZero",
+          "status": "False",
+          "type": "ScaledToZero"
+        }
+      ]
+    },
+    {
+      "observed_at_utc": "2027-01-02T05:54:13.483671+00:00",
+      "cpu_utilization_percent": 312,
+      "hpa_current_replicas": 6,
+      "hpa_desired_replicas": 6,
+      "deployment_ready_replicas": 6,
+      "deployment_spec_replicas": 6,
+      "min_replicas": 3,
+      "max_replicas": 6,
+      "conditions": [
+        {
+          "lastTransitionTime": "2027-01-02T05:48:08Z",
+          "message": "recommended size matches current size",
+          "reason": "ReadyForNewScale",
+          "status": "True",
+          "type": "AbleToScale"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:48:08Z",
+          "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+          "reason": "ValidMetricFound",
+          "status": "True",
+          "type": "ScalingActive"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:49:08Z",
+          "message": "the desired replica count is more than the maximum replica count",
+          "reason": "TooManyReplicas",
+          "status": "True",
+          "type": "ScalingLimited"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:52:38Z",
+          "message": "the HPA controller did not scale the workload to zero",
+          "reason": "NotScaledToZero",
+          "status": "False",
+          "type": "ScaledToZero"
+        }
+      ]
+    },
+    {
+      "observed_at_utc": "2027-01-02T05:54:18.638268+00:00",
+      "cpu_utilization_percent": 312,
+      "hpa_current_replicas": 6,
+      "hpa_desired_replicas": 6,
+      "deployment_ready_replicas": 6,
+      "deployment_spec_replicas": 6,
+      "min_replicas": 3,
+      "max_replicas": 6,
+      "conditions": [
+        {
+          "lastTransitionTime": "2027-01-02T05:48:08Z",
+          "message": "recommended size matches current size",
+          "reason": "ReadyForNewScale",
+          "status": "True",
+          "type": "AbleToScale"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:48:08Z",
+          "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+          "reason": "ValidMetricFound",
+          "status": "True",
+          "type": "ScalingActive"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:49:08Z",
+          "message": "the desired replica count is more than the maximum replica count",
+          "reason": "TooManyReplicas",
+          "status": "True",
+          "type": "ScalingLimited"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:52:38Z",
+          "message": "the HPA controller did not scale the workload to zero",
+          "reason": "NotScaledToZero",
+          "status": "False",
+          "type": "ScaledToZero"
+        }
+      ]
+    },
+    {
+      "observed_at_utc": "2027-01-02T05:54:23.801525+00:00",
+      "cpu_utilization_percent": 312,
+      "hpa_current_replicas": 6,
+      "hpa_desired_replicas": 6,
+      "deployment_ready_replicas": 6,
+      "deployment_spec_replicas": 6,
+      "min_replicas": 3,
+      "max_replicas": 6,
+      "conditions": [
+        {
+          "lastTransitionTime": "2027-01-02T05:48:08Z",
+          "message": "recommended size matches current size",
+          "reason": "ReadyForNewScale",
+          "status": "True",
+          "type": "AbleToScale"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:48:08Z",
+          "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+          "reason": "ValidMetricFound",
+          "status": "True",
+          "type": "ScalingActive"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:49:08Z",
+          "message": "the desired replica count is more than the maximum replica count",
+          "reason": "TooManyReplicas",
+          "status": "True",
+          "type": "ScalingLimited"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:52:38Z",
+          "message": "the HPA controller did not scale the workload to zero",
+          "reason": "NotScaledToZero",
+          "status": "False",
+          "type": "ScaledToZero"
+        }
+      ]
+    },
+    {
+      "observed_at_utc": "2027-01-02T05:54:28.944551+00:00",
+      "cpu_utilization_percent": 313,
+      "hpa_current_replicas": 6,
+      "hpa_desired_replicas": 6,
+      "deployment_ready_replicas": 6,
+      "deployment_spec_replicas": 6,
+      "min_replicas": 3,
+      "max_replicas": 6,
+      "conditions": [
+        {
+          "lastTransitionTime": "2027-01-02T05:48:08Z",
+          "message": "recommended size matches current size",
+          "reason": "ReadyForNewScale",
+          "status": "True",
+          "type": "AbleToScale"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:48:08Z",
+          "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+          "reason": "ValidMetricFound",
+          "status": "True",
+          "type": "ScalingActive"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:49:08Z",
+          "message": "the desired replica count is more than the maximum replica count",
+          "reason": "TooManyReplicas",
+          "status": "True",
+          "type": "ScalingLimited"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:52:38Z",
+          "message": "the HPA controller did not scale the workload to zero",
+          "reason": "NotScaledToZero",
+          "status": "False",
+          "type": "ScaledToZero"
+        }
+      ]
+    },
+    {
+      "observed_at_utc": "2027-01-02T05:54:34.122418+00:00",
+      "cpu_utilization_percent": 313,
+      "hpa_current_replicas": 6,
+      "hpa_desired_replicas": 6,
+      "deployment_ready_replicas": 6,
+      "deployment_spec_replicas": 6,
+      "min_replicas": 3,
+      "max_replicas": 6,
+      "conditions": [
+        {
+          "lastTransitionTime": "2027-01-02T05:48:08Z",
+          "message": "recommended size matches current size",
+          "reason": "ReadyForNewScale",
+          "status": "True",
+          "type": "AbleToScale"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:48:08Z",
+          "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+          "reason": "ValidMetricFound",
+          "status": "True",
+          "type": "ScalingActive"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:49:08Z",
+          "message": "the desired replica count is more than the maximum replica count",
+          "reason": "TooManyReplicas",
+          "status": "True",
+          "type": "ScalingLimited"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:52:38Z",
+          "message": "the HPA controller did not scale the workload to zero",
+          "reason": "NotScaledToZero",
+          "status": "False",
+          "type": "ScaledToZero"
+        }
+      ]
+    },
+    {
+      "observed_at_utc": "2027-01-02T05:54:39.327835+00:00",
+      "cpu_utilization_percent": 309,
+      "hpa_current_replicas": 6,
+      "hpa_desired_replicas": 6,
+      "deployment_ready_replicas": 6,
+      "deployment_spec_replicas": 6,
+      "min_replicas": 3,
+      "max_replicas": 6,
+      "conditions": [
+        {
+          "lastTransitionTime": "2027-01-02T05:48:08Z",
+          "message": "recommended size matches current size",
+          "reason": "ReadyForNewScale",
+          "status": "True",
+          "type": "AbleToScale"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:48:08Z",
+          "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+          "reason": "ValidMetricFound",
+          "status": "True",
+          "type": "ScalingActive"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:49:08Z",
+          "message": "the desired replica count is more than the maximum replica count",
+          "reason": "TooManyReplicas",
+          "status": "True",
+          "type": "ScalingLimited"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:52:38Z",
+          "message": "the HPA controller did not scale the workload to zero",
+          "reason": "NotScaledToZero",
+          "status": "False",
+          "type": "ScaledToZero"
+        }
+      ]
+    },
+    {
+      "observed_at_utc": "2027-01-02T05:54:44.536784+00:00",
+      "cpu_utilization_percent": 309,
+      "hpa_current_replicas": 6,
+      "hpa_desired_replicas": 6,
+      "deployment_ready_replicas": 6,
+      "deployment_spec_replicas": 6,
+      "min_replicas": 3,
+      "max_replicas": 6,
+      "conditions": [
+        {
+          "lastTransitionTime": "2027-01-02T05:48:08Z",
+          "message": "recommended size matches current size",
+          "reason": "ReadyForNewScale",
+          "status": "True",
+          "type": "AbleToScale"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:48:08Z",
+          "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+          "reason": "ValidMetricFound",
+          "status": "True",
+          "type": "ScalingActive"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:49:08Z",
+          "message": "the desired replica count is more than the maximum replica count",
+          "reason": "TooManyReplicas",
+          "status": "True",
+          "type": "ScalingLimited"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:52:38Z",
+          "message": "the HPA controller did not scale the workload to zero",
+          "reason": "NotScaledToZero",
+          "status": "False",
+          "type": "ScaledToZero"
+        }
+      ]
+    },
+    {
+      "observed_at_utc": "2027-01-02T05:54:49.688405+00:00",
+      "cpu_utilization_percent": 309,
+      "hpa_current_replicas": 6,
+      "hpa_desired_replicas": 6,
+      "deployment_ready_replicas": 6,
+      "deployment_spec_replicas": 6,
+      "min_replicas": 3,
+      "max_replicas": 6,
+      "conditions": [
+        {
+          "lastTransitionTime": "2027-01-02T05:48:08Z",
+          "message": "recommended size matches current size",
+          "reason": "ReadyForNewScale",
+          "status": "True",
+          "type": "AbleToScale"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:48:08Z",
+          "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+          "reason": "ValidMetricFound",
+          "status": "True",
+          "type": "ScalingActive"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:49:08Z",
+          "message": "the desired replica count is more than the maximum replica count",
+          "reason": "TooManyReplicas",
+          "status": "True",
+          "type": "ScalingLimited"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:52:38Z",
+          "message": "the HPA controller did not scale the workload to zero",
+          "reason": "NotScaledToZero",
+          "status": "False",
+          "type": "ScaledToZero"
+        }
+      ]
+    },
+    {
+      "observed_at_utc": "2027-01-02T05:54:54.858799+00:00",
+      "cpu_utilization_percent": 305,
+      "hpa_current_replicas": 6,
+      "hpa_desired_replicas": 6,
+      "deployment_ready_replicas": 6,
+      "deployment_spec_replicas": 6,
+      "min_replicas": 3,
+      "max_replicas": 6,
+      "conditions": [
+        {
+          "lastTransitionTime": "2027-01-02T05:48:08Z",
+          "message": "recommended size matches current size",
+          "reason": "ReadyForNewScale",
+          "status": "True",
+          "type": "AbleToScale"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:48:08Z",
+          "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+          "reason": "ValidMetricFound",
+          "status": "True",
+          "type": "ScalingActive"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:49:08Z",
+          "message": "the desired replica count is more than the maximum replica count",
+          "reason": "TooManyReplicas",
+          "status": "True",
+          "type": "ScalingLimited"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:52:38Z",
+          "message": "the HPA controller did not scale the workload to zero",
+          "reason": "NotScaledToZero",
+          "status": "False",
+          "type": "ScaledToZero"
+        }
+      ]
+    },
+    {
+      "observed_at_utc": "2027-01-02T05:55:00.076882+00:00",
+      "cpu_utilization_percent": 305,
+      "hpa_current_replicas": 6,
+      "hpa_desired_replicas": 6,
+      "deployment_ready_replicas": 6,
+      "deployment_spec_replicas": 6,
+      "min_replicas": 3,
+      "max_replicas": 6,
+      "conditions": [
+        {
+          "lastTransitionTime": "2027-01-02T05:48:08Z",
+          "message": "recommended size matches current size",
+          "reason": "ReadyForNewScale",
+          "status": "True",
+          "type": "AbleToScale"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:48:08Z",
+          "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+          "reason": "ValidMetricFound",
+          "status": "True",
+          "type": "ScalingActive"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:49:08Z",
+          "message": "the desired replica count is more than the maximum replica count",
+          "reason": "TooManyReplicas",
+          "status": "True",
+          "type": "ScalingLimited"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:52:38Z",
+          "message": "the HPA controller did not scale the workload to zero",
+          "reason": "NotScaledToZero",
+          "status": "False",
+          "type": "ScaledToZero"
+        }
+      ]
+    },
+    {
+      "observed_at_utc": "2027-01-02T05:55:05.214037+00:00",
+      "cpu_utilization_percent": 305,
+      "hpa_current_replicas": 6,
+      "hpa_desired_replicas": 6,
+      "deployment_ready_replicas": 6,
+      "deployment_spec_replicas": 6,
+      "min_replicas": 3,
+      "max_replicas": 6,
+      "conditions": [
+        {
+          "lastTransitionTime": "2027-01-02T05:48:08Z",
+          "message": "recommended size matches current size",
+          "reason": "ReadyForNewScale",
+          "status": "True",
+          "type": "AbleToScale"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:48:08Z",
+          "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+          "reason": "ValidMetricFound",
+          "status": "True",
+          "type": "ScalingActive"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:49:08Z",
+          "message": "the desired replica count is more than the maximum replica count",
+          "reason": "TooManyReplicas",
+          "status": "True",
+          "type": "ScalingLimited"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:52:38Z",
+          "message": "the HPA controller did not scale the workload to zero",
+          "reason": "NotScaledToZero",
+          "status": "False",
+          "type": "ScaledToZero"
+        }
+      ]
+    },
+    {
+      "observed_at_utc": "2027-01-02T05:55:10.349790+00:00",
+      "cpu_utilization_percent": 315,
+      "hpa_current_replicas": 6,
+      "hpa_desired_replicas": 6,
+      "deployment_ready_replicas": 6,
+      "deployment_spec_replicas": 6,
+      "min_replicas": 3,
+      "max_replicas": 6,
+      "conditions": [
+        {
+          "lastTransitionTime": "2027-01-02T05:48:08Z",
+          "message": "recommended size matches current size",
+          "reason": "ReadyForNewScale",
+          "status": "True",
+          "type": "AbleToScale"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:48:08Z",
+          "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+          "reason": "ValidMetricFound",
+          "status": "True",
+          "type": "ScalingActive"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:49:08Z",
+          "message": "the desired replica count is more than the maximum replica count",
+          "reason": "TooManyReplicas",
+          "status": "True",
+          "type": "ScalingLimited"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:52:38Z",
+          "message": "the HPA controller did not scale the workload to zero",
+          "reason": "NotScaledToZero",
+          "status": "False",
+          "type": "ScaledToZero"
+        }
+      ]
+    },
+    {
+      "observed_at_utc": "2027-01-02T05:55:15.499263+00:00",
+      "cpu_utilization_percent": 315,
+      "hpa_current_replicas": 6,
+      "hpa_desired_replicas": 6,
+      "deployment_ready_replicas": 6,
+      "deployment_spec_replicas": 6,
+      "min_replicas": 3,
+      "max_replicas": 6,
+      "conditions": [
+        {
+          "lastTransitionTime": "2027-01-02T05:48:08Z",
+          "message": "recommended size matches current size",
+          "reason": "ReadyForNewScale",
+          "status": "True",
+          "type": "AbleToScale"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:48:08Z",
+          "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+          "reason": "ValidMetricFound",
+          "status": "True",
+          "type": "ScalingActive"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:49:08Z",
+          "message": "the desired replica count is more than the maximum replica count",
+          "reason": "TooManyReplicas",
+          "status": "True",
+          "type": "ScalingLimited"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:52:38Z",
+          "message": "the HPA controller did not scale the workload to zero",
+          "reason": "NotScaledToZero",
+          "status": "False",
+          "type": "ScaledToZero"
+        }
+      ]
+    },
+    {
+      "observed_at_utc": "2027-01-02T05:55:20.634798+00:00",
+      "cpu_utilization_percent": 315,
+      "hpa_current_replicas": 6,
+      "hpa_desired_replicas": 6,
+      "deployment_ready_replicas": 6,
+      "deployment_spec_replicas": 6,
+      "min_replicas": 3,
+      "max_replicas": 6,
+      "conditions": [
+        {
+          "lastTransitionTime": "2027-01-02T05:48:08Z",
+          "message": "recommended size matches current size",
+          "reason": "ReadyForNewScale",
+          "status": "True",
+          "type": "AbleToScale"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:48:08Z",
+          "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+          "reason": "ValidMetricFound",
+          "status": "True",
+          "type": "ScalingActive"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:49:08Z",
+          "message": "the desired replica count is more than the maximum replica count",
+          "reason": "TooManyReplicas",
+          "status": "True",
+          "type": "ScalingLimited"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:52:38Z",
+          "message": "the HPA controller did not scale the workload to zero",
+          "reason": "NotScaledToZero",
+          "status": "False",
+          "type": "ScaledToZero"
+        }
+      ]
+    },
+    {
+      "observed_at_utc": "2027-01-02T05:55:25.788550+00:00",
+      "cpu_utilization_percent": 312,
+      "hpa_current_replicas": 6,
+      "hpa_desired_replicas": 6,
+      "deployment_ready_replicas": 6,
+      "deployment_spec_replicas": 6,
+      "min_replicas": 3,
+      "max_replicas": 6,
+      "conditions": [
+        {
+          "lastTransitionTime": "2027-01-02T05:48:08Z",
+          "message": "recommended size matches current size",
+          "reason": "ReadyForNewScale",
+          "status": "True",
+          "type": "AbleToScale"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:48:08Z",
+          "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+          "reason": "ValidMetricFound",
+          "status": "True",
+          "type": "ScalingActive"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:49:08Z",
+          "message": "the desired replica count is more than the maximum replica count",
+          "reason": "TooManyReplicas",
+          "status": "True",
+          "type": "ScalingLimited"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:52:38Z",
+          "message": "the HPA controller did not scale the workload to zero",
+          "reason": "NotScaledToZero",
+          "status": "False",
+          "type": "ScaledToZero"
+        }
+      ]
+    },
+    {
+      "observed_at_utc": "2027-01-02T05:55:30.927651+00:00",
+      "cpu_utilization_percent": 312,
+      "hpa_current_replicas": 6,
+      "hpa_desired_replicas": 6,
+      "deployment_ready_replicas": 6,
+      "deployment_spec_replicas": 6,
+      "min_replicas": 3,
+      "max_replicas": 6,
+      "conditions": [
+        {
+          "lastTransitionTime": "2027-01-02T05:48:08Z",
+          "message": "recommended size matches current size",
+          "reason": "ReadyForNewScale",
+          "status": "True",
+          "type": "AbleToScale"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:48:08Z",
+          "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+          "reason": "ValidMetricFound",
+          "status": "True",
+          "type": "ScalingActive"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:49:08Z",
+          "message": "the desired replica count is more than the maximum replica count",
+          "reason": "TooManyReplicas",
+          "status": "True",
+          "type": "ScalingLimited"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:52:38Z",
+          "message": "the HPA controller did not scale the workload to zero",
+          "reason": "NotScaledToZero",
+          "status": "False",
+          "type": "ScaledToZero"
+        }
+      ]
+    },
+    {
+      "observed_at_utc": "2027-01-02T05:55:36.063003+00:00",
+      "cpu_utilization_percent": 312,
+      "hpa_current_replicas": 6,
+      "hpa_desired_replicas": 6,
+      "deployment_ready_replicas": 6,
+      "deployment_spec_replicas": 6,
+      "min_replicas": 3,
+      "max_replicas": 6,
+      "conditions": [
+        {
+          "lastTransitionTime": "2027-01-02T05:48:08Z",
+          "message": "recommended size matches current size",
+          "reason": "ReadyForNewScale",
+          "status": "True",
+          "type": "AbleToScale"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:48:08Z",
+          "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+          "reason": "ValidMetricFound",
+          "status": "True",
+          "type": "ScalingActive"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:49:08Z",
+          "message": "the desired replica count is more than the maximum replica count",
+          "reason": "TooManyReplicas",
+          "status": "True",
+          "type": "ScalingLimited"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:52:38Z",
+          "message": "the HPA controller did not scale the workload to zero",
+          "reason": "NotScaledToZero",
+          "status": "False",
+          "type": "ScaledToZero"
+        }
+      ]
+    },
+    {
+      "observed_at_utc": "2027-01-02T05:55:41.200119+00:00",
+      "cpu_utilization_percent": 264,
+      "hpa_current_replicas": 6,
+      "hpa_desired_replicas": 6,
+      "deployment_ready_replicas": 6,
+      "deployment_spec_replicas": 6,
+      "min_replicas": 3,
+      "max_replicas": 6,
+      "conditions": [
+        {
+          "lastTransitionTime": "2027-01-02T05:48:08Z",
+          "message": "recommended size matches current size",
+          "reason": "ReadyForNewScale",
+          "status": "True",
+          "type": "AbleToScale"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:48:08Z",
+          "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+          "reason": "ValidMetricFound",
+          "status": "True",
+          "type": "ScalingActive"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:49:08Z",
+          "message": "the desired replica count is more than the maximum replica count",
+          "reason": "TooManyReplicas",
+          "status": "True",
+          "type": "ScalingLimited"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:52:38Z",
+          "message": "the HPA controller did not scale the workload to zero",
+          "reason": "NotScaledToZero",
+          "status": "False",
+          "type": "ScaledToZero"
+        }
+      ]
+    },
+    {
+      "observed_at_utc": "2027-01-02T05:55:46.383204+00:00",
+      "cpu_utilization_percent": 264,
+      "hpa_current_replicas": 6,
+      "hpa_desired_replicas": 6,
+      "deployment_ready_replicas": 6,
+      "deployment_spec_replicas": 6,
+      "min_replicas": 3,
+      "max_replicas": 6,
+      "conditions": [
+        {
+          "lastTransitionTime": "2027-01-02T05:48:08Z",
+          "message": "recommended size matches current size",
+          "reason": "ReadyForNewScale",
+          "status": "True",
+          "type": "AbleToScale"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:48:08Z",
+          "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+          "reason": "ValidMetricFound",
+          "status": "True",
+          "type": "ScalingActive"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:49:08Z",
+          "message": "the desired replica count is more than the maximum replica count",
+          "reason": "TooManyReplicas",
+          "status": "True",
+          "type": "ScalingLimited"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:52:38Z",
+          "message": "the HPA controller did not scale the workload to zero",
+          "reason": "NotScaledToZero",
+          "status": "False",
+          "type": "ScaledToZero"
+        }
+      ]
+    },
+    {
+      "observed_at_utc": "2027-01-02T05:55:51.532116+00:00",
+      "cpu_utilization_percent": 264,
+      "hpa_current_replicas": 6,
+      "hpa_desired_replicas": 6,
+      "deployment_ready_replicas": 6,
+      "deployment_spec_replicas": 6,
+      "min_replicas": 3,
+      "max_replicas": 6,
+      "conditions": [
+        {
+          "lastTransitionTime": "2027-01-02T05:48:08Z",
+          "message": "recommended size matches current size",
+          "reason": "ReadyForNewScale",
+          "status": "True",
+          "type": "AbleToScale"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:48:08Z",
+          "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+          "reason": "ValidMetricFound",
+          "status": "True",
+          "type": "ScalingActive"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:49:08Z",
+          "message": "the desired replica count is more than the maximum replica count",
+          "reason": "TooManyReplicas",
+          "status": "True",
+          "type": "ScalingLimited"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:52:38Z",
+          "message": "the HPA controller did not scale the workload to zero",
+          "reason": "NotScaledToZero",
+          "status": "False",
+          "type": "ScaledToZero"
+        }
+      ]
+    },
+    {
+      "observed_at_utc": "2027-01-02T05:55:56.684773+00:00",
+      "cpu_utilization_percent": 63,
+      "hpa_current_replicas": 6,
+      "hpa_desired_replicas": 6,
+      "deployment_ready_replicas": 6,
+      "deployment_spec_replicas": 6,
+      "min_replicas": 3,
+      "max_replicas": 6,
+      "conditions": [
+        {
+          "lastTransitionTime": "2027-01-02T05:48:08Z",
+          "message": "recommended size matches current size",
+          "reason": "ReadyForNewScale",
+          "status": "True",
+          "type": "AbleToScale"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:48:08Z",
+          "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+          "reason": "ValidMetricFound",
+          "status": "True",
+          "type": "ScalingActive"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:49:08Z",
+          "message": "the desired replica count is more than the maximum replica count",
+          "reason": "TooManyReplicas",
+          "status": "True",
+          "type": "ScalingLimited"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:52:38Z",
+          "message": "the HPA controller did not scale the workload to zero",
+          "reason": "NotScaledToZero",
+          "status": "False",
+          "type": "ScaledToZero"
+        }
+      ]
+    },
+    {
+      "observed_at_utc": "2027-01-02T05:56:01.826828+00:00",
+      "cpu_utilization_percent": 63,
+      "hpa_current_replicas": 6,
+      "hpa_desired_replicas": 6,
+      "deployment_ready_replicas": 6,
+      "deployment_spec_replicas": 6,
+      "min_replicas": 3,
+      "max_replicas": 6,
+      "conditions": [
+        {
+          "lastTransitionTime": "2027-01-02T05:48:08Z",
+          "message": "recommended size matches current size",
+          "reason": "ReadyForNewScale",
+          "status": "True",
+          "type": "AbleToScale"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:48:08Z",
+          "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+          "reason": "ValidMetricFound",
+          "status": "True",
+          "type": "ScalingActive"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:49:08Z",
+          "message": "the desired replica count is more than the maximum replica count",
+          "reason": "TooManyReplicas",
+          "status": "True",
+          "type": "ScalingLimited"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:52:38Z",
+          "message": "the HPA controller did not scale the workload to zero",
+          "reason": "NotScaledToZero",
+          "status": "False",
+          "type": "ScaledToZero"
+        }
+      ]
+    },
+    {
+      "observed_at_utc": "2027-01-02T05:56:06.961177+00:00",
+      "cpu_utilization_percent": 63,
+      "hpa_current_replicas": 6,
+      "hpa_desired_replicas": 6,
+      "deployment_ready_replicas": 6,
+      "deployment_spec_replicas": 6,
+      "min_replicas": 3,
+      "max_replicas": 6,
+      "conditions": [
+        {
+          "lastTransitionTime": "2027-01-02T05:48:08Z",
+          "message": "recommended size matches current size",
+          "reason": "ReadyForNewScale",
+          "status": "True",
+          "type": "AbleToScale"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:48:08Z",
+          "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+          "reason": "ValidMetricFound",
+          "status": "True",
+          "type": "ScalingActive"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:49:08Z",
+          "message": "the desired replica count is more than the maximum replica count",
+          "reason": "TooManyReplicas",
+          "status": "True",
+          "type": "ScalingLimited"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:52:38Z",
+          "message": "the HPA controller did not scale the workload to zero",
+          "reason": "NotScaledToZero",
+          "status": "False",
+          "type": "ScaledToZero"
+        }
+      ]
+    },
+    {
+      "observed_at_utc": "2027-01-02T05:56:12.102215+00:00",
+      "cpu_utilization_percent": 3,
+      "hpa_current_replicas": 6,
+      "hpa_desired_replicas": 6,
+      "deployment_ready_replicas": 6,
+      "deployment_spec_replicas": 6,
+      "min_replicas": 3,
+      "max_replicas": 6,
+      "conditions": [
+        {
+          "lastTransitionTime": "2027-01-02T05:48:08Z",
+          "message": "recent recommendations were higher than current one, applying the highest recent recommendation",
+          "reason": "ScaleDownStabilized",
+          "status": "True",
+          "type": "AbleToScale"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:48:08Z",
+          "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+          "reason": "ValidMetricFound",
+          "status": "True",
+          "type": "ScalingActive"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:56:09Z",
+          "message": "the desired count is within the acceptable range",
+          "reason": "DesiredWithinRange",
+          "status": "False",
+          "type": "ScalingLimited"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:52:38Z",
+          "message": "the HPA controller did not scale the workload to zero",
+          "reason": "NotScaledToZero",
+          "status": "False",
+          "type": "ScaledToZero"
+        }
+      ]
+    },
+    {
+      "observed_at_utc": "2027-01-02T05:56:17.237083+00:00",
+      "cpu_utilization_percent": 3,
+      "hpa_current_replicas": 6,
+      "hpa_desired_replicas": 6,
+      "deployment_ready_replicas": 6,
+      "deployment_spec_replicas": 6,
+      "min_replicas": 3,
+      "max_replicas": 6,
+      "conditions": [
+        {
+          "lastTransitionTime": "2027-01-02T05:48:08Z",
+          "message": "recent recommendations were higher than current one, applying the highest recent recommendation",
+          "reason": "ScaleDownStabilized",
+          "status": "True",
+          "type": "AbleToScale"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:48:08Z",
+          "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+          "reason": "ValidMetricFound",
+          "status": "True",
+          "type": "ScalingActive"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:56:09Z",
+          "message": "the desired count is within the acceptable range",
+          "reason": "DesiredWithinRange",
+          "status": "False",
+          "type": "ScalingLimited"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:52:38Z",
+          "message": "the HPA controller did not scale the workload to zero",
+          "reason": "NotScaledToZero",
+          "status": "False",
+          "type": "ScaledToZero"
+        }
+      ]
+    },
+    {
+      "observed_at_utc": "2027-01-02T05:56:22.381572+00:00",
+      "cpu_utilization_percent": 3,
+      "hpa_current_replicas": 6,
+      "hpa_desired_replicas": 6,
+      "deployment_ready_replicas": 6,
+      "deployment_spec_replicas": 6,
+      "min_replicas": 3,
+      "max_replicas": 6,
+      "conditions": [
+        {
+          "lastTransitionTime": "2027-01-02T05:48:08Z",
+          "message": "recent recommendations were higher than current one, applying the highest recent recommendation",
+          "reason": "ScaleDownStabilized",
+          "status": "True",
+          "type": "AbleToScale"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:48:08Z",
+          "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+          "reason": "ValidMetricFound",
+          "status": "True",
+          "type": "ScalingActive"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:56:09Z",
+          "message": "the desired count is within the acceptable range",
+          "reason": "DesiredWithinRange",
+          "status": "False",
+          "type": "ScalingLimited"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:52:38Z",
+          "message": "the HPA controller did not scale the workload to zero",
+          "reason": "NotScaledToZero",
+          "status": "False",
+          "type": "ScaledToZero"
+        }
+      ]
+    },
+    {
+      "observed_at_utc": "2027-01-02T05:56:27.787510+00:00",
+      "cpu_utilization_percent": 3,
+      "hpa_current_replicas": 6,
+      "hpa_desired_replicas": 6,
+      "deployment_ready_replicas": 6,
+      "deployment_spec_replicas": 6,
+      "min_replicas": 3,
+      "max_replicas": 6,
+      "conditions": [
+        {
+          "lastTransitionTime": "2027-01-02T05:48:08Z",
+          "message": "recent recommendations were higher than current one, applying the highest recent recommendation",
+          "reason": "ScaleDownStabilized",
+          "status": "True",
+          "type": "AbleToScale"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:48:08Z",
+          "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+          "reason": "ValidMetricFound",
+          "status": "True",
+          "type": "ScalingActive"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:56:09Z",
+          "message": "the desired count is within the acceptable range",
+          "reason": "DesiredWithinRange",
+          "status": "False",
+          "type": "ScalingLimited"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:52:38Z",
+          "message": "the HPA controller did not scale the workload to zero",
+          "reason": "NotScaledToZero",
+          "status": "False",
+          "type": "ScaledToZero"
+        }
+      ]
+    },
+    {
+      "observed_at_utc": "2027-01-02T05:56:32.938091+00:00",
+      "cpu_utilization_percent": 3,
+      "hpa_current_replicas": 6,
+      "hpa_desired_replicas": 6,
+      "deployment_ready_replicas": 6,
+      "deployment_spec_replicas": 6,
+      "min_replicas": 3,
+      "max_replicas": 6,
+      "conditions": [
+        {
+          "lastTransitionTime": "2027-01-02T05:48:08Z",
+          "message": "recent recommendations were higher than current one, applying the highest recent recommendation",
+          "reason": "ScaleDownStabilized",
+          "status": "True",
+          "type": "AbleToScale"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:48:08Z",
+          "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+          "reason": "ValidMetricFound",
+          "status": "True",
+          "type": "ScalingActive"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:56:09Z",
+          "message": "the desired count is within the acceptable range",
+          "reason": "DesiredWithinRange",
+          "status": "False",
+          "type": "ScalingLimited"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:52:38Z",
+          "message": "the HPA controller did not scale the workload to zero",
+          "reason": "NotScaledToZero",
+          "status": "False",
+          "type": "ScaledToZero"
+        }
+      ]
+    },
+    {
+      "observed_at_utc": "2027-01-02T05:56:38.102353+00:00",
+      "cpu_utilization_percent": 3,
+      "hpa_current_replicas": 6,
+      "hpa_desired_replicas": 6,
+      "deployment_ready_replicas": 6,
+      "deployment_spec_replicas": 6,
+      "min_replicas": 3,
+      "max_replicas": 6,
+      "conditions": [
+        {
+          "lastTransitionTime": "2027-01-02T05:48:08Z",
+          "message": "recent recommendations were higher than current one, applying the highest recent recommendation",
+          "reason": "ScaleDownStabilized",
+          "status": "True",
+          "type": "AbleToScale"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:48:08Z",
+          "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+          "reason": "ValidMetricFound",
+          "status": "True",
+          "type": "ScalingActive"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:56:09Z",
+          "message": "the desired count is within the acceptable range",
+          "reason": "DesiredWithinRange",
+          "status": "False",
+          "type": "ScalingLimited"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:52:38Z",
+          "message": "the HPA controller did not scale the workload to zero",
+          "reason": "NotScaledToZero",
+          "status": "False",
+          "type": "ScaledToZero"
+        }
+      ]
+    },
+    {
+      "observed_at_utc": "2027-01-02T05:56:43.245456+00:00",
+      "cpu_utilization_percent": 7,
+      "hpa_current_replicas": 6,
+      "hpa_desired_replicas": 6,
+      "deployment_ready_replicas": 6,
+      "deployment_spec_replicas": 6,
+      "min_replicas": 3,
+      "max_replicas": 6,
+      "conditions": [
+        {
+          "lastTransitionTime": "2027-01-02T05:48:08Z",
+          "message": "recent recommendations were higher than current one, applying the highest recent recommendation",
+          "reason": "ScaleDownStabilized",
+          "status": "True",
+          "type": "AbleToScale"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:48:08Z",
+          "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+          "reason": "ValidMetricFound",
+          "status": "True",
+          "type": "ScalingActive"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:56:09Z",
+          "message": "the desired count is within the acceptable range",
+          "reason": "DesiredWithinRange",
+          "status": "False",
+          "type": "ScalingLimited"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:52:38Z",
+          "message": "the HPA controller did not scale the workload to zero",
+          "reason": "NotScaledToZero",
+          "status": "False",
+          "type": "ScaledToZero"
+        }
+      ]
+    },
+    {
+      "observed_at_utc": "2027-01-02T05:56:48.377845+00:00",
+      "cpu_utilization_percent": 7,
+      "hpa_current_replicas": 6,
+      "hpa_desired_replicas": 6,
+      "deployment_ready_replicas": 6,
+      "deployment_spec_replicas": 6,
+      "min_replicas": 3,
+      "max_replicas": 6,
+      "conditions": [
+        {
+          "lastTransitionTime": "2027-01-02T05:48:08Z",
+          "message": "recent recommendations were higher than current one, applying the highest recent recommendation",
+          "reason": "ScaleDownStabilized",
+          "status": "True",
+          "type": "AbleToScale"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:48:08Z",
+          "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+          "reason": "ValidMetricFound",
+          "status": "True",
+          "type": "ScalingActive"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:56:09Z",
+          "message": "the desired count is within the acceptable range",
+          "reason": "DesiredWithinRange",
+          "status": "False",
+          "type": "ScalingLimited"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:52:38Z",
+          "message": "the HPA controller did not scale the workload to zero",
+          "reason": "NotScaledToZero",
+          "status": "False",
+          "type": "ScaledToZero"
+        }
+      ]
+    },
+    {
+      "observed_at_utc": "2027-01-02T05:56:53.513527+00:00",
+      "cpu_utilization_percent": 7,
+      "hpa_current_replicas": 6,
+      "hpa_desired_replicas": 6,
+      "deployment_ready_replicas": 6,
+      "deployment_spec_replicas": 6,
+      "min_replicas": 3,
+      "max_replicas": 6,
+      "conditions": [
+        {
+          "lastTransitionTime": "2027-01-02T05:48:08Z",
+          "message": "recent recommendations were higher than current one, applying the highest recent recommendation",
+          "reason": "ScaleDownStabilized",
+          "status": "True",
+          "type": "AbleToScale"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:48:08Z",
+          "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+          "reason": "ValidMetricFound",
+          "status": "True",
+          "type": "ScalingActive"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:56:09Z",
+          "message": "the desired count is within the acceptable range",
+          "reason": "DesiredWithinRange",
+          "status": "False",
+          "type": "ScalingLimited"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:52:38Z",
+          "message": "the HPA controller did not scale the workload to zero",
+          "reason": "NotScaledToZero",
+          "status": "False",
+          "type": "ScaledToZero"
+        }
+      ]
+    },
+    {
+      "observed_at_utc": "2027-01-02T05:56:58.648999+00:00",
+      "cpu_utilization_percent": 4,
+      "hpa_current_replicas": 6,
+      "hpa_desired_replicas": 5,
+      "deployment_ready_replicas": 5,
+      "deployment_spec_replicas": 5,
+      "min_replicas": 3,
+      "max_replicas": 6,
+      "conditions": [
+        {
+          "lastTransitionTime": "2027-01-02T05:48:08Z",
+          "message": "the HPA controller was able to update the target scale to 5",
+          "reason": "SucceededRescale",
+          "status": "True",
+          "type": "AbleToScale"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:48:08Z",
+          "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+          "reason": "ValidMetricFound",
+          "status": "True",
+          "type": "ScalingActive"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:56:54Z",
+          "message": "the desired replica count is decreasing faster than the maximum scale rate",
+          "reason": "ScaleDownLimit",
+          "status": "True",
+          "type": "ScalingLimited"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:52:38Z",
+          "message": "the HPA controller did not scale the workload to zero",
+          "reason": "NotScaledToZero",
+          "status": "False",
+          "type": "ScaledToZero"
+        }
+      ]
+    },
+    {
+      "observed_at_utc": "2027-01-02T05:57:03.771929+00:00",
+      "cpu_utilization_percent": 4,
+      "hpa_current_replicas": 6,
+      "hpa_desired_replicas": 5,
+      "deployment_ready_replicas": 5,
+      "deployment_spec_replicas": 5,
+      "min_replicas": 3,
+      "max_replicas": 6,
+      "conditions": [
+        {
+          "lastTransitionTime": "2027-01-02T05:48:08Z",
+          "message": "the HPA controller was able to update the target scale to 5",
+          "reason": "SucceededRescale",
+          "status": "True",
+          "type": "AbleToScale"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:48:08Z",
+          "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+          "reason": "ValidMetricFound",
+          "status": "True",
+          "type": "ScalingActive"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:56:54Z",
+          "message": "the desired replica count is decreasing faster than the maximum scale rate",
+          "reason": "ScaleDownLimit",
+          "status": "True",
+          "type": "ScalingLimited"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:52:38Z",
+          "message": "the HPA controller did not scale the workload to zero",
+          "reason": "NotScaledToZero",
+          "status": "False",
+          "type": "ScaledToZero"
+        }
+      ]
+    },
+    {
+      "observed_at_utc": "2027-01-02T05:57:08.904270+00:00",
+      "cpu_utilization_percent": 4,
+      "hpa_current_replicas": 6,
+      "hpa_desired_replicas": 5,
+      "deployment_ready_replicas": 5,
+      "deployment_spec_replicas": 5,
+      "min_replicas": 3,
+      "max_replicas": 6,
+      "conditions": [
+        {
+          "lastTransitionTime": "2027-01-02T05:48:08Z",
+          "message": "the HPA controller was able to update the target scale to 5",
+          "reason": "SucceededRescale",
+          "status": "True",
+          "type": "AbleToScale"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:48:08Z",
+          "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+          "reason": "ValidMetricFound",
+          "status": "True",
+          "type": "ScalingActive"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:56:54Z",
+          "message": "the desired replica count is decreasing faster than the maximum scale rate",
+          "reason": "ScaleDownLimit",
+          "status": "True",
+          "type": "ScalingLimited"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:52:38Z",
+          "message": "the HPA controller did not scale the workload to zero",
+          "reason": "NotScaledToZero",
+          "status": "False",
+          "type": "ScaledToZero"
+        }
+      ]
+    },
+    {
+      "observed_at_utc": "2027-01-02T05:57:14.059626+00:00",
+      "cpu_utilization_percent": 3,
+      "hpa_current_replicas": 5,
+      "hpa_desired_replicas": 5,
+      "deployment_ready_replicas": 5,
+      "deployment_spec_replicas": 5,
+      "min_replicas": 3,
+      "max_replicas": 6,
+      "conditions": [
+        {
+          "lastTransitionTime": "2027-01-02T05:48:08Z",
+          "message": "recommended size matches current size",
+          "reason": "ReadyForNewScale",
+          "status": "True",
+          "type": "AbleToScale"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:48:08Z",
+          "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+          "reason": "ValidMetricFound",
+          "status": "True",
+          "type": "ScalingActive"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:56:54Z",
+          "message": "the desired replica count is decreasing faster than the maximum scale rate",
+          "reason": "ScaleDownLimit",
+          "status": "True",
+          "type": "ScalingLimited"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:52:38Z",
+          "message": "the HPA controller did not scale the workload to zero",
+          "reason": "NotScaledToZero",
+          "status": "False",
+          "type": "ScaledToZero"
+        }
+      ]
+    },
+    {
+      "observed_at_utc": "2027-01-02T05:57:19.191654+00:00",
+      "cpu_utilization_percent": 3,
+      "hpa_current_replicas": 5,
+      "hpa_desired_replicas": 5,
+      "deployment_ready_replicas": 5,
+      "deployment_spec_replicas": 5,
+      "min_replicas": 3,
+      "max_replicas": 6,
+      "conditions": [
+        {
+          "lastTransitionTime": "2027-01-02T05:48:08Z",
+          "message": "recommended size matches current size",
+          "reason": "ReadyForNewScale",
+          "status": "True",
+          "type": "AbleToScale"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:48:08Z",
+          "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+          "reason": "ValidMetricFound",
+          "status": "True",
+          "type": "ScalingActive"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:56:54Z",
+          "message": "the desired replica count is decreasing faster than the maximum scale rate",
+          "reason": "ScaleDownLimit",
+          "status": "True",
+          "type": "ScalingLimited"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:52:38Z",
+          "message": "the HPA controller did not scale the workload to zero",
+          "reason": "NotScaledToZero",
+          "status": "False",
+          "type": "ScaledToZero"
+        }
+      ]
+    },
+    {
+      "observed_at_utc": "2027-01-02T05:57:24.337269+00:00",
+      "cpu_utilization_percent": 3,
+      "hpa_current_replicas": 5,
+      "hpa_desired_replicas": 5,
+      "deployment_ready_replicas": 5,
+      "deployment_spec_replicas": 5,
+      "min_replicas": 3,
+      "max_replicas": 6,
+      "conditions": [
+        {
+          "lastTransitionTime": "2027-01-02T05:48:08Z",
+          "message": "recommended size matches current size",
+          "reason": "ReadyForNewScale",
+          "status": "True",
+          "type": "AbleToScale"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:48:08Z",
+          "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+          "reason": "ValidMetricFound",
+          "status": "True",
+          "type": "ScalingActive"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:56:54Z",
+          "message": "the desired replica count is decreasing faster than the maximum scale rate",
+          "reason": "ScaleDownLimit",
+          "status": "True",
+          "type": "ScalingLimited"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:52:38Z",
+          "message": "the HPA controller did not scale the workload to zero",
+          "reason": "NotScaledToZero",
+          "status": "False",
+          "type": "ScaledToZero"
+        }
+      ]
+    },
+    {
+      "observed_at_utc": "2027-01-02T05:57:29.463150+00:00",
+      "cpu_utilization_percent": 3,
+      "hpa_current_replicas": 5,
+      "hpa_desired_replicas": 4,
+      "deployment_ready_replicas": 4,
+      "deployment_spec_replicas": 4,
+      "min_replicas": 3,
+      "max_replicas": 6,
+      "conditions": [
+        {
+          "lastTransitionTime": "2027-01-02T05:48:08Z",
+          "message": "the HPA controller was able to update the target scale to 4",
+          "reason": "SucceededRescale",
+          "status": "True",
+          "type": "AbleToScale"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:48:08Z",
+          "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+          "reason": "ValidMetricFound",
+          "status": "True",
+          "type": "ScalingActive"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:56:54Z",
+          "message": "the desired replica count is decreasing faster than the maximum scale rate",
+          "reason": "ScaleDownLimit",
+          "status": "True",
+          "type": "ScalingLimited"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:52:38Z",
+          "message": "the HPA controller did not scale the workload to zero",
+          "reason": "NotScaledToZero",
+          "status": "False",
+          "type": "ScaledToZero"
+        }
+      ]
+    },
+    {
+      "observed_at_utc": "2027-01-02T05:57:34.602253+00:00",
+      "cpu_utilization_percent": 3,
+      "hpa_current_replicas": 5,
+      "hpa_desired_replicas": 4,
+      "deployment_ready_replicas": 4,
+      "deployment_spec_replicas": 4,
+      "min_replicas": 3,
+      "max_replicas": 6,
+      "conditions": [
+        {
+          "lastTransitionTime": "2027-01-02T05:48:08Z",
+          "message": "the HPA controller was able to update the target scale to 4",
+          "reason": "SucceededRescale",
+          "status": "True",
+          "type": "AbleToScale"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:48:08Z",
+          "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+          "reason": "ValidMetricFound",
+          "status": "True",
+          "type": "ScalingActive"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:56:54Z",
+          "message": "the desired replica count is decreasing faster than the maximum scale rate",
+          "reason": "ScaleDownLimit",
+          "status": "True",
+          "type": "ScalingLimited"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:52:38Z",
+          "message": "the HPA controller did not scale the workload to zero",
+          "reason": "NotScaledToZero",
+          "status": "False",
+          "type": "ScaledToZero"
+        }
+      ]
+    },
+    {
+      "observed_at_utc": "2027-01-02T05:57:39.726119+00:00",
+      "cpu_utilization_percent": 3,
+      "hpa_current_replicas": 4,
+      "hpa_desired_replicas": 4,
+      "deployment_ready_replicas": 4,
+      "deployment_spec_replicas": 4,
+      "min_replicas": 3,
+      "max_replicas": 6,
+      "conditions": [
+        {
+          "lastTransitionTime": "2027-01-02T05:48:08Z",
+          "message": "recommended size matches current size",
+          "reason": "ReadyForNewScale",
+          "status": "True",
+          "type": "AbleToScale"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:48:08Z",
+          "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+          "reason": "ValidMetricFound",
+          "status": "True",
+          "type": "ScalingActive"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:56:54Z",
+          "message": "the desired replica count is decreasing faster than the maximum scale rate",
+          "reason": "ScaleDownLimit",
+          "status": "True",
+          "type": "ScalingLimited"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:52:38Z",
+          "message": "the HPA controller did not scale the workload to zero",
+          "reason": "NotScaledToZero",
+          "status": "False",
+          "type": "ScaledToZero"
+        }
+      ]
+    },
+    {
+      "observed_at_utc": "2027-01-02T05:57:44.883660+00:00",
+      "cpu_utilization_percent": 3,
+      "hpa_current_replicas": 4,
+      "hpa_desired_replicas": 4,
+      "deployment_ready_replicas": 4,
+      "deployment_spec_replicas": 4,
+      "min_replicas": 3,
+      "max_replicas": 6,
+      "conditions": [
+        {
+          "lastTransitionTime": "2027-01-02T05:48:08Z",
+          "message": "recommended size matches current size",
+          "reason": "ReadyForNewScale",
+          "status": "True",
+          "type": "AbleToScale"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:48:08Z",
+          "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+          "reason": "ValidMetricFound",
+          "status": "True",
+          "type": "ScalingActive"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:56:54Z",
+          "message": "the desired replica count is decreasing faster than the maximum scale rate",
+          "reason": "ScaleDownLimit",
+          "status": "True",
+          "type": "ScalingLimited"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:52:38Z",
+          "message": "the HPA controller did not scale the workload to zero",
+          "reason": "NotScaledToZero",
+          "status": "False",
+          "type": "ScaledToZero"
+        }
+      ]
+    },
+    {
+      "observed_at_utc": "2027-01-02T05:57:50.033262+00:00",
+      "cpu_utilization_percent": 3,
+      "hpa_current_replicas": 4,
+      "hpa_desired_replicas": 4,
+      "deployment_ready_replicas": 4,
+      "deployment_spec_replicas": 4,
+      "min_replicas": 3,
+      "max_replicas": 6,
+      "conditions": [
+        {
+          "lastTransitionTime": "2027-01-02T05:48:08Z",
+          "message": "recommended size matches current size",
+          "reason": "ReadyForNewScale",
+          "status": "True",
+          "type": "AbleToScale"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:48:08Z",
+          "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+          "reason": "ValidMetricFound",
+          "status": "True",
+          "type": "ScalingActive"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:56:54Z",
+          "message": "the desired replica count is decreasing faster than the maximum scale rate",
+          "reason": "ScaleDownLimit",
+          "status": "True",
+          "type": "ScalingLimited"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:52:38Z",
+          "message": "the HPA controller did not scale the workload to zero",
+          "reason": "NotScaledToZero",
+          "status": "False",
+          "type": "ScaledToZero"
+        }
+      ]
+    },
+    {
+      "observed_at_utc": "2027-01-02T05:57:55.172845+00:00",
+      "cpu_utilization_percent": 3,
+      "hpa_current_replicas": 4,
+      "hpa_desired_replicas": 3,
+      "deployment_ready_replicas": 3,
+      "deployment_spec_replicas": 3,
+      "min_replicas": 3,
+      "max_replicas": 6,
+      "conditions": [
+        {
+          "lastTransitionTime": "2027-01-02T05:48:08Z",
+          "message": "the HPA controller was able to update the target scale to 3",
+          "reason": "SucceededRescale",
+          "status": "True",
+          "type": "AbleToScale"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:48:08Z",
+          "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+          "reason": "ValidMetricFound",
+          "status": "True",
+          "type": "ScalingActive"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:56:54Z",
+          "message": "the desired replica count is less than the minimum replica count",
+          "reason": "TooFewReplicas",
+          "status": "True",
+          "type": "ScalingLimited"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:52:38Z",
+          "message": "the HPA controller did not scale the workload to zero",
+          "reason": "NotScaledToZero",
+          "status": "False",
+          "type": "ScaledToZero"
+        }
+      ]
+    },
+    {
+      "observed_at_utc": "2027-01-02T05:58:00.317082+00:00",
+      "cpu_utilization_percent": 3,
+      "hpa_current_replicas": 4,
+      "hpa_desired_replicas": 3,
+      "deployment_ready_replicas": 3,
+      "deployment_spec_replicas": 3,
+      "min_replicas": 3,
+      "max_replicas": 6,
+      "conditions": [
+        {
+          "lastTransitionTime": "2027-01-02T05:48:08Z",
+          "message": "the HPA controller was able to update the target scale to 3",
+          "reason": "SucceededRescale",
+          "status": "True",
+          "type": "AbleToScale"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:48:08Z",
+          "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+          "reason": "ValidMetricFound",
+          "status": "True",
+          "type": "ScalingActive"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:56:54Z",
+          "message": "the desired replica count is less than the minimum replica count",
+          "reason": "TooFewReplicas",
+          "status": "True",
+          "type": "ScalingLimited"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:52:38Z",
+          "message": "the HPA controller did not scale the workload to zero",
+          "reason": "NotScaledToZero",
+          "status": "False",
+          "type": "ScaledToZero"
+        }
+      ]
+    },
+    {
+      "observed_at_utc": "2027-01-02T05:58:05.460085+00:00",
+      "cpu_utilization_percent": 3,
+      "hpa_current_replicas": 4,
+      "hpa_desired_replicas": 3,
+      "deployment_ready_replicas": 3,
+      "deployment_spec_replicas": 3,
+      "min_replicas": 3,
+      "max_replicas": 6,
+      "conditions": [
+        {
+          "lastTransitionTime": "2027-01-02T05:48:08Z",
+          "message": "the HPA controller was able to update the target scale to 3",
+          "reason": "SucceededRescale",
+          "status": "True",
+          "type": "AbleToScale"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:48:08Z",
+          "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+          "reason": "ValidMetricFound",
+          "status": "True",
+          "type": "ScalingActive"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:56:54Z",
+          "message": "the desired replica count is less than the minimum replica count",
+          "reason": "TooFewReplicas",
+          "status": "True",
+          "type": "ScalingLimited"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:52:38Z",
+          "message": "the HPA controller did not scale the workload to zero",
+          "reason": "NotScaledToZero",
+          "status": "False",
+          "type": "ScaledToZero"
+        }
+      ]
+    },
+    {
+      "observed_at_utc": "2027-01-02T05:58:10.589408+00:00",
+      "cpu_utilization_percent": 3,
+      "hpa_current_replicas": 3,
+      "hpa_desired_replicas": 3,
+      "deployment_ready_replicas": 3,
+      "deployment_spec_replicas": 3,
+      "min_replicas": 3,
+      "max_replicas": 6,
+      "conditions": [
+        {
+          "lastTransitionTime": "2027-01-02T05:48:08Z",
+          "message": "recommended size matches current size",
+          "reason": "ReadyForNewScale",
+          "status": "True",
+          "type": "AbleToScale"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:48:08Z",
+          "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+          "reason": "ValidMetricFound",
+          "status": "True",
+          "type": "ScalingActive"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:56:54Z",
+          "message": "the desired replica count is less than the minimum replica count",
+          "reason": "TooFewReplicas",
+          "status": "True",
+          "type": "ScalingLimited"
+        },
+        {
+          "lastTransitionTime": "2027-01-02T05:52:38Z",
+          "message": "the HPA controller did not scale the workload to zero",
+          "reason": "NotScaledToZero",
+          "status": "False",
+          "type": "ScaledToZero"
+        }
+      ]
+    }
+  ],
+  "methodology": "Poll the HPA and deployment; verify a ready count above the minimum followed by recovery to the minimum. CPU is percentage of requested CPU, not node utilization."
+}
